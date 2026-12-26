@@ -1,0 +1,135 @@
+// EVERYTHING YOU NEED TO EDIT IS IN THIS FILE.
+const SITE = {
+  name: "Hassan Nawaz",
+  welcome: "hi, i'm hassan. come on in.",
+  what: "computer science master's student at TU Dresden",
+  sampleNote: "",
+
+  // photo: put a picture in /images and write "images/me.jpg". Empty = the drawn portrait.
+  photo: "",
+  about: [
+    "I'm Hassan, a master's student in Computer Science at Technische Universität Dresden. I like building software that takes the repetitive work off people's hands: bots that run a community, scripts that move paperwork along, systems that keep a hotel's bookings straight.",
+    "I did my bachelor's in Computer Science at Government College University Faisalabad, where I was also class representative, the go-between for faculty and students. Now my courses run from machine learning and large language models to systems engineering and design patterns.",
+    "I speak Urdu, Punjabi and English, and I'm learning German (A2). So far I have been a…"
+  ],
+  // each word puts something on the portrait. wear: "headphones", "glasses" or "hat"
+  nights: [
+    { word: "bot builder", wear: "headphones" },
+    { word: "student", wear: "glasses" },
+    { word: "tourism intern", wear: "hat" }
+  ],
+
+  // work and studies: same fields as projects, plus when and where. Add another { ... } to either list.
+  work: [
+    { id: "internship", ask: ["intern", "internship", "work experience", "punjab", "lahore", "tourist", "government"], title: "Computer science intern", kind: "Experience", art: "files", color: "#ee8a1d",
+      when: "January to March 2026", where: "Government of Punjab, Department of Tourist Services, Lahore, Pakistan",
+      intro: "Three months of turning government paperwork into something a computer can handle.",
+      did: ["Google Apps Script", "Google Sheets", "Gmail", "Excel"],
+      steps: ["Paper records", "Digitised", "Organised", "Automated"],
+      story: ["I automated recruitment workflows using Google Apps Script, Google Sheets and Gmail.",
+        "I also digitised and organised government records, maintained the licensing data for hotels and restaurants, and used Excel formulas and spreadsheets to streamline data management."] }
+  ],
+  studies: [
+    { id: "msc", ask: ["msc", "master", "master's", "masters", "tu dresden", "current study"], title: "MSc Computer Science", kind: "Education", art: "campus", color: "#2459ad",
+      when: "Now, until October 2028", where: "Technische Universität Dresden, Germany", site: "https://tu-dresden.de",
+      intro: "My master's at TU Dresden, from machine learning to how large systems are designed.",
+      did: ["Machine Learning", "Systems Engineering", "Behind the Secret of Large Language Models", "Advanced Search and Problem Solving", "Design Patterns and Frameworks"],
+      story: ["One side of my courses is about intelligent systems: machine learning, what goes on inside large language models, and advanced search and problem solving.",
+        "The other side is about building software well: systems engineering, design patterns and frameworks. I expect to graduate in October 2028."] },
+    { id: "bsc", ask: ["bsc", "bachelor", "bachelor's", "bachelors", "faisalabad", "class representative"], title: "BSc Computer Science", kind: "Education", art: "cap", color: "#2f8f4e",
+      when: "September 2020 to December 2024", where: "Government College University Faisalabad, Pakistan", site: "https://gcuf.edu.pk", grade: "CGPA 3.75 / 4.0 (German grade: 1.3)",
+      intro: "Where I learned the foundations, and spoke up for my class along the way.",
+      did: ["Data Structures and Algorithms", "Operating Systems", "Database Systems", "Artificial Intelligence"],
+      // shown instead of the plain course list: [course, what I learned]
+      learned: [
+        ["Data Structures and Algorithms", "Choosing the right structure, and knowing what it costs."],
+        ["Operating Systems", "How processes share a computer without getting in each other's way."],
+        ["Database Systems", "Designing tables that stay clean as the data grows, as in my hotel project."],
+        ["Artificial Intelligence", "How a computer searches for a good answer, from simple rules to A*."]],
+      story: ["My bachelor's covered how computers work, and how to build software for them.",
+        "I was class representative, serving as the liaison between faculty and students and coordinating academic communication."] }
+  ],
+
+  skills: [
+    { shelf: "Languages", books: ["Python", "C++", "JavaScript", "SQL", "HTML", "CSS"] },
+    { shelf: "Libraries", books: ["NumPy", "Pandas", "Scikit-learn", "Discord.py"] },
+    { shelf: "Databases", books: ["SQLite", "MySQL"] },
+    { shelf: "Tools", books: ["Git", "GitHub", "GitLab", "Docker", "Pytest", "Replit", "Linux", "Oracle Cloud"] }
+  ],
+
+  // what is outside the window. Moved? Change the words here (the drawing is in script.js, under "the view").
+  place: { now: "right now i'm here", city: "dresden, germany", zone: "Europe/Berlin" },
+
+  // the resume page: pages are pictures of the PDF to read on screen, file is what people download.
+  // When your CV changes, replace both. Set resume to null to hide it.
+  resume: { file: "files/Hassan_Nawaz_CV.pdf", pages: ["files/Hassan_Nawaz_CV.png"] },
+
+  contact: "I'm looking for a working student job or internship in software, ideally near Dresden. Say hi!",
+  links: [
+    { label: "mail", url: "mailto:hassannaawz@gmail.com", subject: "Hello from your portfolio" },
+    { label: "linkedin", url: "https://www.linkedin.com/in/hassannaawz" },
+    { label: "github", url: "https://github.com/V735V" }
+  ],
+
+  // the chat cat. "ask" on a project (below) and on studies and work (above) lists words that bring it up.
+  // what the cat says on the last page
+  asks: "are\u00a0you leaving?",
+  cat: {
+    name: "Yoruichi",
+    placeholder: "ask me something",
+    hello: "Mrrp. I'm Yoruichi, Hassan's studio cat. I know what's in this room: projects, skills, studies and how to reach Hassan. What would you like to know?",
+    hints: ["What has Hassan built?", "Does Hassan know Python?", "What is Hassan studying?", "Can I pet you?"],
+    nicknames: { "C++": ["cpp"], "JavaScript": ["js"], "Scikit-learn": ["sklearn", "scikit"], "Discord.py": ["discord"], "Oracle Cloud": ["oracle", "cloud"] },
+    notOnShelf: ["Java", "React", "TypeScript", "PHP", "Rust", "Kotlin", "Swift", "Ruby", "C#", "Angular", "Vue", "Node.js", "PostgreSQL", "MongoDB", "AWS", "Azure", "Kubernetes", "TensorFlow", "PyTorch", "Django", "Flask"],
+    answers: [
+      { words: ["project", "built", "build", "made", "make", "portfolio", "work on"], say: ["Three things so far: a ModMail ticket bot, a moderation bot and a hotel management system. I supervised all of them, asleep."],
+        links: [["ModMail", "#modmail"], ["moderation bot", "#moderation"], ["hotel", "#hotel"]] },
+      { words: ["skill", "tech", "stack", "programming", "programming language", "coding", "code", "tool", "technologies"], say: ["Python, C++, JavaScript and SQL, plus Pandas, Scikit-learn, Docker, Linux and more. They're all on the shelf. Ask me about one by name."], links: [["see the shelf", "#skills"]] },
+      { words: ["study", "studying", "studies", "education", "degree", "university", "course", "student", "graduate"], say: ["A master's in Computer Science at TU Dresden, until October 2028. Before that, a bachelor's in Computer Science at Government College University Faisalabad."],
+        links: [["the master's", "#msc"], ["the bachelor's", "#bsc"]] },
+      { words: ["experience", "job", "worked", "career", "company"], say: ["Hassan was a computer science intern at the Government of Punjab's Department of Tourist Services, from January to March 2026."], links: [["open the internship", "#internship"]] },
+      { words: ["speak", "spoken", "language", "german", "deutsch", "english", "urdu", "punjabi"], say: ["Urdu, Punjabi and English, and German is on the way (A2). I only speak meow."] },
+      { words: ["machine learning", "ml", "llm", "large language model", "data science"], say: ["Machine learning is part of both degrees, large language models are in the master's, and NumPy, Pandas and Scikit-learn are on the shelf."], links: [["the master's", "#msc"], ["see the shelf", "#skills"]] },
+      { words: ["contact", "email", "mail", "reach", "linkedin", "github", "message", "talk to hassan", "get in touch"], say: ["The mail and LinkedIn links are next to the kettle. Pour some tea while you're there."], links: [["take me there", "#contact"]] },
+      { words: ["resume", "résumé", "cv", "curriculum vitae", "download"], say: ["One resume, freshly sat on."], links: [["open the resume", "#resume"]] },
+      { words: ["hire", "hiring", "available", "availability", "internship offer", "salary", "working student", "freelance"], say: ["That's above my pay grade, and I'm paid in tuna. Best to ask Hassan directly."], links: [["contact Hassan", "#contact"]] },
+      { words: ["who is hassan", "who's hassan", "who made this"], say: ["Hassan is a master's student in Computer Science at TU Dresden who builds bots and systems that take repetitive work off people's hands."], links: [["about Hassan", "#about"]] },
+      { fallback: true, words: ["hassan"], say: ["Hassan is a master's student in Computer Science at TU Dresden who builds bots and systems that take repetitive work off people's hands."], links: [["about Hassan", "#about"]] },
+      { words: ["where", "live", "based", "location", "dresden", "city"], say: ["Hassan is in Dresden, Germany. I live on the rug, because it's soft. The window has the better view."], links: [["look out the window", "#dresden"]] },
+      { words: ["phone number", "address", "how old", "birthday", "girlfriend", "relationship", "age"], say: ["A good cat keeps secrets. You can write to Hassan yourself."], links: [["contact Hassan", "#contact"]] },
+      { words: ["are you ai", "are you real", "are you an ai", "ai", "chatgpt", "claude", "robot", "are you a bot", "how do you work"], say: ["I'm a small script with whiskers, not a real AI. I match your words to what's on this site, and nothing you type leaves this page."] },
+      { words: ["who are you", "your name", "you called", "yoruichi"], say: ["Yoruichi. Studio cat, night watch and head of naps."] },
+      { words: ["pet", "stroke", "good cat", "good kitty", "cute", "cuddle", "scratch", "love you"], purr: true, say: ["Prrrrrrrr.", "Prrrr. A little to the left.", "Fine. Three seconds. Prrrr."] },
+      { words: ["meow", "miau", "mrrp", "purr", "nya"], purr: true, say: ["Meow! Your accent is excellent.", "Meow meow. Agreed."] },
+      { words: ["food", "hungry", "tuna", "treat", "fish", "eat"], say: ["Did you say tuna? I'd like to add tuna to the contact page."] },
+      { words: ["joke", "funny", "bored"], say: ["Why do cats like computers? There's always a mouse.", "I chased a bug for three hours. It was a real one, and I ate it."] },
+      { words: ["hi", "hello", "hey", "hallo", "salam", "good morning", "good evening", "how are you"], say: ["Mrrp, hello! Ask me about Hassan's projects or skills.", "Hello, human. I just woke up. What would you like to know?"] },
+      { words: ["thanks", "thank you", "danke", "shukria", "bye", "goodbye"], say: ["You're welcome. Back to my nap.", "Any time. Mind the tail on your way out."] }
+    ],
+    lost: ["That one went over my ears. I know about Hassan's projects, skills, studies and contact links.", "Hmm. I tilted my head and still don't know. Try asking about projects, skills or studies, or write to Hassan."]
+  },
+
+  // art: "campus", "files", "cap", "ticket", "shield", "key", "boat", "lantern", "radio", "leaf", "planet" or "lemon"
+  // or image: "images/project.jpg" to use your own picture.
+  // gallery: ["images/a.jpg", "images/b.jpg"] adds pictures to the project page.
+  projects: [
+    { id: "modmail", ask: ["modmail", "mod mail", "ticket", "ticket bot"], title: "ModMail ticket bot", kind: "Discord bot", art: "ticket", color: "#2f6fd0",
+      intro: "A ticket desk that lives in Discord direct messages and serves many servers at once.",
+      did: ["Python", "Discord.py", "SQLAlchemy", "SQLite", "Docker"],
+      steps: ["Direct message", "Form", "Staff reply", "Transcript"],
+      story: ["Members ask for help by messaging the bot. It collects the details with a form, lets staff reply and manage the ticket, and keeps a transcript of the conversation.",
+        "I designed it in modules, with a persistent database behind it, so tickets are stored and not just held in memory. It is deployed with Docker and tested with Pytest."] },
+    { id: "moderation", ask: ["moderation", "moderation bot", "moderate"], title: "Moderation bot", kind: "Discord bot", art: "shield", color: "#d93a2b",
+      intro: "A bot that watches a Discord server in real time and handles the routine moderation.",
+      did: ["Python", "Discord.py", "SQLite", "Linux", "Oracle Cloud", "Docker"],
+      steps: ["Live event", "Message filter", "Role change", "Activity log"],
+      story: ["The bot uses the Discord API to react to events as they happen. It filters messages, manages roles and logs activity.",
+        "I deployed it to a Linux server on Oracle Cloud and maintained it there."] },
+    { id: "hotel", ask: ["hotel", "hotel management", "booking"], title: "Hotel management", kind: "Web app", art: "key", color: "#f2b61f",
+      intro: "A web application that follows a hotel stay from the booking to the bill.",
+      did: ["SQL", "HTML", "CSS", "JavaScript"],
+      steps: ["Booking", "Check-in", "Check-out", "Billing"],
+      story: ["The system covers the daily work of a hotel in one place: bookings, check-ins, check-outs and billing.",
+        "I designed the SQL database and built the front-end interfaces in HTML, CSS and JavaScript."] }
+  ]
+};
