@@ -80,7 +80,7 @@ $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
 $('#note').textContent = SITE.sampleNote;
 $('#hello').textContent = SITE.contact;
-$('#foot').innerHTML = `<span>${esc(SITE.bye)}</span><small><svg viewBox="0 0 64 54" aria-hidden="true"><path d="M10 32 L9 5 L23 14 Q32 11 41 14 L55 5 L54 32 Q51 50 32 50 Q13 50 10 32 Z M1 32 L12 34 M2 42 L13 39 M63 32 L52 34 M62 42 L51 39 M29 37 L35 37 L32 40 Z M32 40 Q29 45 25 42 M32 40 Q35 45 39 42"/><circle cx="23" cy="28" r="3.500"/><circle cx="41" cy="28" r="3.500"/></svg>${new Date().getFullYear()}</small>`;
+$('#foot').innerHTML = `<span>${esc(SITE.bye)}</span><small><svg viewBox="0 0 64 54" aria-hidden="true"><path d="M10 32 L9 5 L23 14 Q32 11 41 14 L55 5 L54 32 Q51 50 32 50 Q13 50 10 32 Z M1 32 L12 34 M2 42 L13 39 M63 32 L52 34 M62 42 L51 39 M29 37 L35 37 L32 40 Z M32 40 Q29 45 25 42 M32 40 Q35 45 39 42"/><circle cx="23" cy="28" r="3.500"/><circle cx="41" cy="28" r="3.500"/></svg>${Math.max(2027, new Date().getFullYear())}</small>`;
 $('#bio').innerHTML = SITE.about.map(t => `<p>${esc(t)}</p>`).join('');
 const ICON = {
   resume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500 L15 2.500 L19.500 7 L19.500 21.500 L5 21.500 Z M8.500 11 L16 11 M8.500 14.500 L16 14.500 M8.500 18 L13 18"/></svg>',

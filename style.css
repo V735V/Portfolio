@@ -82,11 +82,10 @@ figure{position:relative;margin:0;width:100%;padding:1rem;background:#fbf7ec;box
 .body h2{font-size:1.5rem}.body ul{list-style:none;padding:0;margin:1rem 0 0}.body p{margin:0 0 1rem;max-width:64ch}
 .gal{grid-column:1/-1;display:grid;gap:1.5rem}.gal img{width:100%;display:block}
 .go{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem 1.5rem;padding:1.5rem max(5vw,1rem);background:var(--board);font:1.5rem var(--pixel)}.go a{padding:0.5rem 0}
-footer{position:relative;padding:1.5rem 1rem;text-align:center;font:1.25rem/1.2 var(--pixel);background:var(--foot);color:#e7e1db;transition:background .4s}
-/* the cat's face and the year, faint like a watermark */
-footer small{position:absolute;right:1.5rem;top:50%;translate:0 -50%;display:flex;align-items:center;gap:0.5rem;font-size:1rem;opacity:.4}
-footer svg{width:2.500rem;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}footer circle{fill:currentColor;stroke:none}
-@media(max-width:600px){footer small{position:static;translate:none;justify-content:center;margin-top:0.75rem}}
+footer{padding:1.5rem 1rem;text-align:center;font:1.25rem/1.2 var(--pixel);background:var(--foot);color:#e7e1db;transition:background .4s}
+/* one line: the goodbye, then the cat's face where a copyright sign would be, then the year */
+footer,footer small{display:flex;align-items:center;justify-content:center;gap:0.5rem}footer{gap:0.75rem}footer small{font-size:1em;opacity:.65}
+footer svg{width:1.750rem;fill:none;stroke:currentColor;stroke-width:3.500;stroke-linecap:round;stroke-linejoin:round}footer circle{fill:currentColor;stroke:none}
 .body dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin:1rem 0 0}.body p+h2{margin-top:2.5rem}.body dt{font-weight:600}.body dd{margin:.25rem 0 0}
 .body .at{margin:0.75rem 0 0;font-size:1rem;color:var(--soft)}
 
