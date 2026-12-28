@@ -66,7 +66,7 @@ const SITE = {
 
   contact: "I'm looking for a working student job or internship in software, ideally near Dresden. Say hi!",
   links: [
-    { label: "mail", url: "mailto:hassannaawz@gmail.com", subject: "Hello from your portfolio" },
+    { label: "mail", url: "mailto:hassannaawz@gmail.com", subject: "Hello from your portfolio website" },
     { label: "linkedin", url: "https://www.linkedin.com/in/hassannaawz" },
     { label: "github", url: "https://github.com/V735V" }
   ],
