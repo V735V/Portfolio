@@ -260,10 +260,10 @@ function route() {
 }
 /* ---------- the trip: fly through the window and back. Its address is #dresden, so the back button works ---------- */
 const view = $('#view'), scene = $('#scene'), home = $('#home'), pane = $('#sky'), VIEW = '#dresden';
-let away = false, flying = false;
+let away = false, told = false, flying = false;
 async function fly() {
   const go = location.hash === VIEW;
-  if (flying || go === away) return;
+  if (flying || go === away || (go && told)) return;
   flying = true;
   root.classList.add('flying'); root.classList.remove('landed');
   if (go) { opener = document.activeElement; scrollTo({ top: 0, behavior: 'instant' }); }
@@ -288,7 +288,7 @@ async function fly() {
   $('#main').inert = $('header').inert = go; view.hidden = !go;
   if (go) $('#inside').focus({ preventScroll: true }); else (opener?.isConnected && opener !== document.body ? opener : $('#window')).focus({ preventScroll: true });
   dispatchEvent(new Event('landed'));
-  fly();
+  fly(); tell();
 }
 let opener = null;
 press($('#window'), () => location.hash = VIEW);
@@ -300,7 +300,6 @@ addEventListener('resize', () => {
   const s = Math.max(innerWidth / 116, innerHeight / 140) * 1.03;
   scene.style.setProperty('--w', 116 * s + 'px'); scene.style.setProperty('--h', 140 * s + 'px');
 });
-addEventListener('hashchange', fly);
 
 /* ---------- the clock: Hassan's time, on the wall and big at #time. It follows day and night in Dresden, not the lamp ---------- */
 const dial = $('#dial'), TIME = '#time';
@@ -315,26 +314,38 @@ function tick() {
   document.querySelectorAll('.min').forEach(e => e.setAttribute('transform', `rotate(${m * 6})`));
 }
 setInterval(tick, 5000); tick();
-let asked = null;
+// fly into the clock: the small one grows into the big one, and its sky spreads out from behind it
 async function tell() {
-  const go = location.hash === TIME, fade = { duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 350, easing: 'ease' };
-  if (go !== dial.hidden) return;
-  $('#main').inert = $('header').inert = go; root.classList.toggle('telling', go);
-  if (go) {
-    asked = document.activeElement; dial.hidden = false; tick();
-    dial.animate({ opacity: [0, 1] }, fade); $('#shut').focus({ preventScroll: true });
-  } else {
-    await dial.animate({ opacity: [1, 0] }, fade).finished;
-    if (location.hash === TIME) return tell();
-    dial.hidden = true; if (location.hash !== VIEW) (asked?.isConnected && asked !== document.body ? asked : $('#watch')).focus({ preventScroll: true });
+  const go = location.hash === TIME;
+  if (flying || go === told || (go && away)) return;
+  flying = true;
+  root.classList.add('telling'); root.classList.remove('told');
+  if (go) { opener = document.activeElement; scrollTo({ top: 0, behavior: 'instant' }); }
+  dial.hidden = false; tick();
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const a = $('#watch .face').getBoundingClientRect(), b = $('#big .face').getBoundingClientRect(), h = home.getBoundingClientRect(), s = b.width / a.width;
+    const ax = a.x + a.width / 2, ay = a.y + a.height / 2, bx = b.x + b.width / 2, by = b.y + b.height / 2;
+    const o = { duration: go ? 1500 : 1150, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'both', direction: go ? 'normal' : 'reverse' };
+    home.style.transformOrigin = `${ax - h.x}px ${ay - h.y}px`; dial.style.transformOrigin = '0 0';
+    const all = [
+      home.animate({ transform: ['none', `translate(${bx - ax}px,${by - ay}px) scale(${s})`] }, o),
+      dial.animate({ transform: [`translate(${ax - bx / s}px,${ay - by / s}px) scale(${1 / s})`, 'none'],
+        clipPath: [`circle(${b.width * .62}px at ${bx}px ${by}px)`, `circle(${Math.hypot(Math.max(bx, innerWidth - bx), Math.max(by, innerHeight - by)) + 4}px at ${bx}px ${by}px)`] }, o)
+    ];
+    await Promise.all(all.map(x => x.finished)); all.forEach(x => x.cancel());
   }
+  told = go; flying = false;
+  root.classList.toggle('told', go); root.classList.toggle('telling', go);
+  $('#main').inert = $('header').inert = go; dial.hidden = !go;
+  if (go) $('#shut').focus({ preventScroll: true }); else (opener?.isConnected && opener !== document.body ? opener : $('#watch')).focus({ preventScroll: true });
+  dispatchEvent(new Event('landed'));
+  fly(); tell();
 }
 press($('#watch'), () => location.hash = TIME);
 $('#shut').addEventListener('click', goInside);
-addEventListener('keydown', e => { if (e.key === 'Escape' && !dial.hidden) goInside(); });
-addEventListener('hashchange', tell);
+addEventListener('keydown', e => { if (e.key === 'Escape' && told) goInside(); });
 
-addEventListener('hashchange', route); route(); fly(); tell();
+addEventListener('hashchange', () => { route(); fly(); tell(); }); route(); fly(); tell();
 
 /* ---------- header: see-through, but the page fades out softly just before it reaches the links ---------- */
 const head = $('header'), veil = $('#veil'), links = [...document.querySelectorAll('nav a')];
