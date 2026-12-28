@@ -5,6 +5,9 @@ const SITE = {
   what: "computer science master's student at TU Dresden",
   sampleNote: "",
 
+  // the last words, at the very bottom
+  bye: "Have a lovely day!",
+
   // photo: put a picture in /images and write "images/me.jpg". Empty = the drawn portrait.
   photo: "",
   about: [
