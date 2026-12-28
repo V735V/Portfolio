@@ -66,11 +66,7 @@ figure{position:relative;margin:0;width:100%;padding:1rem;background:#fbf7ec;box
 #kettle.held{cursor:grabbing;transition:none}
 #cup{cursor:pointer}
 #level{transform:translateY(80px);transition:transform .9s}
-#stream,#steam{opacity:0;transition:opacity .3s}.pouring #stream{opacity:1}.warm:not(.pouring) #steam{opacity:1}
-/* steam: each line is a short wisp that travels up and fades */
-path.doodle.wisp{stroke-width:5.500;stroke:var(--soft);vector-effect:none}.wisp{pointer-events:none;animation:wisp 3.400s ease-in-out infinite}.wisp:nth-child(2){animation-delay:-1.200s}.wisp:nth-child(3){animation-delay:-2.300s}
-.pouring #kettle .wisp,#kettle.held .wisp{visibility:hidden}
-@keyframes wisp{from{stroke-dasharray:.55 2;stroke-dashoffset:.55;opacity:0}25%{opacity:.95}65%{opacity:.75}to{stroke-dasharray:.55 2;stroke-dashoffset:-1;opacity:0}}
+#stream,#steam{opacity:0;transition:opacity .3s}.pouring #stream{opacity:1}.full #steam{opacity:1}
 #hello{max-width:540px;margin:0}
 #links{display:flex;flex-wrap:wrap;justify-content:center;gap:0.25rem 2.25rem;margin:0;font:1.5rem var(--pixel)}
 #links svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

@@ -210,7 +210,7 @@ let cups = 0, busy = false, grab = null, moved = false;
 const place = (x, y, r = 0) => kettle.style.transform = `translate(${x}px,${y}px) rotate(${r}deg)`;
 const show = () => {
   $('#level').style.transform = `translateY(${80 - cups * 25}px)`;
-  tea.classList.toggle('full', cups === 3); tea.classList.toggle('warm', cups > 0);
+  tea.classList.toggle('full', cups === 3);
   $('#teaLine').textContent = ['pour us some tea', 'a little more', 'nearly there', 'perfect. let’s talk'][cups];
 };
 function pour() {
