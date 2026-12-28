@@ -66,7 +66,11 @@ figure{position:relative;margin:0;width:100%;padding:1rem;background:#fbf7ec;box
 #kettle.held{cursor:grabbing;transition:none}
 #cup{cursor:pointer}
 #level{transform:translateY(80px);transition:transform .9s}
-#stream,#steam{opacity:0;transition:opacity .3s}.pouring #stream{opacity:1}.full #steam{opacity:1}
+#stream,#steam{opacity:0;transition:opacity .3s}.pouring #stream{opacity:1}.warm:not(.pouring) #steam{opacity:1}
+/* steam: each line is a short wisp that travels up and fades */
+path.doodle.wisp{stroke-width:5.500;stroke:var(--soft);vector-effect:none}.wisp{pointer-events:none;animation:wisp 3.400s ease-in-out infinite}.wisp:nth-child(2){animation-delay:-1.200s}.wisp:nth-child(3){animation-delay:-2.300s}
+.pouring #kettle .wisp,#kettle.held .wisp{visibility:hidden}
+@keyframes wisp{from{stroke-dasharray:.55 2;stroke-dashoffset:.55;opacity:0}25%{opacity:.95}65%{opacity:.75}to{stroke-dasharray:.55 2;stroke-dashoffset:-1;opacity:0}}
 #hello{max-width:540px;margin:0}
 #links{display:flex;flex-wrap:wrap;justify-content:center;gap:0.25rem 2.25rem;margin:0;font:1.5rem var(--pixel)}
 #links svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -201,3 +205,6 @@ section,#project{position:relative}
 .says i{position:absolute;left:0;right:0;top:49%;translate:0 -50%;width:min-content;margin:auto;font-style:normal;text-align:center}
 @media(max-width:900px){.says{translate:-63.600% 0;bottom:100%;width:5.500rem;font-size:.8125rem}.says g{transform:translate(-36px,5px)}}
 @media(max-width:374px){.says{width:4.600rem;font-size:.6875rem}}
+/* the cloud floats a little, its dots light up from her head to the cloud */
+.live .says{animation:float 2.800s ease-in-out infinite alternate}@keyframes float{to{transform:translateY(-5px)}}
+.live .says circle{animation:dot 2.400s ease-in-out infinite}.live .says circle:first-child{animation-delay:.4s}@keyframes dot{0%,60%,100%{opacity:1}30%{opacity:.25}}
