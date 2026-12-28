@@ -58,11 +58,6 @@ figure{position:relative;margin:0;width:100%;padding:1rem;background:#fbf7ec;box
 #portrait{position:relative}#portrait img+svg{position:absolute;inset:0}
 .tape{position:absolute;z-index:1;left:28%;top:-24px;width:44%;height:46px;background:#f6d873d9;transform:rotate(-4deg);clip-path:polygon(0 0,2% 20%,0 40%,2% 60%,0 80%,2% 100%,99% 100%,100% 80%,98% 60%,100% 40%,98% 20%,100% 0)}
 #bio p{margin:1rem 0 0}
-#nights{display:flex;flex-wrap:wrap;gap:0.25rem 1.75rem;margin:1rem 0 0}
-#nights button{font:1.5rem/1 var(--pixel);min-height:44px;padding:0 0.25rem;background:none;border:0;border-bottom:2px solid transparent;color:var(--c);cursor:pointer}
-#nights button[aria-pressed=true]{border-color:currentColor}
-#nights button:nth-child(1){--c:var(--red)}#nights button:nth-child(2){--c:var(--blue)}#nights button:nth-child(3){--c:var(--green)}
-[data-wear]{display:none}[data-wear].on{display:block}
 
 #contact{gap:1rem;text-align:center;background:var(--board);transition:background .4s}
 .night #kettle path[stroke="#1b2329"]{stroke:#b3a797}

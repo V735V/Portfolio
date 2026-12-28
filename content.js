@@ -8,15 +8,10 @@ const SITE = {
   // photo: put a picture in /images and write "images/me.jpg". Empty = the drawn portrait.
   photo: "",
   about: [
-    "I'm Hassan, a master's student in Computer Science at Technische Universität Dresden. I like building software that takes the repetitive work off people's hands: bots that run a community, scripts that move paperwork along, systems that keep a hotel's bookings straight.",
-    "I did my bachelor's in Computer Science at Government College University Faisalabad, where I was also class representative, the go-between for faculty and students. Now my courses run from machine learning and large language models to systems engineering and design patterns.",
-    "I speak Urdu, Punjabi and English, and I'm learning German (A2). So far I have been a…"
-  ],
-  // each word puts something on the portrait. wear: "headphones", "glasses" or "hat"
-  nights: [
-    { word: "bot builder", wear: "headphones" },
-    { word: "student", wear: "glasses" },
-    { word: "tourism intern", wear: "hat" }
+    "Hey, I'm Muhammad Hassan Nawaz, but you can call me Hassan.",
+    "I like tinkering with things and understanding how they work beyond the surface. I'm comfortable being a beginner, and I don't mind making mistakes or taking the unconventional route along the way.",
+    "Recently I've been touching grass quite a lot. You'll probably find me reading classic literature, at the gym, running, cycling, hiking, or catching up on anime (yes, that's where Yoruichi gets her name). I also love little side quests: a new place, a different culture, or just a random curiosity.",
+    "I speak Urdu, Punjabi and English, and I'm learning German. I can also read Arabic without being able to speak it, and I know a couple of things in Japanese, probably thanks to the anime."
   ],
 
   // work and studies: same fields as projects, plus when and where. Add another { ... } to either list.

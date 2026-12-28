@@ -71,12 +71,9 @@ ${cut('M46 400 Q50 292 122 276 L200 276 Q272 292 276 400 Z', '#2f8f4e')}${cut('M
 ${cut('M98 168 Q98 96 161 94 Q224 96 224 168 Q222 256 161 260 Q100 256 98 168 Z', '#b8724a')}
 ${cut('M88 176 Q72 74 160 66 Q250 72 234 176 Q224 126 190 124 Q150 136 116 122 Q96 138 88 176 Z', '#1b2329')}
 ${pen('M124 180 Q134 188 144 180 M178 180 Q188 188 198 180 M161 184 L155 208 L165 209 M140 228 Q161 244 182 228 M96 322 L96 392 M226 322 L226 392 M130 300 Q161 326 192 300')}`;
-const wear = `<g data-wear="headphones"><path d="M84 176 Q76 44 161 44 Q246 44 238 176" fill="none" stroke="#d93a2b" stroke-width="13"/>${cut('M70 156 L98 156 L98 214 L70 214 Z', '#d93a2b')}${cut('M224 156 L252 156 L252 214 L224 214 Z', '#d93a2b')}</g>
-<g data-wear="glasses"><g fill="#d3e3ea99" stroke="#2459ad" stroke-width="8"><circle cx="131" cy="180" r="26"/><circle cx="191" cy="180" r="26"/><path d="M157 178 L165 178 M105 176 L92 170 M217 176 L230 170" fill="none"/></g></g>
-<g data-wear="hat">${cut('M52 116 Q160 84 270 116 Q262 138 160 128 Q62 138 52 116 Z', '#b8620f')}${cut('M100 108 Q96 34 160 34 Q226 34 220 108 Q160 96 100 108 Z', '#ee8a1d')}${cut('M100 92 Q160 80 221 92 L221 108 Q160 96 100 108 Z', '#2459ad')}</g>`;
 $('#portrait').innerHTML = SITE.photo
-  ? `<img src="${esc(SITE.photo)}" alt="${esc(SITE.name)}"><svg viewBox="0 0 320 400" aria-hidden="true">${wear}</svg>`
-  : `<svg viewBox="0 0 320 400" role="img" aria-label="Cut-paper portrait">${person}${wear}</svg>`;
+  ? `<img src="${esc(SITE.photo)}" alt="${esc(SITE.name)}">`
+  : `<svg viewBox="0 0 320 400" role="img" aria-label="Cut-paper portrait">${person}</svg>`;
 
 /* ---------- words ---------- */
 $('#welcome').textContent = SITE.welcome;
@@ -85,7 +82,6 @@ $('#note').textContent = SITE.sampleNote;
 $('#hello').textContent = SITE.contact;
 $('#foot').textContent = `${SITE.name}, ${new Date().getFullYear()}`;
 $('#bio').innerHTML = SITE.about.map(t => `<p>${esc(t)}</p>`).join('');
-$('#nights').innerHTML = SITE.nights.map(n => `<button type="button" aria-pressed="false" data-w="${esc(n.wear)}">${esc(n.word)}</button>`).join('');
 const ICON = {
   resume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500 L15 2.500 L19.500 7 L19.500 21.500 L5 21.500 Z M8.500 11 L16 11 M8.500 14.500 L16 14.500 M8.500 18 L13 18"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 L21 5 L21 19 L3 19 Z M3 6 L12 13 L21 6"/></svg>',
@@ -167,12 +163,6 @@ function lights() {
   document.startViewTransition(set).finished.finally(() => root.classList.remove('flip'));
 }
 press(lamp, lights);
-$('#nights').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const on = b.getAttribute('aria-pressed') !== 'true';
-  b.setAttribute('aria-pressed', on);
-  document.querySelector(`[data-wear="${b.dataset.w}"]`)?.classList.toggle('on', on);
-});
 
 /* ---------- terminal ---------- */
 const out = $('#out'), cmd = $('#cmd'), typed = [];
@@ -182,7 +172,7 @@ const mail = SITE.links.map(l => `${l.label}: ${l.url.replace('mailto:', '')}`).
 const dated = list => list.map(s => `${s.when}\n  ${s.title}, ${s.where}`).join('\n');
 const CMDS = {
   help: () => 'try: whoami, ls projects, open modmail, skills, experience, education, resume, contact, where, lights, cat, clear',
-  whoami: () => SITE.about[0],
+  whoami: () => `${SITE.name}, ${SITE.what}`,
   ls: () => SITE.projects.map(p => `${p.id.padEnd(12)}${p.title}`).join('\n') + '\n\nopen one with: open ' + SITE.projects[0].id,
   open: a => { const p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === a || p.title.toLowerCase() === a); if (!p) return 'which one? ' + [...SITE.projects, ...SITE.work, ...SITE.studies].map(p => p.id).join(', '); location.hash = p.id; return 'opening ' + p.title; },
   skills: () => SITE.skills.map(s => `${s.shelf}: ${s.books.join(', ')}`).join('\n'),
