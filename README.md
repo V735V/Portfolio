@@ -6,7 +6,7 @@ I didn't want another page with a list of links, so I made it a room you can cli
 
 ## Things to try
 
-- Pull the lamp to switch between light and dark mode.
+- Click the lamp to switch between light and dark mode.
 - Click the window to fly to Dresden, where I live.
 - Click the computer to use a small terminal.
 - Click Yoruichi and ask her about me.
@@ -15,14 +15,6 @@ I didn't want another page with a list of links, so I made it a room you can cli
 ## Built with
 
 Plain HTML, CSS and JavaScript. There is no framework and nothing to install.
-
-## Run it
-
-Open `index.html` in your browser. Or start a local server and go to http://localhost:8000:
-
-```bash
-python3 -m http.server 8000
-```
 
 ## Where things are
 
@@ -39,7 +31,3 @@ python3 -m http.server 8000
 ## Branches
 
 `main` is the finished version. I work on `dev` and move things over when I'm happy with them.
-
-## Say hi
-
-[LinkedIn](https://www.linkedin.com/in/hassannaawz) · [GitHub](https://github.com/V735V)
