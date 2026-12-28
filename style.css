@@ -31,7 +31,7 @@ nav a:hover svg{transform:rotate(-4deg) scale(1.06)}
 
 section{padding:8rem max(5vw,1rem);display:grid;justify-items:center;align-content:center}
 #home{gap:1rem;padding-block:5.5rem 1.5rem}
-#room{width:min(100%,calc((100svh - 292px)*1.34),1000px);min-width:min(100%,340px);height:auto;overflow:visible}
+#room{width:min(100%,calc((100svh - 292px)*1.41),1000px);min-width:min(100%,340px);height:auto;overflow:visible}
 #room text{font:23px var(--pixel);fill:var(--ink);text-anchor:middle}
 #sky{fill:var(--sky)}#sun{fill:var(--sun)}
 .bar{stroke:#f7f1e3;stroke-width:8;fill:none}
