@@ -1,36 +1,35 @@
-# Hassan Nawaz: portfolio
+# My portfolio
 
-My personal website: a small hand-drawn room you can click around in, with my projects, work, education and a cat called Yoruichi.
+Hi, I'm Hassan, a computer science master's student at TU Dresden. This is my portfolio website.
 
-Plain HTML, CSS and JavaScript. No framework, no build step, nothing to install.
+I didn't want another page with a list of links, so I made it a room you can click around in. My cat Yoruichi lives there. She's black with golden eyes, inspired by Yoruichi from Bleach, and she's asleep most of the time.
 
-## Run it
+## Things to try
 
-Open `index.html` in a browser, or start a small local server and go to http://localhost:8000:
+- Click the lamp to switch between light and dark mode.
+- Click the window to fly to Dresden, where I live.
+- Click the clock to see what time it is for me. It's bright when it's day in Dresden and dark when it's night.
+- Click the computer to use a small terminal.
+- Click Yoruichi and ask her about me.
+- Pour some tea on the last page.
 
-```bash
-python3 -m http.server 8000
-```
+## Built with
 
-## What is where
+Plain HTML, CSS and JavaScript. There is no framework and nothing to install.
 
-| File | What it does |
+## Where things are
+
+| File | What's inside |
 |---|---|
-| `content.js` | All the words, links, projects, education and Yoruichi's answers |
-| `index.html` | The page structure and the drawn room |
-| `style.css` | Colours, sizes and layout. Light and dark colours are at the top |
-| `script.js` | Builds the pages from `content.js`: room, lamp, window to Dresden, terminal, tea |
-| `cat.js` | Yoruichi: her poses, where she sits (`PERCHES`) and the chat |
-| `files/` | The CV as a PDF, and the picture of it shown on the resume page |
-| `images/` | Photos, once there are some |
+| `content.js` | All my texts, links, projects and Yoruichi's answers |
+| `index.html` | The page and the drawn room |
+| `style.css` | Colours, sizes and layout |
+| `script.js` | The lamp, the window, the clock, the terminal, the tea and the project pages |
+| `cat.js` | Yoruichi, her poses and the chat |
+| `files/` | My CV |
+| `files/fonts/` | The two fonts, Pixelify Sans and Instrument Sans, with their licences |
+| `images/` | Photos |
 
-## Change something
+## Branches
 
-- **Words, links, projects:** edit `content.js`. Most changes need nothing else.
-- **Photos:** put them in `images/` and point `photo`, `image` or `gallery` at them in `content.js`.
-- **CV:** replace both the PDF and its picture in `files/`.
-- **Text sizes:** they use rem in steps of 4px. Keep new ones on those steps.
-
-## Put it online
-
-Any static host works, because it is only files. For GitHub Pages: Settings > Pages > deploy from the `main` branch. On a free GitHub account, Pages needs the repository to be public.
+`main` is the finished version. I work on `dev` and move things over when I'm happy with them.

@@ -5,18 +5,16 @@ const SITE = {
   what: "computer science master's student at TU Dresden",
   sampleNote: "",
 
+  // the last words, at the very bottom
+  bye: "Have a lovely day!",
+
   // photo: put a picture in /images and write "images/me.jpg". Empty = the drawn portrait.
   photo: "",
   about: [
-    "I'm Hassan, a master's student in Computer Science at Technische Universität Dresden. I like building software that takes the repetitive work off people's hands: bots that run a community, scripts that move paperwork along, systems that keep a hotel's bookings straight.",
-    "I did my bachelor's in Computer Science at Government College University Faisalabad, where I was also class representative, the go-between for faculty and students. Now my courses run from machine learning and large language models to systems engineering and design patterns.",
-    "I speak Urdu, Punjabi and English, and I'm learning German (A2). So far I have been a…"
-  ],
-  // each word puts something on the portrait. wear: "headphones", "glasses" or "hat"
-  nights: [
-    { word: "bot builder", wear: "headphones" },
-    { word: "student", wear: "glasses" },
-    { word: "tourism intern", wear: "hat" }
+    "Hey, I'm Muhammad Hassan Nawaz, but you can call me Hassan.",
+    "I like tinkering with things and understanding how they work beyond the surface. I'm comfortable being a beginner, and I don't mind making mistakes or taking the unconventional route along the way.",
+    "Recently I've been touching grass quite a lot. You'll probably find me reading classic literature, at the gym, running, cycling, hiking, or catching up on anime (yes, that's where Yoruichi gets her name). I also love little side quests: a new place, a different culture, or just a random curiosity.",
+    "I speak Urdu, Punjabi and English, and I'm learning German. I can also read Arabic without being able to speak it, and I know a couple of things in Japanese, probably thanks to the anime."
   ],
 
   // work and studies: same fields as projects, plus when and where. Add another { ... } to either list.
@@ -58,7 +56,7 @@ const SITE = {
   ],
 
   // what is outside the window. Moved? Change the words here (the drawing is in script.js, under "the view").
-  place: { now: "right now i'm here", city: "dresden, germany", zone: "Europe/Berlin" },
+  place: { now: "right now i'm here", city: "dresden, germany", zone: "Europe/Berlin", time: "my time in dresden" },
 
   // the resume page: pages are pictures of the PDF to read on screen, file is what people download.
   // When your CV changes, replace both. Set resume to null to hide it.
@@ -66,7 +64,7 @@ const SITE = {
 
   contact: "I'm looking for a working student job or internship in software, ideally near Dresden. Say hi!",
   links: [
-    { label: "mail", url: "mailto:hassannaawz@gmail.com", subject: "Hello from your portfolio" },
+    { label: "mail", url: "mailto:hassannaawz@gmail.com", subject: "Hello from your portfolio website" },
     { label: "linkedin", url: "https://www.linkedin.com/in/hassannaawz" },
     { label: "github", url: "https://github.com/V735V" }
   ],
@@ -87,12 +85,16 @@ const SITE = {
       { words: ["skill", "tech", "stack", "programming", "programming language", "coding", "code", "tool", "technologies"], say: ["Python, C++, JavaScript and SQL, plus Pandas, Scikit-learn, Docker, Linux and more. They're all on the shelf. Ask me about one by name."], links: [["see the shelf", "#skills"]] },
       { words: ["study", "studying", "studies", "education", "degree", "university", "course", "student", "graduate"], say: ["A master's in Computer Science at TU Dresden, until October 2028. Before that, a bachelor's in Computer Science at Government College University Faisalabad."],
         links: [["the master's", "#msc"], ["the bachelor's", "#bsc"]] },
-      { words: ["experience", "job", "worked", "career", "company"], say: ["Hassan was a computer science intern at the Government of Punjab's Department of Tourist Services, from January to March 2026."], links: [["open the internship", "#internship"]] },
-      { words: ["speak", "spoken", "language", "german", "deutsch", "english", "urdu", "punjabi"], say: ["Urdu, Punjabi and English, and German is on the way (A2). I only speak meow."] },
+      { words: ["experience", "job", "worked", "at work", "career", "company"], say: ["Hassan was a computer science intern at the Government of Punjab's Department of Tourist Services, from January to March 2026."], links: [["open the internship", "#internship"]] },
+      { words: ["speak", "spoken", "language", "german", "deutsch", "english", "urdu", "punjabi", "arabic", "japanese"], say: ["Urdu, Punjabi and English, and German is on the way (A2). Hassan can also read Arabic, and knows a little Japanese. I only speak meow."] },
       { words: ["machine learning", "ml", "llm", "large language model", "data science"], say: ["Machine learning is part of both degrees, large language models are in the master's, and NumPy, Pandas and Scikit-learn are on the shelf."], links: [["the master's", "#msc"], ["see the shelf", "#skills"]] },
       { words: ["contact", "email", "mail", "reach", "linkedin", "github", "message", "talk to hassan", "get in touch"], say: ["The mail and LinkedIn links are next to the kettle. Pour some tea while you're there."], links: [["take me there", "#contact"]] },
       { words: ["resume", "résumé", "cv", "curriculum vitae", "download"], say: ["One resume, freshly sat on."], links: [["open the resume", "#resume"]] },
-      { words: ["hire", "hiring", "available", "availability", "internship offer", "salary", "working student", "freelance"], say: ["That's above my pay grade, and I'm paid in tuna. Best to ask Hassan directly."], links: [["contact Hassan", "#contact"]] },
+      { words: ["hire", "hiring", "available", "availability", "internship offer", "salary", "working student", "freelance", "looking for", "look for", "job offer", "need a job", "want a job", "open to work", "werkstudent"], say: ["Yes! Hassan is looking for a working student job or internship in software, ideally near Dresden. I'd hire Hassan myself, but I pay in tuna."], links: [["contact Hassan", "#contact"], ["open the resume", "#resume"]] },
+      { words: ["hobby", "hobbies", "for fun", "free time", "interests", "sport", "gym", "running", "cycling", "hiking", "reading", "books"], say: ["Classic literature, the gym, running, cycling, hiking and anime. And side quests. I prefer naps."], links: [["about Hassan", "#about"]] },
+      { words: ["anime", "bleach", "manga"], say: ["My name comes from Bleach. That Yoruichi turns into a black cat. I just stayed one."] },
+      { words: ["grade", "gpa", "cgpa", "marks"], say: ["3.75 out of 4.0 in the bachelor's. That's a 1.3 in German grades."], links: [["the bachelor's", "#bsc"]] },
+      { words: ["time", "clock", "timezone", "time zone"], say: ["There's a clock on the wall, set to Dresden time. I go by nap time."], links: [["look at the clock", "#time"]] },
       { words: ["who is hassan", "who's hassan", "who made this"], say: ["Hassan is a master's student in Computer Science at TU Dresden who builds bots and systems that take repetitive work off people's hands."], links: [["about Hassan", "#about"]] },
       { fallback: true, words: ["hassan"], say: ["Hassan is a master's student in Computer Science at TU Dresden who builds bots and systems that take repetitive work off people's hands."], links: [["about Hassan", "#about"]] },
       { words: ["where", "live", "based", "location", "dresden", "city"], say: ["Hassan is in Dresden, Germany. I live on the rug, because it's soft. The window has the better view."], links: [["look out the window", "#dresden"]] },

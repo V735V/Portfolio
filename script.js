@@ -71,21 +71,17 @@ ${cut('M46 400 Q50 292 122 276 L200 276 Q272 292 276 400 Z', '#2f8f4e')}${cut('M
 ${cut('M98 168 Q98 96 161 94 Q224 96 224 168 Q222 256 161 260 Q100 256 98 168 Z', '#b8724a')}
 ${cut('M88 176 Q72 74 160 66 Q250 72 234 176 Q224 126 190 124 Q150 136 116 122 Q96 138 88 176 Z', '#1b2329')}
 ${pen('M124 180 Q134 188 144 180 M178 180 Q188 188 198 180 M161 184 L155 208 L165 209 M140 228 Q161 244 182 228 M96 322 L96 392 M226 322 L226 392 M130 300 Q161 326 192 300')}`;
-const wear = `<g data-wear="headphones"><path d="M84 176 Q76 44 161 44 Q246 44 238 176" fill="none" stroke="#d93a2b" stroke-width="13"/>${cut('M70 156 L98 156 L98 214 L70 214 Z', '#d93a2b')}${cut('M224 156 L252 156 L252 214 L224 214 Z', '#d93a2b')}</g>
-<g data-wear="glasses"><g fill="#d3e3ea99" stroke="#2459ad" stroke-width="8"><circle cx="131" cy="180" r="26"/><circle cx="191" cy="180" r="26"/><path d="M157 178 L165 178 M105 176 L92 170 M217 176 L230 170" fill="none"/></g></g>
-<g data-wear="hat">${cut('M52 116 Q160 84 270 116 Q262 138 160 128 Q62 138 52 116 Z', '#b8620f')}${cut('M100 108 Q96 34 160 34 Q226 34 220 108 Q160 96 100 108 Z', '#ee8a1d')}${cut('M100 92 Q160 80 221 92 L221 108 Q160 96 100 108 Z', '#2459ad')}</g>`;
 $('#portrait').innerHTML = SITE.photo
-  ? `<img src="${esc(SITE.photo)}" alt="${esc(SITE.name)}"><svg viewBox="0 0 320 400" aria-hidden="true">${wear}</svg>`
-  : `<svg viewBox="0 0 320 400" role="img" aria-label="Cut-paper portrait">${person}${wear}</svg>`;
+  ? `<img src="${esc(SITE.photo)}" alt="${esc(SITE.name)}">`
+  : `<svg viewBox="0 0 320 400" role="img" aria-label="Cut-paper portrait">${person}</svg>`;
 
 /* ---------- words ---------- */
 $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
 $('#note').textContent = SITE.sampleNote;
 $('#hello').textContent = SITE.contact;
-$('#foot').textContent = `${SITE.name}, ${new Date().getFullYear()}`;
+$('#foot').textContent = SITE.bye;
 $('#bio').innerHTML = SITE.about.map(t => `<p>${esc(t)}</p>`).join('');
-$('#nights').innerHTML = SITE.nights.map(n => `<button type="button" aria-pressed="false" data-w="${esc(n.wear)}">${esc(n.word)}</button>`).join('');
 const ICON = {
   resume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500 L15 2.500 L19.500 7 L19.500 21.500 L5 21.500 Z M8.500 11 L16 11 M8.500 14.500 L16 14.500 M8.500 18 L13 18"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5 L21 5 L21 19 L3 19 Z M3 6 L12 13 L21 6"/></svg>',
@@ -104,7 +100,7 @@ const spines = [['#f2b61f', '#1b2329'], ['#2459ad', '#fff'], ['#fffaf0', '#1b232
 let bk = 0;
 $('#books').innerHTML = SITE.skills.map(s => `<div class="shelf"><h3>${esc(s.shelf)}</h3><ul>${s.books.map(b => {
   const [bg, fg] = spines[bk % 7], i = bk++;
-  return `<li style="background:${bg};color:${fg};height:${150 + i * 37 % 40}px;--w:${42 + i * 5 % 13}px">${esc(b)}</li>`;
+  return `<li style="background:${bg};color:${fg};--h:${130 + i * 37 % 36}px;--w:${42 + i * 5 % 13}px">${esc(b)}</li>`;
 }).join('')}</ul></div>`).join('');
 // a normal website downloads the file by itself; inside a claude.ai preview the page has to ask
 document.addEventListener('click', async e => {
@@ -144,9 +140,9 @@ ${pen('M60 880 Q90 870 120 880 T180 880 M250 905 Q280 895 310 905 T370 905 M800 
 ${cut('M-20 846 L-20 792 L420 798 L440 812 L440 856 L418 856 Q412 822 376 822 Q340 822 334 856 L306 856 Q300 820 262 820 Q224 820 218 856 L190 856 Q184 818 144 818 Q104 818 98 856 L70 856 Q62 818 24 818 Q-10 818 -20 846 Z', '#d9b27a')}
 <g id="boat">${cut('M660 836 L884 832 L862 866 L684 868 Z', '#fffaf0')}<g id="deck">${cut('M700 836 L700 808 L840 806 L840 834 Z', '#f7f1e3')}</g>${cut('M744 808 L744 776 L762 776 L762 808 Z', '#1b2329')}${cut('M744 788 L744 780 L762 780 L762 788 Z', '#d93a2b')}${lit('M712 816 h12 v10 h-12 Z M734 816 h12 v10 h-12 Z M770 815 h12 v10 h-12 Z M792 815 h12 v10 h-12 Z M814 815 h12 v10 h-12 Z')}<path d="M676 852 L872 849" stroke="#2f8f4e" stroke-width="5"/><g id="smoke" fill="#fffaf0"><circle cx="752" cy="762" r="8"/><circle cx="742" cy="742" r="11"/><circle cx="726" cy="722" r="14"/></g></g>
 <ellipse id="splash" cx="770" cy="884" rx="80" ry="10" fill="none" stroke="#fffaf0" stroke-width="2.500"/>`;
-$('#now').textContent = SITE.place.now; $('#city').textContent = SITE.place.city;
+$('#now').textContent = SITE.place.now; $('#city').textContent = SITE.place.city; $('#mine').textContent = SITE.place.time;
 snip(document);
-$('#view').hidden = true;
+$('#view').hidden = $('#dial').hidden = true;
 
 /* ---------- lamp and portrait ---------- */
 const press = (el, fn) => { el.addEventListener('click', fn); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
@@ -167,12 +163,6 @@ function lights() {
   document.startViewTransition(set).finished.finally(() => root.classList.remove('flip'));
 }
 press(lamp, lights);
-$('#nights').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const on = b.getAttribute('aria-pressed') !== 'true';
-  b.setAttribute('aria-pressed', on);
-  document.querySelector(`[data-wear="${b.dataset.w}"]`)?.classList.toggle('on', on);
-});
 
 /* ---------- terminal ---------- */
 const out = $('#out'), cmd = $('#cmd'), typed = [];
@@ -182,7 +172,7 @@ const mail = SITE.links.map(l => `${l.label}: ${l.url.replace('mailto:', '')}`).
 const dated = list => list.map(s => `${s.when}\n  ${s.title}, ${s.where}`).join('\n');
 const CMDS = {
   help: () => 'try: whoami, ls projects, open modmail, skills, experience, education, resume, contact, where, lights, cat, clear',
-  whoami: () => SITE.about[0],
+  whoami: () => `${SITE.name}, ${SITE.what}`,
   ls: () => SITE.projects.map(p => `${p.id.padEnd(12)}${p.title}`).join('\n') + '\n\nopen one with: open ' + SITE.projects[0].id,
   open: a => { const p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === a || p.title.toLowerCase() === a); if (!p) return 'which one? ' + [...SITE.projects, ...SITE.work, ...SITE.studies].map(p => p.id).join(', '); location.hash = p.id; return 'opening ' + p.title; },
   skills: () => SITE.skills.map(s => `${s.shelf}: ${s.books.join(', ')}`).join('\n'),
@@ -249,7 +239,9 @@ press($('#cup'), () => { if (!busy) { cups = 0; show(); } });
 const dark = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 < 140; };
 function route() {
   const id = decodeURIComponent(location.hash.slice(1)), life = [...SITE.work, ...SITE.studies], list = life.some(p => p.id === id) ? life : SITE.projects, i = list.findIndex(p => p.id === id), p = list[i];
-  const cv = id === 'resume' && SITE.resume, was = $('#main').hidden;
+  const cv = id === 'resume' && SITE.resume, on = p ? p.title : cv ? 'Resume' : { [VIEW]: 'Where I am', [TIME]: 'My time' }['#' + id];
+  document.title = (on ? on + ' | ' : '') + SITE.name;
+  const was = $('#main').hidden;
   $('#main').hidden = !!(p || cv); $('#project').hidden = !(p || cv); document.body.classList.toggle('reading', !!(p || cv));
   if (cv) {
         $('#project').innerHTML = `<div class="cv"><div class="cvbar"><h1>resume</h1><a class="get" href="${esc(cv.file)}" download><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M12 3 L12 15 M6.500 10 L12 15.500 L17.500 10 M4 20 L20 20"/></svg>download</a></div><p class="tap">Tap the page to zoom in or out.</p>
@@ -258,28 +250,26 @@ function route() {
     document.querySelectorAll('.sheet').forEach(s => { s.onclick = () => s.classList.toggle('zoom'); s.onkeydown = e => { if (e.key === 'Enter') s.onclick(); }; });
     scrollTo({ top: 0, behavior: 'instant' }); return;
   }
-  if (!p) { if (was) document.getElementById(id && '#' + id !== VIEW ? id : 'home')?.scrollIntoView({ behavior: 'instant' }); return; }
+  if (!p) { if (was) document.getElementById(id && ![VIEW, TIME].includes('#' + id) ? id : 'home')?.scrollIntoView({ behavior: 'instant' }); return; }
   const next = list[(i + 1) % list.length];
   document.body.style.setProperty('--p', p.color); document.body.style.setProperty('--t', dark(p.color) ? '#fff' : '#1b2329');
   $('#project').innerHTML = `<div class="top"><div><div><h1>${esc(p.title)}</h1><p>${esc(p.intro)}</p></div><div class="big">${picture(p)}</div></div></div>
   <div class="body"><div><h2>${esc(p.kind)}</h2>${p.when ? `<p class="at">${esc(p.when)}</p><p class="at">${esc(p.where)}</p>` : ''}${p.site ? `<p><a class="more" href="${esc(p.site)}" target="_blank" rel="noopener">visit website</a></p>` : ''}${p.grade ? `<p><b>${esc(p.grade)}</b></p>` : ''}${p.learned ? '' : `<ul>${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`}</div><div>${p.story.map(t => `<p>${esc(t)}</p>`).join('')}${p.learned ? `<h2>what i learned</h2><dl>${p.learned.map(([c, t]) => `<div><dt>${esc(c)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}</div>
   ${p.steps ? `<ol class="flow">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
   ${p.gallery ? `<div class="gal">${p.gallery.map(g => `<img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy">`).join('')}</div>` : ''}</div>
-  <div class="go">${list === SITE.projects ? '<a href="#projects">all projects</a>' : SITE.work.includes(p) ? '<a href="#work">work experience</a>' : '<a href="#studies">studies</a>'}<a href="#${esc(next.id)}">next: ${esc(next.title)}</a></div>`;
+  <div class="go">${list === SITE.projects ? '<a href="#projects">all projects</a>' : SITE.work.includes(p) ? '<a href="#work">work experience</a>' : '<a href="#studies">studies</a>'}<a href="#${esc(next.id)}">next: <b>${esc(next.title)}</b></a></div>`;
   snip($('#project')); scrollTo({ top: 0, behavior: 'instant' });
 }
 /* ---------- the trip: fly through the window and back. Its address is #dresden, so the back button works ---------- */
 const view = $('#view'), scene = $('#scene'), home = $('#home'), pane = $('#sky'), VIEW = '#dresden';
-let away = false, flying = false;
-const tick = () => $('#clock').textContent = `it's ${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: SITE.place.zone }).format(new Date())} there`;
-setInterval(tick, 10000); tick();
+let away = false, told = false, flying = false;
 async function fly() {
   const go = location.hash === VIEW;
-  if (flying || go === away) return;
+  if (flying || go === away || (go && told)) return;
   flying = true;
   root.classList.add('flying'); root.classList.remove('landed');
   if (go) { opener = document.activeElement; scrollTo({ top: 0, behavior: 'instant' }); }
-  view.hidden = false; tick();
+  view.hidden = false;
   // the scene is fixed behind the window pane, at the size it will have once the pane fills the screen
   const p = pane.getBoundingClientRect(), h = home.getBoundingClientRect(), s = Math.max(innerWidth / p.width, innerHeight / p.height) * 1.03;
   const cx = p.x + p.width / 2, cy = p.y + p.height / 2, dx = innerWidth / 2 - cx, dy = innerHeight / 2 - cy;
@@ -300,7 +290,7 @@ async function fly() {
   $('#main').inert = $('header').inert = go; view.hidden = !go;
   if (go) $('#inside').focus({ preventScroll: true }); else (opener?.isConnected && opener !== document.body ? opener : $('#window')).focus({ preventScroll: true });
   dispatchEvent(new Event('landed'));
-  fly();
+  fly(); tell();
 }
 let opener = null;
 press($('#window'), () => location.hash = VIEW);
@@ -312,9 +302,52 @@ addEventListener('resize', () => {
   const s = Math.max(innerWidth / 116, innerHeight / 140) * 1.03;
   scene.style.setProperty('--w', 116 * s + 'px'); scene.style.setProperty('--h', 140 * s + 'px');
 });
-addEventListener('hashchange', fly);
 
-addEventListener('hashchange', route); route(); fly();
+/* ---------- the clock: Hassan's time, on the wall and big at #time. It follows day and night in Dresden, not the lamp ---------- */
+const dial = $('#dial'), TIME = '#time';
+function tick() {
+  const now = new Date(), p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: SITE.place.zone, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'longOffset' }).formatToParts(now).map(x => [x.type, x.value]));
+  const h = +p.hour, m = +p.minute, summer = /2/.test(p.timeZoneName);
+  // roughly how long the sun is up in Dresden: about 8 hours in december, 16 in june, around midday
+  const half = 6.2 + 2.1 * Math.cos(((p.month - 6) * 30.4 + +p.day - 21) / 365 * 2 * Math.PI), noon = summer ? 13.1 : 12.1;
+  root.classList.toggle('late', Math.abs(h + m / 60 - noon) > half);
+  $('#clock').textContent = `${p.hour}:${p.minute}`;
+  document.querySelectorAll('.hour').forEach(e => e.setAttribute('transform', `rotate(${h % 12 * 30 + m / 2})`));
+  document.querySelectorAll('.min').forEach(e => e.setAttribute('transform', `rotate(${m * 6})`));
+}
+setInterval(tick, 5000); tick();
+// fly into the clock: the small one grows into the big one, and its sky spreads out from behind it
+async function tell() {
+  const go = location.hash === TIME;
+  if (flying || go === told || (go && away)) return;
+  flying = true;
+  root.classList.add('telling'); root.classList.remove('told');
+  if (go) { opener = document.activeElement; scrollTo({ top: 0, behavior: 'instant' }); }
+  dial.hidden = false; tick();
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const a = $('#watch .face').getBoundingClientRect(), b = $('#big .face').getBoundingClientRect(), h = home.getBoundingClientRect(), s = b.width / a.width;
+    const ax = a.x + a.width / 2, ay = a.y + a.height / 2, bx = b.x + b.width / 2, by = b.y + b.height / 2;
+    const o = { duration: go ? 1500 : 1150, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'both', direction: go ? 'normal' : 'reverse' };
+    home.style.transformOrigin = `${ax - h.x}px ${ay - h.y}px`; dial.style.transformOrigin = '0 0';
+    const all = [
+      home.animate({ transform: ['none', `translate(${bx - ax}px,${by - ay}px) scale(${s})`] }, o),
+      dial.animate({ transform: [`translate(${ax - bx / s}px,${ay - by / s}px) scale(${1 / s})`, 'none'],
+        clipPath: [`circle(${b.width * .62}px at ${bx}px ${by}px)`, `circle(${Math.hypot(Math.max(bx, innerWidth - bx), Math.max(by, innerHeight - by)) + 4}px at ${bx}px ${by}px)`] }, o)
+    ];
+    await Promise.all(all.map(x => x.finished)); all.forEach(x => x.cancel());
+  }
+  told = go; flying = false;
+  root.classList.toggle('told', go); root.classList.toggle('telling', go);
+  $('#main').inert = $('header').inert = go; dial.hidden = !go;
+  if (go) $('#shut').focus({ preventScroll: true }); else (opener?.isConnected && opener !== document.body ? opener : $('#watch')).focus({ preventScroll: true });
+  dispatchEvent(new Event('landed'));
+  fly(); tell();
+}
+press($('#watch'), () => location.hash = TIME);
+$('#shut').addEventListener('click', goInside);
+addEventListener('keydown', e => { if (e.key === 'Escape' && told) goInside(); });
+
+addEventListener('hashchange', () => { route(); fly(); tell(); }); route(); fly(); tell();
 
 /* ---------- header: see-through, but the page fades out softly just before it reaches the links ---------- */
 const head = $('header'), veil = $('#veil'), links = [...document.querySelectorAll('nav a')];
