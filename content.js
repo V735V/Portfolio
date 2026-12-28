@@ -56,7 +56,7 @@ const SITE = {
   ],
 
   // what is outside the window. Moved? Change the words here (the drawing is in script.js, under "the view").
-  place: { now: "right now i'm here", city: "dresden, germany", zone: "Europe/Berlin" },
+  place: { now: "right now i'm here", city: "dresden, germany", zone: "Europe/Berlin", time: "my time in dresden" },
 
   // the resume page: pages are pictures of the PDF to read on screen, file is what people download.
   // When your CV changes, replace both. Set resume to null to hide it.

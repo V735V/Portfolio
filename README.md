@@ -8,6 +8,7 @@ I didn't want another page with a list of links, so I made it a room you can cli
 
 - Click the lamp to switch between light and dark mode.
 - Click the window to fly to Dresden, where I live.
+- Click the clock to see what time it is for me. It's bright when it's day in Dresden and dark when it's night.
 - Click the computer to use a small terminal.
 - Click Yoruichi and ask her about me.
 - Pour some tea on the last page.
@@ -23,7 +24,7 @@ Plain HTML, CSS and JavaScript. There is no framework and nothing to install.
 | `content.js` | All my texts, links, projects and Yoruichi's answers |
 | `index.html` | The page and the drawn room |
 | `style.css` | Colours, sizes and layout |
-| `script.js` | The lamp, the window, the terminal, the tea and the project pages |
+| `script.js` | The lamp, the window, the clock, the terminal, the tea and the project pages |
 | `cat.js` | Yoruichi, her poses and the chat |
 | `files/` | My CV |
 | `images/` | Photos |

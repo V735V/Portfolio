@@ -140,9 +140,9 @@ ${pen('M60 880 Q90 870 120 880 T180 880 M250 905 Q280 895 310 905 T370 905 M800 
 ${cut('M-20 846 L-20 792 L420 798 L440 812 L440 856 L418 856 Q412 822 376 822 Q340 822 334 856 L306 856 Q300 820 262 820 Q224 820 218 856 L190 856 Q184 818 144 818 Q104 818 98 856 L70 856 Q62 818 24 818 Q-10 818 -20 846 Z', '#d9b27a')}
 <g id="boat">${cut('M660 836 L884 832 L862 866 L684 868 Z', '#fffaf0')}<g id="deck">${cut('M700 836 L700 808 L840 806 L840 834 Z', '#f7f1e3')}</g>${cut('M744 808 L744 776 L762 776 L762 808 Z', '#1b2329')}${cut('M744 788 L744 780 L762 780 L762 788 Z', '#d93a2b')}${lit('M712 816 h12 v10 h-12 Z M734 816 h12 v10 h-12 Z M770 815 h12 v10 h-12 Z M792 815 h12 v10 h-12 Z M814 815 h12 v10 h-12 Z')}<path d="M676 852 L872 849" stroke="#2f8f4e" stroke-width="5"/><g id="smoke" fill="#fffaf0"><circle cx="752" cy="762" r="8"/><circle cx="742" cy="742" r="11"/><circle cx="726" cy="722" r="14"/></g></g>
 <ellipse id="splash" cx="770" cy="884" rx="80" ry="10" fill="none" stroke="#fffaf0" stroke-width="2.500"/>`;
-$('#now').textContent = SITE.place.now; $('#city').textContent = SITE.place.city;
+$('#now').textContent = SITE.place.now; $('#city').textContent = SITE.place.city; $('#mine').textContent = SITE.place.time;
 snip(document);
-$('#view').hidden = true;
+$('#view').hidden = $('#dial').hidden = true;
 
 /* ---------- lamp and portrait ---------- */
 const press = (el, fn) => { el.addEventListener('click', fn); el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
@@ -248,7 +248,7 @@ function route() {
     document.querySelectorAll('.sheet').forEach(s => { s.onclick = () => s.classList.toggle('zoom'); s.onkeydown = e => { if (e.key === 'Enter') s.onclick(); }; });
     scrollTo({ top: 0, behavior: 'instant' }); return;
   }
-  if (!p) { if (was) document.getElementById(id && '#' + id !== VIEW ? id : 'home')?.scrollIntoView({ behavior: 'instant' }); return; }
+  if (!p) { if (was) document.getElementById(id && ![VIEW, TIME].includes('#' + id) ? id : 'home')?.scrollIntoView({ behavior: 'instant' }); return; }
   const next = list[(i + 1) % list.length];
   document.body.style.setProperty('--p', p.color); document.body.style.setProperty('--t', dark(p.color) ? '#fff' : '#1b2329');
   $('#project').innerHTML = `<div class="top"><div><div><h1>${esc(p.title)}</h1><p>${esc(p.intro)}</p></div><div class="big">${picture(p)}</div></div></div>
@@ -261,15 +261,13 @@ function route() {
 /* ---------- the trip: fly through the window and back. Its address is #dresden, so the back button works ---------- */
 const view = $('#view'), scene = $('#scene'), home = $('#home'), pane = $('#sky'), VIEW = '#dresden';
 let away = false, flying = false;
-const tick = () => $('#clock').textContent = `it's ${new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: SITE.place.zone }).format(new Date())} there`;
-setInterval(tick, 10000); tick();
 async function fly() {
   const go = location.hash === VIEW;
   if (flying || go === away) return;
   flying = true;
   root.classList.add('flying'); root.classList.remove('landed');
   if (go) { opener = document.activeElement; scrollTo({ top: 0, behavior: 'instant' }); }
-  view.hidden = false; tick();
+  view.hidden = false;
   // the scene is fixed behind the window pane, at the size it will have once the pane fills the screen
   const p = pane.getBoundingClientRect(), h = home.getBoundingClientRect(), s = Math.max(innerWidth / p.width, innerHeight / p.height) * 1.03;
   const cx = p.x + p.width / 2, cy = p.y + p.height / 2, dx = innerWidth / 2 - cx, dy = innerHeight / 2 - cy;
@@ -304,7 +302,39 @@ addEventListener('resize', () => {
 });
 addEventListener('hashchange', fly);
 
-addEventListener('hashchange', route); route(); fly();
+/* ---------- the clock: Hassan's time, on the wall and big at #time. It follows day and night in Dresden, not the lamp ---------- */
+const dial = $('#dial'), TIME = '#time';
+function tick() {
+  const now = new Date(), p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: SITE.place.zone, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZoneName: 'longOffset' }).formatToParts(now).map(x => [x.type, x.value]));
+  const h = +p.hour, m = +p.minute, summer = /2/.test(p.timeZoneName);
+  // roughly how long the sun is up in Dresden: about 8 hours in december, 16 in june, around midday
+  const half = 6.2 + 2.1 * Math.cos(((p.month - 6) * 30.4 + +p.day - 21) / 365 * 2 * Math.PI), noon = summer ? 13.1 : 12.1;
+  root.classList.toggle('late', Math.abs(h + m / 60 - noon) > half);
+  $('#clock').textContent = `${p.hour}:${p.minute}`;
+  document.querySelectorAll('.hour').forEach(e => e.setAttribute('transform', `rotate(${h % 12 * 30 + m / 2})`));
+  document.querySelectorAll('.min').forEach(e => e.setAttribute('transform', `rotate(${m * 6})`));
+}
+setInterval(tick, 5000); tick();
+let asked = null;
+async function tell() {
+  const go = location.hash === TIME, fade = { duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 350, easing: 'ease' };
+  if (go !== dial.hidden) return;
+  $('#main').inert = $('header').inert = go; root.classList.toggle('telling', go);
+  if (go) {
+    asked = document.activeElement; dial.hidden = false; tick();
+    dial.animate({ opacity: [0, 1] }, fade); $('#shut').focus({ preventScroll: true });
+  } else {
+    await dial.animate({ opacity: [1, 0] }, fade).finished;
+    if (location.hash === TIME) return tell();
+    dial.hidden = true; if (location.hash !== VIEW) (asked?.isConnected && asked !== document.body ? asked : $('#watch')).focus({ preventScroll: true });
+  }
+}
+press($('#watch'), () => location.hash = TIME);
+$('#shut').addEventListener('click', goInside);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !dial.hidden) goInside(); });
+addEventListener('hashchange', tell);
+
+addEventListener('hashchange', route); route(); fly(); tell();
 
 /* ---------- header: see-through, but the page fades out softly just before it reaches the links ---------- */
 const head = $('header'), veil = $('#veil'), links = [...document.querySelectorAll('nav a')];
