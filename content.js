@@ -3,6 +3,8 @@ const SITE = {
   name: "Hassan Nawaz",
   welcome: "hi, i'm hassan. come on in.",
   what: "computer science master's student at TU Dresden",
+  // the line under it, which leads to the contact links. Found a job? Empty it: ""
+  seek: "looking for a working student job or internship",
   sampleNote: "",
 
   // the last words, at the very bottom
@@ -85,12 +87,16 @@ const SITE = {
       { words: ["skill", "tech", "stack", "programming", "programming language", "coding", "code", "tool", "technologies"], say: ["Python, C++, JavaScript and SQL, plus Pandas, Scikit-learn, Docker, Linux and more. They're all on the shelf. Ask me about one by name."], links: [["see the shelf", "#skills"]] },
       { words: ["study", "studying", "studies", "education", "degree", "university", "course", "student", "graduate"], say: ["A master's in Computer Science at TU Dresden, until October 2028. Before that, a bachelor's in Computer Science at Government College University Faisalabad."],
         links: [["the master's", "#msc"], ["the bachelor's", "#bsc"]] },
-      { words: ["experience", "job", "worked", "career", "company"], say: ["Hassan was a computer science intern at the Government of Punjab's Department of Tourist Services, from January to March 2026."], links: [["open the internship", "#internship"]] },
-      { words: ["speak", "spoken", "language", "german", "deutsch", "english", "urdu", "punjabi"], say: ["Urdu, Punjabi and English, and German is on the way (A2). I only speak meow."] },
+      { words: ["experience", "job", "worked", "at work", "career", "company"], say: ["Hassan was a computer science intern at the Government of Punjab's Department of Tourist Services, from January to March 2026."], links: [["open the internship", "#internship"]] },
+      { words: ["speak", "spoken", "language", "german", "deutsch", "english", "urdu", "punjabi", "arabic", "japanese"], say: ["Urdu, Punjabi and English, and German is on the way (A2). Hassan can also read Arabic, and knows a little Japanese. I only speak meow."] },
       { words: ["machine learning", "ml", "llm", "large language model", "data science"], say: ["Machine learning is part of both degrees, large language models are in the master's, and NumPy, Pandas and Scikit-learn are on the shelf."], links: [["the master's", "#msc"], ["see the shelf", "#skills"]] },
       { words: ["contact", "email", "mail", "reach", "linkedin", "github", "message", "talk to hassan", "get in touch"], say: ["The mail and LinkedIn links are next to the kettle. Pour some tea while you're there."], links: [["take me there", "#contact"]] },
       { words: ["resume", "résumé", "cv", "curriculum vitae", "download"], say: ["One resume, freshly sat on."], links: [["open the resume", "#resume"]] },
-      { words: ["hire", "hiring", "available", "availability", "internship offer", "salary", "working student", "freelance"], say: ["That's above my pay grade, and I'm paid in tuna. Best to ask Hassan directly."], links: [["contact Hassan", "#contact"]] },
+      { words: ["hire", "hiring", "available", "availability", "internship offer", "salary", "working student", "freelance", "looking for", "look for", "job offer", "need a job", "want a job", "open to work", "werkstudent"], say: ["Yes! Hassan is looking for a working student job or internship in software, ideally near Dresden. I'd hire Hassan myself, but I pay in tuna."], links: [["contact Hassan", "#contact"], ["open the resume", "#resume"]] },
+      { words: ["hobby", "hobbies", "for fun", "free time", "interests", "sport", "gym", "running", "cycling", "hiking", "reading", "books"], say: ["Classic literature, the gym, running, cycling, hiking and anime. And side quests. I prefer naps."], links: [["about Hassan", "#about"]] },
+      { words: ["anime", "bleach", "manga"], say: ["My name comes from Bleach. That Yoruichi turns into a black cat. I just stayed one."] },
+      { words: ["grade", "gpa", "cgpa", "marks"], say: ["3.75 out of 4.0 in the bachelor's. That's a 1.3 in German grades."], links: [["the bachelor's", "#bsc"]] },
+      { words: ["time", "clock", "timezone", "time zone"], say: ["There's a clock on the wall, set to Dresden time. I go by nap time."], links: [["look at the clock", "#time"]] },
       { words: ["who is hassan", "who's hassan", "who made this"], say: ["Hassan is a master's student in Computer Science at TU Dresden who builds bots and systems that take repetitive work off people's hands."], links: [["about Hassan", "#about"]] },
       { fallback: true, words: ["hassan"], say: ["Hassan is a master's student in Computer Science at TU Dresden who builds bots and systems that take repetitive work off people's hands."], links: [["about Hassan", "#about"]] },
       { words: ["where", "live", "based", "location", "dresden", "city"], say: ["Hassan is in Dresden, Germany. I live on the rug, because it's soft. The window has the better view."], links: [["look out the window", "#dresden"]] },

@@ -78,6 +78,7 @@ $('#portrait').innerHTML = SITE.photo
 /* ---------- words ---------- */
 $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
+$('#seek').textContent = SITE.seek; $('#seek').hidden = !SITE.seek;
 $('#note').textContent = SITE.sampleNote;
 $('#hello').textContent = SITE.contact;
 $('#foot').textContent = SITE.bye;
@@ -100,7 +101,7 @@ const spines = [['#f2b61f', '#1b2329'], ['#2459ad', '#fff'], ['#fffaf0', '#1b232
 let bk = 0;
 $('#books').innerHTML = SITE.skills.map(s => `<div class="shelf"><h3>${esc(s.shelf)}</h3><ul>${s.books.map(b => {
   const [bg, fg] = spines[bk % 7], i = bk++;
-  return `<li style="background:${bg};color:${fg};height:${150 + i * 37 % 40}px;--w:${42 + i * 5 % 13}px">${esc(b)}</li>`;
+  return `<li style="background:${bg};color:${fg};--h:${130 + i * 37 % 36}px;--w:${42 + i * 5 % 13}px">${esc(b)}</li>`;
 }).join('')}</ul></div>`).join('');
 // a normal website downloads the file by itself; inside a claude.ai preview the page has to ask
 document.addEventListener('click', async e => {
@@ -239,7 +240,9 @@ press($('#cup'), () => { if (!busy) { cups = 0; show(); } });
 const dark = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 < 140; };
 function route() {
   const id = decodeURIComponent(location.hash.slice(1)), life = [...SITE.work, ...SITE.studies], list = life.some(p => p.id === id) ? life : SITE.projects, i = list.findIndex(p => p.id === id), p = list[i];
-  const cv = id === 'resume' && SITE.resume, was = $('#main').hidden;
+  const cv = id === 'resume' && SITE.resume, on = p ? p.title : cv ? 'Resume' : { [VIEW]: 'Where I am', [TIME]: 'My time' }['#' + id];
+  document.title = (on ? on + ' | ' : '') + SITE.name;
+  const was = $('#main').hidden;
   $('#main').hidden = !!(p || cv); $('#project').hidden = !(p || cv); document.body.classList.toggle('reading', !!(p || cv));
   if (cv) {
         $('#project').innerHTML = `<div class="cv"><div class="cvbar"><h1>resume</h1><a class="get" href="${esc(cv.file)}" download><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M12 3 L12 15 M6.500 10 L12 15.500 L17.500 10 M4 20 L20 20"/></svg>download</a></div><p class="tap">Tap the page to zoom in or out.</p>
@@ -255,7 +258,7 @@ function route() {
   <div class="body"><div><h2>${esc(p.kind)}</h2>${p.when ? `<p class="at">${esc(p.when)}</p><p class="at">${esc(p.where)}</p>` : ''}${p.site ? `<p><a class="more" href="${esc(p.site)}" target="_blank" rel="noopener">visit website</a></p>` : ''}${p.grade ? `<p><b>${esc(p.grade)}</b></p>` : ''}${p.learned ? '' : `<ul>${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`}</div><div>${p.story.map(t => `<p>${esc(t)}</p>`).join('')}${p.learned ? `<h2>what i learned</h2><dl>${p.learned.map(([c, t]) => `<div><dt>${esc(c)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}</div>
   ${p.steps ? `<ol class="flow">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
   ${p.gallery ? `<div class="gal">${p.gallery.map(g => `<img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy">`).join('')}</div>` : ''}</div>
-  <div class="go">${list === SITE.projects ? '<a href="#projects">all projects</a>' : SITE.work.includes(p) ? '<a href="#work">work experience</a>' : '<a href="#studies">studies</a>'}<a href="#${esc(next.id)}">next: ${esc(next.title)}</a></div>`;
+  <div class="go">${list === SITE.projects ? '<a href="#projects">all projects</a>' : SITE.work.includes(p) ? '<a href="#work">work experience</a>' : '<a href="#studies">studies</a>'}<a href="#${esc(next.id)}">next: <b>${esc(next.title)}</b></a></div>`;
   snip($('#project')); scrollTo({ top: 0, behavior: 'instant' });
 }
 /* ---------- the trip: fly through the window and back. Its address is #dresden, so the back button works ---------- */

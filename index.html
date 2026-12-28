@@ -4,8 +4,11 @@
 <meta name="claude:search" content="Hassan Nawaz's personal portfolio website, drawn as a cut-paper room for a computer science student. Visitors click the bookshelf, portrait, computer, phone and lamp, open pinned cards for projects, studies and work, chat with a studio cat that answers questions, type commands in a working terminal, read skills off book spines and pour tea by the contact links. Bright red, blue, yellow and green paper colours, pixel lettering. Also: developer portfolio, online CV.">
 <meta name="description" content="Hassan Nawaz, master's student in Computer Science at TU Dresden. Projects, skills and contact.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Pixelify+Sans:wght@400;500&display=swap">
+<link rel="icon" href="files/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="files/icon.png">
+<!-- what people see when the link is shared. Once the site has an address, write it in front of files/preview.png -->
+<meta property="og:type" content="website"><meta property="og:title" content="Hassan Nawaz">
+<meta property="og:description" content="Computer science master's student at TU Dresden, looking for a working student job or internship.">
+<meta property="og:image" content="files/preview.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script>try { if (localStorage.getItem("lights") === "off") document.documentElement.classList.add("night"); } catch {}</script></head><body>
 
@@ -108,6 +111,7 @@
   </svg>
   <h1 id="welcome"></h1>
   <p id="what"></p>
+  <a id="seek" href="#contact"></a>
   <a class="next" href="#projects" aria-label="Go to projects"><svg viewBox="0 0 30 42" width="30" height="42" class="doodle" aria-hidden="true"><path d="M15 3 Q13 18 15 37 M4 26 Q11 31 15 38 Q19 30 27 25"/></svg></a>
 </section>
 
@@ -117,12 +121,12 @@
 
 <section id="studies"><h2>where i studied</h2><div id="steps" class="cards"></div></section>
 
+<section id="skills"><h2>on my shelf</h2><div id="books"></div></section>
+
 <section id="about">
   <figure><i class="tape"></i><div id="portrait"></div></figure>
   <div><h2>about me</h2><div id="bio"></div></div>
 </section>
-
-<section id="skills"><h2>on my shelf</h2><div id="books"></div></section>
 
 <section id="terminal"><h2>ask the computer</h2>
   <div id="crt"><div id="screen">

@@ -27,6 +27,7 @@ Plain HTML, CSS and JavaScript. There is no framework and nothing to install.
 | `script.js` | The lamp, the window, the clock, the terminal, the tea and the project pages |
 | `cat.js` | Yoruichi, her poses and the chat |
 | `files/` | My CV |
+| `files/fonts/` | The two fonts, Pixelify Sans and Instrument Sans, with their licences |
 | `images/` | Photos |
 
 ## Branches
