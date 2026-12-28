@@ -3,8 +3,6 @@ const SITE = {
   name: "Hassan Nawaz",
   welcome: "hi, i'm hassan. come on in.",
   what: "computer science master's student at TU Dresden",
-  // the line under it, which leads to the contact links. Found a job? Empty it: ""
-  seek: "looking for a working student job or internship",
   sampleNote: "",
 
   // the last words, at the very bottom

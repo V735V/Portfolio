@@ -78,7 +78,6 @@ $('#portrait').innerHTML = SITE.photo
 /* ---------- words ---------- */
 $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
-$('#seek').textContent = SITE.seek; $('#seek').hidden = !SITE.seek;
 $('#note').textContent = SITE.sampleNote;
 $('#hello').textContent = SITE.contact;
 $('#foot').textContent = SITE.bye;
