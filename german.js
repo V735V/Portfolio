@@ -49,7 +49,7 @@ const GERMAN = {
   // the cards on the main page
   items: {
     modmail: { title: "ModMail-Ticketbot", kind: "Discord-Bot", ask: ["ticketbot"], intro: "Ein Ticketsystem in den Direktnachrichten von Discord, das viele Server gleichzeitig betreut." },
-    vanity: { title: "Vanity, ein Moderationsbot", kind: "Discord-Bot", ask: ["moderationsbot", "moderiert"], intro: "Ein Discord-Bot, der die tägliche Moderation übernimmt und die Daten jedes Servers getrennt hält." },
+    vanity: { title: "Moderationsbot", kind: "Discord-Bot", ask: ["moderationsbot", "moderiert"], intro: "Ein Discord-Bot, der die tägliche Moderation übernimmt und die Daten jedes Servers getrennt hält." },
     hotel: { title: "Hotelverwaltung", kind: "Web-App", ask: ["hotelverwaltung", "buchung"], intro: "Eine Webanwendung, die einen Hotelaufenthalt von der Buchung bis zur Rechnung begleitet." },
     internship: { title: "Praktikum in der Informatik", when: "Januar bis März 2026", where: "Regierung von Punjab, Abteilung für touristische Dienste, Lahore, Pakistan",
       ask: ["praktikum", "praktikant", "berufserfahrung", "regierung"], intro: "Drei Monate, in denen ich Papierkram einer Behörde so aufbereitet habe, dass ein Computer damit arbeiten kann." },

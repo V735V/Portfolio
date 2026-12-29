@@ -243,7 +243,7 @@ const dark = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 
 $('#project').lang = 'en'; // these pages are not translated yet
 const named = () => {
   const id = decodeURIComponent(location.hash.slice(1)), p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === id);
-  const on = p ? p.title : id === 'resume' && SITE.resume ? 'Resume' : id === 'privacy' ? 'Privacy' : { [VIEW]: tr('Where I am'), [TIME]: tr('My time') }['#' + id];
+  const on = p ? p.name || p.title : id === 'resume' && SITE.resume ? 'Resume' : id === 'privacy' ? 'Privacy' : { [VIEW]: tr('Where I am'), [TIME]: tr('My time') }['#' + id];
   document.title = (on ? on + ' | ' : '') + SITE.name;
 };
 function route() {
@@ -267,7 +267,7 @@ function route() {
   if (!p) { if (was) document.getElementById(id && ![VIEW, TIME].includes('#' + id) ? id : 'home')?.scrollIntoView({ behavior: 'instant' }); return; }
   const next = list[(i + 1) % list.length];
   document.body.style.setProperty('--p', p.color); document.body.style.setProperty('--t', dark(p.color) ? '#fff' : '#1b2329');
-  $('#project').innerHTML = `<div class="top"><div><div><h1>${esc(p.title)}</h1><p>${esc(p.intro)}</p></div><div class="big">${picture(p)}</div></div></div>
+  $('#project').innerHTML = `<div class="top"><div><div><h1>${esc(p.name || p.title)}</h1><p>${esc(p.intro)}</p></div><div class="big">${picture(p)}</div></div></div>
   <div class="body"><div><h2>${esc(p.kind)}</h2>${p.when ? `<p class="at">${esc(p.when)}</p><p class="at">${esc(p.where)}</p>` : ''}${[[p.site, 'visit website'], [p.code, 'view code'], [p.demo, 'try the demo server']].map(([url, text]) => url ? `<p><a class="more" href="${esc(url)}" target="_blank" rel="noopener">${text}</a></p>` : '').join('')}${p.grade ? `<p><b>${esc(p.grade)}</b></p>` : ''}${p.learned ? '' : `<ul>${p.did.map(d => `<li>${esc(d)}</li>`).join('')}</ul>`}</div><div>${p.story.map(t => `<p>${esc(t)}</p>`).join('')}${p.learned ? `<h2>what i learned</h2><dl>${p.learned.map(([c, t]) => `<div><dt>${esc(c)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}</div>
   ${p.steps ? `<ol class="flow">${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
   ${p.gallery ? `<div class="gal">${p.gallery.map(g => `<img src="${esc(g)}" alt="${esc(p.title)}" loading="lazy">`).join('')}</div>` : ''}</div>
