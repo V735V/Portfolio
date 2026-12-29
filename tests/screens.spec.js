@@ -70,3 +70,20 @@ for (const width of [320, 375, 768, 1366]) {
     expect(gap).toBeGreaterThan(4);
   });
 }
+
+for (const [width, height] of [[320, 640], [375, 780], [430, 932], [768, 1024], [901, 700], [1280, 600], [1280, 720], [1366, 650], [1366, 768], [1440, 780], [1920, 1080]]) {
+  test(`${width} by ${height} pixels: the cat does not cover the title above the computer`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    for (const lang of ['en', 'de']) {
+      await page.goto('/?lang=' + lang);
+      await page.evaluate(() => document.fonts.ready);
+      // she is beside the title or below it, also when she lifts her head (6 pixels)
+      await expect.poll(() => page.evaluate(() => {
+        const words = document.createRange();
+        words.selectNodeContents(document.querySelector('#terminal h2'));
+        const title = words.getBoundingClientRect(), cat = document.querySelector('#terminal .kitty').getBoundingClientRect();
+        return Math.max(cat.left - title.right, cat.top - 6 - title.bottom);
+      }), { message: lang }).toBeGreaterThanOrEqual(0);
+    }
+  });
+}
