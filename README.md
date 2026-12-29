@@ -12,7 +12,7 @@ I didn't want another page with a list of links, so I made it a room you can cli
 - Click the computer to use a small terminal.
 - Click Yoruichi and ask her about me.
 - Pour some tea on the last page.
-- Click the paper sign on the house to read the main page in German. The project pages are still English.
+- Click "en de" at the end of the menu to read the main page in German. The project pages are still English.
 
 ## Built with
 

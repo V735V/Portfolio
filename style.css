@@ -26,12 +26,14 @@ header{pointer-events:none}header a{pointer-events:auto;color:var(--ink);transit
 header.away:not(:focus-within){transform:translateY(-110%);opacity:0}
 nav a[aria-current] svg path{stroke-width:3.2}
 header>a{display:block;line-height:0}
-/* the sign has the size of the house (--home) and hangs on its chimney. Only the part beside the house can be clicked */
-header{--home:50px}header>a svg{width:var(--home)}
-#lang{margin:0 auto 0 calc(var(--home)*-.25);padding:0;border:0;background:none;color:var(--ink);line-height:0;transition:color .3s;pointer-events:none}.reading #lang{display:none}
-#lang svg{width:calc(var(--home)*1.0833);overflow:visible}#lang .hit{fill:none;pointer-events:all;cursor:pointer}#lang text{font:30px var(--pixel);text-anchor:middle;fill:#1b2329}.string{fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.paper{fill:#f2b61f}#lang.de .paper{fill:#2459ad}#lang.de text{fill:#fffaf0}.sway{transform-origin:82px 12px}.sign{transform-origin:82px 38px}
-@media(hover:hover){#lang:hover .sway{animation:sway 1.400s ease-in-out infinite}}@keyframes sway{25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}
+/* both languages at the end of the menu, with a pen circle around the one you are reading */
+header{--home:50px}header>a svg{width:var(--home)}header nav{margin-left:auto}
+#lang{display:flex;gap:.375rem;margin:0 0 0 clamp(.75rem,3vw,2.5rem);padding:0;border:0;background:none;flex:none;font:1.25rem/1 var(--pixel);color:var(--soft);pointer-events:auto;cursor:pointer;transition:color .3s}.reading #lang{display:none}
+#lang span{position:relative;padding:1rem .625rem;transition:color .3s}#lang svg{position:absolute;inset:6px 0 4px;width:100%;height:calc(100% - 10px);overflow:visible}
+#lang path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-dasharray:1 1.200;stroke-dashoffset:1.100;transition:stroke-dashoffset .3s ease-in}
+#lang:not(.de) [lang=en],#lang.de [lang=de]{color:var(--ink)}#lang:not(.de) [lang=en] path,#lang.de [lang=de] path{stroke-dashoffset:0;transition:stroke-dashoffset .65s .22s cubic-bezier(.4,0,.2,1)}
+/* pointing at it starts the circle around the other one */
+@media(hover:hover){#lang:hover span{color:var(--ink)}#lang:not(.de,.done):hover [lang=de] path,#lang.de:not(.done):hover [lang=en] path{stroke-dashoffset:.72;transition-timing-function:ease-out}}
 #room text,.says i,.shelf h3{transform-box:fill-box;transform-origin:50% 50%}
 nav{display:flex;gap:clamp(1rem,4vw,3.5rem);font:1.25rem/1 var(--pixel)}
 nav a{position:relative;padding:1rem 0.25rem;text-decoration:none}
@@ -199,7 +201,7 @@ section,#project{position:relative}
 .card p{flex-direction:column;gap:.25rem;margin-top:1.25rem;font-size:1rem}.card b{font-weight:600;font-size:1.375rem;line-height:1.2}
 @media(max-width:700px){
   .sheet.zoom img{width:820px;max-width:none}.tap{display:block}#catbtn{--w:88px;--h:73px;right:46px;bottom:calc(min(530px,100svh - 165px) + 2px)}.big{margin-top:1.5rem}.sheet{margin-top:0.5rem}#chat{right:12px;bottom:12px;width:calc(100vw - 24px);height:min(530px,calc(100svh - 165px))}
-  header{padding-inline:0.75rem}nav{font-size:1.125rem;gap:1rem}header{--home:42px}
+  header{padding-inline:0.75rem}nav{font-size:1.0625rem;gap:.875rem}header{--home:42px}#lang{gap:0;margin-left:.625rem;font-size:1.0625rem}#lang span{padding:1rem .4375rem}#lang svg{inset:9px 0 7px;height:calc(100% - 16px)}
   section{padding-block:5rem}#home{padding-top:6.5rem}
   #room text{font-size:33px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 1.5rem}
@@ -212,8 +214,8 @@ section,#project{position:relative}
   #home{min-height:0}#jobs article{grid-template-columns:minmax(0,1fr)}#jobs .card{width:min(100%,15rem)}#jobs h3{font-size:1.5rem}#steps:has(>:nth-child(2):last-child){width:100%}#what{font-size:1.125rem}body{font-size:1rem}.cards{row-gap:4rem}.card b{font-size:1.25rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media(max-width:400px){nav,:lang(de) nav{font-size:1.0625rem;gap:.625rem}:lang(de) nav{font-size:1rem}header{padding-inline:.625rem}}
-@media(max-width:359px){nav,:lang(de) nav{font-size:1rem;gap:.5rem}header{padding-inline:.5rem .625rem}header{--home:36px}:lang(de) .card b{font-size:1.125rem}}
+@media(max-width:400px){nav{font-size:1rem;gap:.625rem}:lang(de) nav{font-size:.9375rem;gap:.625rem}header{--home:38px;padding-inline:.625rem .5rem}#lang{font-size:1rem;margin-left:.375rem}}
+@media(max-width:359px){nav,:lang(de) nav{font-size:.8125rem;gap:.5rem}header{--home:34px;padding-inline:.5rem .375rem}#lang{font-size:.9375rem}#lang span{padding-inline:.375rem}:lang(de) .card b{font-size:1.125rem}}
 @media(max-width:600px){.body dl{grid-template-columns:minmax(0,1fr)}}
 /* the last dot of the cloud sits right above the middle of her head */
 .says{position:absolute;left:50%;translate:-89.300% 0;bottom:calc(100% - 8px);width:8.500rem;aspect-ratio:140/106;pointer-events:none;font:1.125rem/1.1 var(--pixel);color:#1b2329}
