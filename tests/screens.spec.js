@@ -30,3 +30,17 @@ for (const [width, height] of sizes) {
     }
   });
 }
+
+for (const [width, height] of [[1024, 768], [1366, 768], [1440, 900], [1920, 1080]]) {
+  test(`${width} pixels wide: the computer is wider than its buttons and fits on one page`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const size = await page.evaluate(() => {
+      const keys = [...document.querySelectorAll('#keys button')].map(b => b.getBoundingClientRect());
+      return { computer: document.querySelector('#crt').getBoundingClientRect().width, buttons: keys.at(-1).right - keys[0].left, section: document.querySelector('#terminal').offsetHeight };
+    });
+    expect(size.computer).toBeGreaterThan(size.buttons);
+    expect(size.section).toBeLessThanOrEqual(height);
+  });
+}

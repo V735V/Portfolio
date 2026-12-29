@@ -145,6 +145,8 @@ h3,.top h1{font:600 1.375rem/1.2 "Instrument Sans",Helvetica,Arial,sans-serif;ma
 #terminal{gap:1.75rem}
 #crt{width:min(100%,720px);background:#2f6fd0;padding:clamp(0.75rem,2.4vw,1.5rem);border-radius:14px 18px 12px 20px;box-shadow:0 18px 26px -12px #1b232980}
 #screen{height:min(290px,60svh);overflow:auto;background:#171513;color:#e7e1db;padding:1rem;border-radius:8px;font:1rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+/* on laptops and monitors the screen grows with the window, but the section still fits on one page */
+@media(min-width:901px) and (min-height:600px){#crt{width:min(100%,clamp(820px,66vw,1000px))}#screen{height:clamp(290px,100svh - 448px,460px);font-size:1.125rem}}
 #out div{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0.75rem}#out .you{color:#f2c81f;margin-bottom:0.25rem}
 #ask{display:flex;flex-wrap:wrap;gap:0 0.5rem;align-items:center}#ask label{color:#8fe0a8}
 #cmd{flex:1 1 140px;height:44px;font:inherit;color:inherit;background:none;border:0;outline:0;caret-color:#f2c81f}#ask:focus-within{box-shadow:0 2px #f2c81f}
