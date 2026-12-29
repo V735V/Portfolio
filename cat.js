@@ -78,7 +78,7 @@ function ask(t) {
    at: what the cat is on, x: how far along its top edge, u: cat size as a share of that thing's width (or null for the usual size) */
 const PERCHES = [
   { on: '#home', at: '#rug', x: .5, y: .74, u: .21, pose: 'nap' }, // asleep on the floor
-  { on: '#projects', at: '.card:last-child div', x: .3, pose: 'pat' },
+  { on: '#projects', at: '.card:last-child div', x: .78, pose: 'pat' },
   { on: '#about', at: 'figure', x: .84, pose: 'wave' },
   { on: '#work', at: '.card div', x: .2, pose: 'laptop' },
   { on: '#studies', at: '.card:first-child div', x: .25, pose: 'study' },

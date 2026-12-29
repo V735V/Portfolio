@@ -48,7 +48,6 @@ const GERMAN = {
 
   // the cards on the main page
   items: {
-    modmail: { title: "ModMail-Ticketbot", kind: "Discord-Bot", ask: ["ticketbot"], intro: "Ein Ticketsystem in den Direktnachrichten von Discord, das viele Server gleichzeitig betreut." },
     vanity: { title: "Moderationsbot", kind: "Discord-Bot", ask: ["moderationsbot", "moderiert"], intro: "Ein Discord-Bot, der die tägliche Moderation übernimmt und die Daten jedes Servers getrennt hält." },
     hotel: { title: "Hotelverwaltung", kind: "Web-App", ask: ["hotelverwaltung", "buchung"], intro: "Eine Webanwendung, die einen Hotelaufenthalt von der Buchung bis zur Rechnung begleitet." },
     internship: { title: "Praktikum in der Informatik", when: "Januar bis März 2026", where: "Regierung von Punjab, Abteilung für touristische Dienste, Lahore, Pakistan",
@@ -70,8 +69,8 @@ const GERMAN = {
     hello: "Mrrp. Ich bin Yoruichi, Hassans Katze. Ich kenne alles in diesem Zimmer: Projekte, Skills, Studium und wie du Hassan erreichst. Was möchtest du wissen?",
     hints: ["Was hat Hassan gebaut?", "Kann Hassan Python?", "Was studiert Hassan?", "Darf ich dich streicheln?"],
     answers: [
-      { words: ["projekt", "projekte", "projekten", "gebaut", "gemacht", "programmiert", "entwickelt", "portfolio", "project", "built"], say: ["Bisher drei: ein ModMail-Ticketbot, der Moderationsbot Vanity und eine Hotelverwaltung. Ich habe alle beaufsichtigt, im Schlaf."],
-        links: [["ModMail", "#modmail"], ["Vanity", "#vanity"], ["Hotel", "#hotel"]] },
+      { words: ["projekt", "projekte", "projekten", "gebaut", "gemacht", "programmiert", "entwickelt", "portfolio", "project", "built"], say: ["Bisher zwei: der Moderationsbot Vanity und eine Hotelverwaltung. Ich habe beide beaufsichtigt, im Schlaf."],
+        links: [["Vanity", "#vanity"], ["Hotel", "#hotel"]] },
       { words: ["skill", "kenntnisse", "fähigkeiten", "programmiersprache", "programmiersprachen", "programmieren", "technologien", "was kann hassan", "was kann er", "tech", "stack", "code", "tool"], say: ["Python, C++, JavaScript und SQL, dazu Pandas, Scikit-learn, Docker, Linux und mehr. Alles steht im Regal. Frag mich einfach nach einem Namen."], links: [["zum Regal", "#skills"]] },
       { words: ["studium", "studiert", "studieren", "studiengang", "ausbildung", "abschluss", "universität", "uni", "student", "fertig", "study", "studying", "degree", "university"], say: ["Einen Master in Computer Science an der TU Dresden, bis Oktober 2028. Davor einen Bachelor in Computer Science an der Government College University Faisalabad."],
         links: [["der Master", "#msc"], ["der Bachelor", "#bsc"]] },
