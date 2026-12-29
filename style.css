@@ -93,7 +93,7 @@ figure{position:relative;margin:0;width:100%;padding:1rem;background:#fbf7ec;box
 .go{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem 1.5rem;padding:1.5rem max(5vw,1rem);background:var(--board);font:1.5rem var(--pixel)}.go a{padding:0.5rem 0}.go b{font:600 1.25rem "Instrument Sans",Helvetica,Arial,sans-serif}
 footer{padding:.875rem 1rem .25rem;text-align:center;font:1.25rem/1.2 var(--pixel);background:var(--foot);color:#e7e1db;transition:background .4s}
 footer p{margin:0}footer a{display:inline-block;padding:.5rem 1rem .625rem;font-size:1rem;color:#b3a797;text-underline-offset:4px}footer a:hover{color:#fff}
-.legal{max-width:42rem;margin:auto;padding:7.5rem 1.25rem 4rem;overflow-wrap:break-word}.legal h1{margin:0 0 1.5rem;text-align:center}.legal h2{margin:2rem 0 .375rem;font-size:1.375rem}.legal p{margin:0}.legal p a{color:var(--link)}.legal .at{margin:2.5rem 0 1rem}.bed{position:absolute;inset:auto 0 0;height:1px}
+.legal{max-width:42rem;margin:auto;padding:7.5rem 1.25rem 4rem;overflow-wrap:break-word}.legal h1{margin:0 0 1.5rem;text-align:center;font-size:clamp(2.5rem,6vw,3.5rem)}.legal h2{margin:3rem 0 .5rem;font-size:clamp(1.4375rem,3vw,1.875rem);font-weight:600;line-height:1.2}.legal p{margin:0}.legal p a{color:var(--link)}.legal .at{margin:2.5rem 0 1rem}.bed{position:absolute;inset:auto 0 0;height:1px}
 .body dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem 2rem;margin:1rem 0 0}.body p+h2{margin-top:2.5rem}.body dt{font-weight:600}.body dd{margin:.25rem 0 0}
 .body .at{margin:0.75rem 0 0;font-size:1rem;color:var(--soft)}
 
