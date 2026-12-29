@@ -130,13 +130,13 @@ const SITE = {
   // code: "https://github.com/..." adds a "view code" link, demo: "https://discord.gg/..." adds "try the demo server".
   // gallery: ["images/a.jpg", "images/b.jpg"] adds pictures to the project page.
   projects: [
-    { id: "modmail", ask: ["modmail", "mod mail", "ticket", "ticket bot"], title: "ModMail ticket bot", kind: "Discord bot", art: "ticket", color: "#2f6fd0",
+    { id: "modmail", ask: ["modmail", "mod mail", "ticket", "ticket bot"], title: "ModMail Ticket Bot", kind: "Discord bot", art: "ticket", color: "#2f6fd0",
       intro: "A ticket desk that lives in Discord direct messages and serves many servers at once.",
       did: ["Python", "Discord.py", "SQLAlchemy", "SQLite", "Docker"],
       steps: ["Direct message", "Form", "Staff reply", "Transcript"],
       story: ["Members ask for help by messaging the bot. It collects the details with a form, lets staff reply and manage the ticket, and keeps a transcript of the conversation.",
         "I designed it in modules, with a persistent database behind it, so tickets are stored and not just held in memory. It is deployed with Docker and tested with Pytest."] },
-    { id: "vanity", ask: ["vanity", "moderation", "moderation bot", "moderate", "anti-raid"], title: "Moderation bot", name: "Vanity", kind: "Discord bot", art: "shield", color: "#d93a2b",
+    { id: "vanity", ask: ["vanity", "moderation", "moderation bot", "moderate", "anti-raid"], title: "Moderation Bot", name: "Vanity", kind: "Discord bot", art: "shield", color: "#d93a2b",
       code: "https://github.com/V735V/Vanity", demo: "https://discord.gg/TnpdxPCjPW",
       intro: "A Discord bot that handles the routine moderation and keeps every server's data separate.",
       did: ["Python", "Discord.py", "Discord API", "SQLite", "Docker", "Pytest", "GitHub Actions", "Linux", "Oracle Cloud"],
@@ -146,7 +146,7 @@ const SITE = {
         "One bot can serve several servers, so every record, setting and log belongs to exactly one of them, and tests check that they never mix.",
         "It also has to survive a restart. Before a lockdown it saves each channel's permissions, so unlocking puts back exactly what was there. Temporary bans still end on time, and a newer permanent ban cancels the old timer.",
         "I deployed it with Docker to a Linux server on Oracle Cloud and maintained it there."] },
-    { id: "hotel", ask: ["hotel", "hotel management", "booking"], title: "Hotel management", kind: "Web app", art: "key", color: "#f2b61f",
+    { id: "hotel", ask: ["hotel", "hotel management", "booking"], title: "Hotel Management", kind: "Web app", art: "key", color: "#f2b61f",
       intro: "A web application that follows a hotel stay from the booking to the bill.",
       did: ["SQL", "HTML", "CSS", "JavaScript"],
       steps: ["Booking", "Check-in", "Check-out", "Billing"],
