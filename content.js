@@ -93,8 +93,8 @@ const SITE = {
     nicknames: { "C++": ["cpp"], "JavaScript": ["js"], "Scikit-learn": ["sklearn", "scikit"], "Discord.py": ["discord"], "Oracle Cloud": ["oracle", "cloud"] },
     notOnShelf: ["Java", "React", "TypeScript", "PHP", "Rust", "Kotlin", "Swift", "Ruby", "C#", "Angular", "Vue", "Node.js", "PostgreSQL", "MongoDB", "AWS", "Azure", "Kubernetes", "TensorFlow", "PyTorch", "Django", "Flask"],
     answers: [
-      { words: ["project", "built", "build", "made", "make", "portfolio", "work on"], say: ["Three things so far: a ModMail ticket bot, a moderation bot and a hotel management system. I supervised all of them, asleep."],
-        links: [["ModMail", "#modmail"], ["moderation bot", "#moderation"], ["hotel", "#hotel"]] },
+      { words: ["project", "built", "build", "made", "make", "portfolio", "work on"], say: ["Three things so far: a ModMail ticket bot, a moderation bot called Vanity and a hotel management system. I supervised all of them, asleep."],
+        links: [["ModMail", "#modmail"], ["Vanity", "#vanity"], ["hotel", "#hotel"]] },
       { words: ["skill", "tech", "stack", "programming", "programming language", "coding", "code", "tool", "technologies"], say: ["Python, C++, JavaScript and SQL, plus Pandas, Scikit-learn, Docker, Linux and more. They're all on the shelf. Ask me about one by name."], links: [["see the shelf", "#skills"]] },
       { words: ["study", "studying", "studies", "education", "degree", "university", "course", "student", "graduate"], say: ["A master's in Computer Science at TU Dresden, until October 2028. Before that, a bachelor's in Computer Science at Government College University Faisalabad."],
         links: [["the master's", "#msc"], ["the bachelor's", "#bsc"]] },
@@ -126,6 +126,7 @@ const SITE = {
 
   // art: "campus", "files", "cap", "ticket", "shield", "key", "boat", "lantern", "radio", "leaf", "planet" or "lemon"
   // or image: "images/project.jpg" to use your own picture.
+  // code: "https://github.com/..." adds a "view code" link, demo: "https://discord.gg/..." adds "try the demo server".
   // gallery: ["images/a.jpg", "images/b.jpg"] adds pictures to the project page.
   projects: [
     { id: "modmail", ask: ["modmail", "mod mail", "ticket", "ticket bot"], title: "ModMail ticket bot", kind: "Discord bot", art: "ticket", color: "#2f6fd0",
@@ -134,12 +135,15 @@ const SITE = {
       steps: ["Direct message", "Form", "Staff reply", "Transcript"],
       story: ["Members ask for help by messaging the bot. It collects the details with a form, lets staff reply and manage the ticket, and keeps a transcript of the conversation.",
         "I designed it in modules, with a persistent database behind it, so tickets are stored and not just held in memory. It is deployed with Docker and tested with Pytest."] },
-    { id: "moderation", ask: ["moderation", "moderation bot", "moderate"], title: "Moderation bot", kind: "Discord bot", art: "shield", color: "#d93a2b",
-      intro: "A bot that watches a Discord server in real time and handles the routine moderation.",
-      did: ["Python", "Discord.py", "SQLite", "Linux", "Oracle Cloud", "Docker"],
-      steps: ["Live event", "Message filter", "Role change", "Activity log"],
-      story: ["The bot uses the Discord API to react to events as they happen. It filters messages, manages roles and logs activity.",
-        "I deployed it to a Linux server on Oracle Cloud and maintained it there."] },
+    { id: "vanity", ask: ["vanity", "moderation", "moderation bot", "moderate", "anti-raid"], title: "Vanity moderation bot", kind: "Discord bot", art: "shield", color: "#d93a2b",
+      code: "https://github.com/V735V/Vanity",
+      intro: "A Discord bot that handles the routine moderation and keeps every server's data separate.",
+      did: ["Python", "Discord.py", "SQLite", "Docker", "Pytest", "GitHub Actions", "Linux", "Oracle Cloud"],
+      steps: ["Live event", "Permission check", "Moderation case", "Activity log"],
+      story: ["I originally built Vanity for a private Discord community. It gives moderators numbered cases, temporary bans, activity logs, member verification and protection against join raids. The code on GitHub is a public version with no server data or credentials.",
+        "One bot can serve several servers, so every record, setting and log belongs to exactly one of them, and tests check that they never mix.",
+        "It also has to survive a restart. Before a lockdown it saves each channel's permissions, so unlocking puts back exactly what was there. Temporary bans still end on time, and a newer permanent ban cancels the old timer.",
+        "I deployed it with Docker to a Linux server on Oracle Cloud and maintained it there."] },
     { id: "hotel", ask: ["hotel", "hotel management", "booking"], title: "Hotel management", kind: "Web app", art: "key", color: "#f2b61f",
       intro: "A web application that follows a hotel stay from the booking to the bill.",
       did: ["SQL", "HTML", "CSS", "JavaScript"],
