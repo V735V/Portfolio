@@ -156,6 +156,8 @@ function visit() {
   if (guest) { seen.unobserve(guest.k); guest.k.remove(); cats.splice(cats.indexOf(guest), 1); guest = null; }
   cats.forEach(seat);
   if ($('#project').hidden) return;
+  // on the privacy page she lies on the edge of the footer, away from the text
+  if ($('#project .bed')) { guest = adopt({ on: '#project', at: '.bed', x: .8, pose: 'lie' }); return; }
   const cv = $('#project .sheet'), small = innerWidth < 700, i = items.findIndex(p => '#' + p.id === location.hash);
   guest = adopt({ on: '#project', at: cv ? '.sheet' : '.big', x: cv ? (small ? .86 : .5) : small ? .8 : .2, pose: !cv && !small && i % 2 ? 'sit' : 'lie' });
 }

@@ -80,7 +80,7 @@ $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
 $('#note').textContent = SITE.sampleNote;
 $('#hello').textContent = SITE.contact;
-$('#foot').textContent = SITE.bye;
+$('#foot').innerHTML = `<p>${esc(SITE.bye)}</p><a href="#privacy">privacy</a>`;
 $('#bio').innerHTML = SITE.about.map(t => `<p>${esc(t)}</p>`).join('');
 const ICON = {
   resume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500 L15 2.500 L19.500 7 L19.500 21.500 L5 21.500 Z M8.500 11 L16 11 M8.500 14.500 L16 14.500 M8.500 18 L13 18"/></svg>',
@@ -243,15 +243,19 @@ const dark = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 
 $('#project').lang = 'en'; // these pages are not translated yet
 const named = () => {
   const id = decodeURIComponent(location.hash.slice(1)), p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === id);
-  const on = p ? p.title : id === 'resume' && SITE.resume ? 'Resume' : { [VIEW]: tr('Where I am'), [TIME]: tr('My time') }['#' + id];
+  const on = p ? p.title : id === 'resume' && SITE.resume ? 'Resume' : id === 'privacy' ? 'Privacy' : { [VIEW]: tr('Where I am'), [TIME]: tr('My time') }['#' + id];
   document.title = (on ? on + ' | ' : '') + SITE.name;
 };
 function route() {
   const id = decodeURIComponent(location.hash.slice(1)), life = [...SITE.work, ...SITE.studies], list = life.some(p => p.id === id) ? life : SITE.projects, i = list.findIndex(p => p.id === id), p = list[i];
-  const cv = id === 'resume' && SITE.resume;
+  const cv = id === 'resume' && SITE.resume, legal = id === 'privacy', page = !!(p || cv || legal);
   named();
   const was = $('#main').hidden;
-  $('#main').hidden = !!(p || cv); $('#project').hidden = !(p || cv); document.body.classList.toggle('reading', !!(p || cv));
+  $('#main').hidden = page; $('#project').hidden = !page; document.body.classList.toggle('reading', page);
+  if (legal) {
+    $('#project').innerHTML = `<div class="legal"><h1>privacy</h1>${SITE.privacy.parts.map(([h, t]) => `<h2>${esc(h)}</h2><p>${t}</p>`).join('')}<p class="at">Last changed: ${esc(SITE.privacy.updated)}</p><a class="backto" href="#home">back to the room</a><i class="bed"></i></div>`;
+    scrollTo({ top: 0, behavior: 'instant' }); return;
+  }
   if (cv) {
         $('#project').innerHTML = `<div class="cv"><div class="cvbar"><h1>resume</h1><a class="get" href="${esc(cv.file)}" download><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M12 3 L12 15 M6.500 10 L12 15.500 L17.500 10 M4 20 L20 20"/></svg>download</a></div><p class="tap">Tap the page to zoom in or out.</p>
       ${cv.pages.map((src, n) => `<div class="sheet" tabindex="0" role="group" aria-label="Resume, page ${n + 1}"><img src="${esc(src)}" alt="${esc(SITE.name)}'s resume, page ${n + 1}. The same details are on this site under projects, studies and skills."></div>`).join('')}
@@ -369,7 +373,7 @@ addEventListener('lang', () => {
   hang(inGerman); named();
   document.querySelectorAll('#links a[href^="mailto:"]').forEach((a, i) => { const l = SITE.links.filter(l => l.url.startsWith('mailto:'))[i]; if (l.subject) a.href = l.url + '?subject=' + encodeURIComponent(inGerman ? GERMAN.site.subject : l.subject); });
 });
-const wordy = '#room text,#welcome,#what,nav a,main h2,.card p,#jobs h3,#jobs article>div>p,.more,.shelf h3,#bio p,#hello,#links a,#out,#foot,.says i';
+const wordy = '#room text,#welcome,#what,nav a,main h2,.card p,#jobs h3,#jobs article>div>p,.more,.shelf h3,#bio p,#hello,#links a,#out,#foot p,#foot a,.says i';
 let turning = false;
 async function turn() {
   if (turning) return; turning = true;
@@ -413,7 +417,7 @@ const under = { projects: '#projects', work: '#work', studies: '#work', contact:
 // the veil copies the plain backgrounds behind it, so there is no edge to see, even where two sections meet
 function tint() {
   const paper = getComputedStyle(document.body).backgroundColor, bands = [];
-  document.querySelectorAll('main>section,.top,.cv,.go,#foot').forEach(e => {
+  document.querySelectorAll('main>section,.top,.cv,.legal,.go,#foot').forEach(e => {
     const r = e.getBoundingClientRect(), c = getComputedStyle(e).backgroundColor;
     if (r.height && r.bottom > 0 && r.top < veil.offsetHeight && /^rgb\(/.test(c)) bands.push([r.top, r.bottom, c]);
   });

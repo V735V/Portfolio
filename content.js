@@ -63,6 +63,19 @@ const SITE = {
   resume: { file: "files/Hassan_Nawaz_CV.pdf", pages: ["files/Hassan_Nawaz_CV.png"] },
 
   contact: "I'm looking for a working student job or internship in software, ideally near Dresden. Say hi!",
+  // the page behind "privacy" at the very bottom. Change it when the host changes, or when the site starts to send or save something new
+  privacy: {
+    updated: "December 2026",
+    parts: [
+      ["Who is responsible", 'Muhammad Hassan Nawaz, Dresden, Germany. You can reach me at <a href="mailto:hassannaawz@gmail.com">hassannaawz@gmail.com</a>.'],
+      ["Hosting", 'This site is hosted by GitHub Pages, a service of GitHub, Inc. in the USA. When you visit, GitHub processes technical data such as your IP address, the time and the page you opened, so the site works and stays safe. The legal basis is Art. 6(1)(f) GDPR, my legitimate interest in a safe and working website. More in <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub’s privacy statement</a>.'],
+      ["What this site remembers", "Only the language you chose and whether the lights are on or off. This stays in your browser, and you can delete it there. There are no cookies, no tracking and no ads, and the fonts come from this site itself."],
+      ["The cat and the terminal", "They answer inside your browser. What you type is not sent anywhere and not saved."],
+      ["If you email me", "I use your address and your message only to answer you, and I delete them when they are no longer needed. The legal basis is Art. 6(1)(b) or (f) GDPR."],
+      ["Links", "LinkedIn, GitHub and the university websites have their own privacy rules. They only get data from you when you open them."],
+      ["Your rights", 'You can ask me what data I have about you, and have it corrected, deleted, limited or handed over to you. You can object to processing that is based on legitimate interest. You can also complain to a data protection authority, for example <a href="https://www.datenschutz.sachsen.de/kontakt.html" target="_blank" rel="noopener">the one in Saxony</a>.'],
+    ],
+  },
   links: [
     { label: "mail", url: "mailto:hassannaawz@gmail.com", subject: "Hello from your portfolio website" },
     { label: "linkedin", url: "https://www.linkedin.com/in/hassannaawz" },

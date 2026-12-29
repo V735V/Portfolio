@@ -27,7 +27,7 @@ const GERMAN = {
     "Clock: see what time it is for Hassan": "Uhr: sieh, wie spät es bei Hassan ist", "Studies, on the diploma": "Studium, auf der Urkunde",
     "Work experience, in the briefcase": "Berufserfahrung, in der Aktentasche", "Lamp: dark mode": "Lampe: Dunkelmodus",
     "Drink the tea": "Tee austrinken", "Kettle: pour the tea": "Kessel: Tee einschenken",
-    "Ask the cat": "Frag die Katze", "Close the chat": "Chat schließen", "Cut-paper portrait": "Porträt aus Papier"
+    "privacy": "datenschutz", "Ask the cat": "Frag die Katze", "Close the chat": "Chat schließen", "Cut-paper portrait": "Porträt aus Papier"
   },
 
   site: {
