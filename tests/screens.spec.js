@@ -31,16 +31,42 @@ for (const [width, height] of sizes) {
   });
 }
 
-for (const [width, height] of [[1024, 768], [1366, 768], [1440, 900], [1920, 1080]]) {
+for (const [width, height] of [[1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]]) {
   test(`${width} pixels wide: the computer is wider than its buttons and fits on one page`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     const size = await page.evaluate(() => {
       const keys = [...document.querySelectorAll('#keys button')].map(b => b.getBoundingClientRect());
-      return { computer: document.querySelector('#crt').getBoundingClientRect().width, buttons: keys.at(-1).right - keys[0].left, section: document.querySelector('#terminal').offsetHeight };
+      return { computer: document.querySelector('#crt').getBoundingClientRect().width, height: document.querySelector('#crt').offsetHeight, buttons: keys.at(-1).right - keys[0].left, section: document.querySelector('#terminal').offsetHeight };
     });
     expect(size.computer).toBeGreaterThan(size.buttons);
     expect(size.section).toBeLessThanOrEqual(height);
+    // the shape of a monitor, not a banner
+    expect(size.computer / size.height).toBeGreaterThan(1.4);
+    expect(size.computer / size.height).toBeLessThan(1.8);
+  });
+}
+
+for (const width of [320, 375, 768, 1366]) {
+  test(`${width} pixels wide: the kettle does not touch the title while it pours`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 780 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator('#kettle').press('Enter');
+    await expect(page.locator('#tea')).toHaveClass(/pouring/);
+    // the highest point of the drawn lines, turned with the kettle
+    const gap = await page.evaluate(async () => {
+      const kettle = document.querySelector('#kettle'), title = document.createRange();
+      title.selectNodeContents(document.querySelector('#teaLine'));
+      await Promise.all(kettle.getAnimations().map(a => a.finished));
+      let top = Infinity;
+      for (const p of kettle.querySelectorAll('path')) {
+        const m = p.getScreenCTM(), edge = (parseFloat(getComputedStyle(p).strokeWidth) || 0) / 2 * Math.hypot(m.a, m.b);
+        for (let i = 0; i <= 60; i++) top = Math.min(top, p.getPointAtLength(p.getTotalLength() * i / 60).matrixTransform(m).y - edge);
+      }
+      return top - title.getBoundingClientRect().bottom;
+    });
+    expect(gap).toBeGreaterThan(4);
   });
 }
