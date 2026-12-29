@@ -103,16 +103,35 @@ const GERMAN = {
   }
 };
 
-/* ---------- which language is on. index.html sets it before anything is drawn ---------- */
-const inGerman = document.documentElement.lang === "de";
-const tr = text => inGerman && GERMAN.words[text] || text;                      // one word or line
-const local = p => inGerman ? { ...p, ...GERMAN.items[p.id] } : p;              // one card
-if (inGerman) {
-  const { place, subject, ...rest } = GERMAN.site;
-  Object.assign(SITE, rest); Object.assign(SITE.place, place); Object.assign(SITE.cat, GERMAN.cat);
-  SITE.links.forEach(l => { if (l.subject) l.subject = subject; });
-  // the words written straight into index.html
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  for (let n; n = walk.nextNode();) { const t = n.data.trim(); if (GERMAN.words[t]) n.data = n.data.replace(t, GERMAN.words[t]); }
-  document.querySelectorAll("[aria-label]").forEach(e => e.setAttribute("aria-label", tr(e.getAttribute("aria-label"))));
+/* ---------- switching. The page is always built in english first; speak(true) then swaps the words in place, and speak(false) swaps them back ---------- */
+let inGerman = false;
+const everyWord = new Map(Object.entries(GERMAN.words));
+{
+  const pair = (en, de) => { if (typeof en === "string" && en && de) everyWord.set(en, de); };
+  const { place, about, ...site } = GERMAN.site;
+  for (const k in site) pair(SITE[k], site[k]);
+  for (const k in place) pair(SITE.place[k], place[k]);
+  about.forEach((t, i) => pair(SITE.about[i], t));
+  for (const p of [...SITE.projects, ...SITE.work, ...SITE.studies]) for (const k of ["title", "kind", "when", "where", "intro"]) pair(p[k], GERMAN.items[p.id]?.[k]);
+  pair(SITE.cat.placeholder, GERMAN.cat.placeholder); GERMAN.cat.hints.forEach((t, i) => pair(SITE.cat.hints[i], t));
+  pair(`Chat with ${SITE.cat.name} the cat`, GERMAN.chat);
 }
+const tr = text => inGerman && everyWord.get(text) || text;                     // one word or line
+const local = p => inGerman ? { ...p, ...GERMAN.items[p.id] } : p;              // one card
+const spoken = new WeakMap(), backwards = new Map([...everyWord].map(([en, de]) => [de, en]));
+const choose = german => { inGerman = german; document.documentElement.lang = german ? "de" : "en"; };
+// swaps the words inside one element
+function translate(root) {
+  // not the sub pages, and not what was already said in the chat, the terminal or on its command buttons
+  const skip = "script,style,#project,#talk,#out,#keys,#lang";
+  const swap = (thing, now, put) => {
+    let en = spoken.get(thing); if (!en) spoken.set(thing, en = {});
+    // a line that changed in the meantime, like the one above the tea
+    if (now !== en.text && now !== everyWord.get(en.text)) en.text = everyWord.has(now) ? now : backwards.get(now);
+    if (en.text) put(tr(en.text));
+  };
+  const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n; n = walk.nextNode();) { const t = n.data.trim(); if (t && !n.parentElement.closest(skip)) swap(n, t, to => n.data = n.data.replace(t, () => to)); }
+  for (const e of root.querySelectorAll("[aria-label]")) if (!e.closest("#project,#lang")) swap(e, e.getAttribute("aria-label"), to => e.setAttribute("aria-label", to));
+}
+function speak(german) { choose(german); translate(document.body); dispatchEvent(new Event("lang")); }

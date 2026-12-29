@@ -1,6 +1,7 @@
 /* The chat cat. It answers from content.js, by matching words: nothing typed here leaves the page. */
 {
-const $ = s => document.querySelector(s), C = SITE.cat;
+const $ = s => document.querySelector(s), voice = () => inGerman ? { ...SITE.cat, ...GERMAN.cat } : SITE.cat;
+let C = voice();
 const items = [...SITE.projects, ...SITE.work, ...SITE.studies], skills = SITE.skills.flatMap(s => s.books);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const has = (q, w) => new RegExp(`(?<![a-z0-9])${w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(s|es|ing)?(?![a-z0-9+#])`).test(q);
@@ -42,15 +43,15 @@ const face = `<svg viewBox="0 0 120 100" aria-hidden="true"><g stroke="#fffaf0" 
 <path d="M20 101 Q17 82 31 81 Q45 82 43 101 Z M77 101 Q75 82 89 81 Q103 82 100 101 Z" fill="#1b2329"/><path d="M28 91 L28 99 M35 91 L35 99 M85 91 L85 99 M92 91 L92 99" stroke-width="2" stroke-linecap="round"/></g></svg>`;
 document.body.insertAdjacentHTML('beforeend', `<aside id="pet">
   <section id="chat" role="dialog" aria-labelledby="catname" hidden>
-    <div class="bar"><h2 id="catname"></h2><button type="button" id="shoo" aria-label="${tr('Close the chat')}"><svg viewBox="0 0 20 20" width="20" aria-hidden="true"><path d="M3 3 L17 17 M17 3 L3 17" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></button></div>
+    <div class="bar"><h2 id="catname"></h2><button type="button" id="shoo" aria-label="Close the chat"><svg viewBox="0 0 20 20" width="20" aria-hidden="true"><path d="M3 3 L17 17 M17 3 L3 17" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/></svg></button></div>
     <div id="talk" role="log" aria-live="polite"></div>
     <div id="hints"></div>
-    <form id="meow"><label for="say" class="sr">${tr('Ask the cat')}</label><input id="say" autocomplete="off" maxlength="200" enterkeyhint="send"><button>${tr('send')}</button></form>
+    <form id="meow"><label for="say" class="sr">Ask the cat</label><input id="say" autocomplete="off" maxlength="200" enterkeyhint="send"><button>send</button></form>
   </section>
   <button type="button" id="catbtn" hidden aria-expanded="false" aria-controls="chat">${face}</button></aside>`);
 const chat = $('#chat'), btn = $('#catbtn'), talk = $('#talk'), say = $('#say');
 $('#catname').textContent = C.name; say.placeholder = C.placeholder;
-btn.setAttribute('aria-label', tr('Close the chat'));
+btn.setAttribute('aria-label', 'Close the chat');
 
 function bubble(t, who, links = []) {
   const d = document.createElement('div'); d.className = who; d.textContent = t;
@@ -123,7 +124,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.t
 function adopt(p) {
   const host = $(p.on), k = document.createElement('button');
   k.type = 'button'; k.className = 'kitty'; k.dataset.pose = p.pose; k.innerHTML = POSES;
-  k.setAttribute('aria-label', inGerman ? GERMAN.chat : `Chat with ${C.name} the cat`); k.setAttribute('aria-controls', 'chat');
+  k.setAttribute('aria-label', tr(`Chat with ${C.name} the cat`)); k.setAttribute('aria-controls', 'chat');
   host.append(k);
   const cat = { ...p, host, k, target: host.querySelector(p.at) };
   k.addEventListener('click', e => { e.stopPropagation(); open(true, k); });
@@ -185,4 +186,11 @@ addEventListener('pointermove', e => {
     el.querySelectorAll('.look').forEach(l => l.setAttribute('transform', `translate(${(x / d * 6 * m).toFixed(1)} ${(y / d * 4 * m).toFixed(1)})`));
   }
 }, { passive: true });
+addEventListener('lang', () => {
+  C = voice(); say.placeholder = C.placeholder;
+  if (talk.children.length === 1) { talk.textContent = ''; bubble(C.hello, 'cat'); }
+  cats.forEach(seat);
+});
+// the last script: everything is on the page now, so the german visitor gets the german words
+if (document.documentElement.lang === 'de') speak(true);
 }

@@ -73,16 +73,9 @@ ${cut('M88 176 Q72 74 160 66 Q250 72 234 176 Q224 126 190 124 Q150 136 116 122 Q
 ${pen('M124 180 Q134 188 144 180 M178 180 Q188 188 198 180 M161 184 L155 208 L165 209 M140 228 Q161 244 182 228 M96 322 L96 392 M226 322 L226 392 M130 300 Q161 326 192 300')}`;
 $('#portrait').innerHTML = SITE.photo
   ? `<img src="${esc(SITE.photo)}" alt="${esc(SITE.name)}">`
-  : `<svg viewBox="0 0 320 400" role="img" aria-label="${tr('Cut-paper portrait')}">${person}</svg>`;
+  : `<svg viewBox="0 0 320 400" role="img" aria-label="Cut-paper portrait">${person}</svg>`;
 
 /* ---------- words ---------- */
-$('#lang').textContent = inGerman ? 'en' : 'de'; $('#lang').lang = inGerman ? 'en' : 'de';
-$('#lang').setAttribute('aria-label', inGerman ? 'en: switch to English' : 'de: auf Deutsch wechseln');
-$('#lang').addEventListener('click', () => {
-  const to = inGerman ? 'en' : 'de', u = new URL(location.href);
-  try { localStorage.setItem('lang', to); if (!u.searchParams.has('lang')) return location.reload(); } catch { /* private window: the address remembers it instead */ }
-  u.searchParams.set('lang', to); location.replace(u);
-});
 $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
 $('#note').textContent = SITE.sampleNote;
@@ -96,16 +89,16 @@ const ICON = {
   github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21 L9 17.5 Q4.500 16.500 4.500 11.500 Q4.500 9.500 5.700 8 Q5.200 6 6 4 Q8 4 9.600 5.300 Q12 4.700 14.400 5.300 Q16 4 18 4 Q18.800 6 18.300 8 Q19.500 9.500 19.500 11.500 Q19.500 16.500 15 17.500 L15 21 M9 19.500 Q6 20.300 4 17.500"/></svg>'
 };
 $('#links').innerHTML = SITE.links.map(l => `<a href="${esc(l.url + (l.subject ? '?subject=' + encodeURIComponent(l.subject) : ''))}">${ICON[l.label] || ''}${esc(l.label)}</a>`).join('')
-  + (SITE.resume ? `<a href="#resume">${ICON.resume}${tr('resume')}</a>` : '');
+  + (SITE.resume ? `<a href="#resume">${ICON.resume}resume</a>` : '');
 const cards = list => list.map((p, i) => `<a class="card" href="#${esc(p.id)}" style="--r:${[-2, 1.5, -1, 2, -1.5, 1][i % 6]}deg"><div>${picture(p)}</div><p><b>${esc(p.title)}</b><span>${esc(p.when || p.kind)}</span></p></a>`).join('');
 const jobs = list => list.map((p, i) => `<article><a class="card" href="#${esc(p.id)}" aria-label="${esc(p.title)}" style="--r:${i % 2 ? 1.5 : -2}deg"><div>${picture(p)}</div></a>
-  <div><h3>${esc(p.title)}</h3><p>${esc(p.where)}</p><p class="at">${esc(p.when)}</p><p>${esc(p.intro)}</p><a class="more" href="#${esc(p.id)}">${tr('what i did there')}</a></div></article>`).join('');
-$('#cards').innerHTML = cards(SITE.projects.map(local));
-$('#jobs').innerHTML = jobs(SITE.work.map(local));
-$('#steps').innerHTML = cards(SITE.studies.map(local));
+  <div><h3>${esc(p.title)}</h3><p>${esc(p.where)}</p><p class="at">${esc(p.when)}</p><p>${esc(p.intro)}</p><a class="more" href="#${esc(p.id)}">what i did there</a></div></article>`).join('');
+$('#cards').innerHTML = cards(SITE.projects);
+$('#jobs').innerHTML = jobs(SITE.work);
+$('#steps').innerHTML = cards(SITE.studies);
 const spines = [['#f2b61f', '#1b2329'], ['#2459ad', '#fff'], ['#fffaf0', '#1b2329'], ['#1f7040', '#fff'], ['#ffb347', '#1b2329'], ['#ee8a1d', '#1b2329'], ['#9fd3f2', '#1b2329']];
 let bk = 0;
-$('#books').innerHTML = SITE.skills.map(s => `<div class="shelf"><h3>${esc(tr(s.shelf))}</h3><ul>${s.books.map(b => {
+$('#books').innerHTML = SITE.skills.map(s => `<div class="shelf"><h3>${esc(s.shelf)}</h3><ul>${s.books.map(b => {
   const [bg, fg] = spines[bk % 7], i = bk++;
   return `<li style="background:${bg};color:${fg};--h:${130 + i * 37 % 36}px;--w:${42 + i * 5 % 13}px">${esc(b)}</li>`;
 }).join('')}</ul></div>`).join('');
@@ -179,7 +172,7 @@ const mail = SITE.links.map(l => `${l.label}: ${l.url.replace('mailto:', '')}`).
 const dated = list => list.map(local).map(s => `${s.when}\n  ${s.title}, ${s.where}`).join('\n');
 const CMDS = {
   help: () => tr('try: ') + 'whoami, ls projects, open modmail, skills, experience, education, resume, contact, where, lights, cat, clear',
-  whoami: () => `${SITE.name}, ${SITE.what}`,
+  whoami: () => `${SITE.name}, ${tr(SITE.what)}`,
   ls: () => SITE.projects.map(p => `${p.id.padEnd(12)}${local(p).title}`).join('\n') + '\n\n' + tr('open one with: ') + 'open ' + SITE.projects[0].id,
   open: a => { const p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === a || p.title.toLowerCase() === a); if (!p) return tr('which one? ') + [...SITE.projects, ...SITE.work, ...SITE.studies].map(p => p.id).join(', '); location.hash = p.id; return tr('opening ') + local(p).title; },
   skills: () => SITE.skills.map(s => `${tr(s.shelf)}: ${s.books.join(', ')}`).join('\n'),
@@ -188,7 +181,7 @@ const CMDS = {
   contact: () => mail,
   resume: () => { if (!SITE.resume) return tr('no resume here yet'); location.hash = 'resume'; return tr('opening the resume'); },
   lights: () => { lights(); return tr(night ? 'lights off' : 'lights on'); },
-  where: () => { location.hash = VIEW; return SITE.place.now + ': ' + SITE.place.city; },
+  where: () => { location.hash = VIEW; return tr(SITE.place.now) + ': ' + tr(SITE.place.city); },
   cat: () => ' /\\_/\\\n( -.- )  zzz\n > ^ <',
   sudo: () => tr('nice try. tea is a better way in:') + '\n' + mail
 };
@@ -209,7 +202,10 @@ cmd.addEventListener('keydown', e => {
 });
 $('#keys').innerHTML = ['whoami', 'ls projects', 'skills', 'experience', 'education', 'cat', 'lights'].map(k => `<button type="button">${k}</button>`).join('');
 $('#keys').addEventListener('click', e => { if (e.target.matches('button')) run(e.target.textContent); });
-run('whoami'); say(CMDS.help()); $('#screen').scrollTop = 1e6;
+const greet = () => { out.textContent = ''; run('whoami'); say(CMDS.help()); $('#screen').scrollTop = 1e6; typed.length = back = 0; };
+greet();
+const greetAgain = () => { if (out.children.length < 4 && !typed.length) greet(); };
+addEventListener('lang', greetAgain);
 
 /* ---------- tea: drag the kettle to the cup, or just press it ---------- */
 const tea = $('#tea'), kettle = $('#kettle'), rest = [440, 274];
@@ -245,10 +241,15 @@ press($('#cup'), () => { if (!busy) { cups = 0; show(); } });
 /* ---------- project pages, one per #id ---------- */
 const dark = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 < 140; };
 $('#project').lang = 'en'; // these pages are not translated yet
+const named = () => {
+  const id = decodeURIComponent(location.hash.slice(1)), p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === id);
+  const on = p ? p.title : id === 'resume' && SITE.resume ? 'Resume' : { [VIEW]: tr('Where I am'), [TIME]: tr('My time') }['#' + id];
+  document.title = (on ? on + ' | ' : '') + SITE.name;
+};
 function route() {
   const id = decodeURIComponent(location.hash.slice(1)), life = [...SITE.work, ...SITE.studies], list = life.some(p => p.id === id) ? life : SITE.projects, i = list.findIndex(p => p.id === id), p = list[i];
-  const cv = id === 'resume' && SITE.resume, on = p ? p.title : cv ? 'Resume' : { [VIEW]: tr('Where I am'), [TIME]: tr('My time') }['#' + id];
-  document.title = (on ? on + ' | ' : '') + SITE.name;
+  const cv = id === 'resume' && SITE.resume;
+  named();
   const was = $('#main').hidden;
   $('#main').hidden = !!(p || cv); $('#project').hidden = !(p || cv); document.body.classList.toggle('reading', !!(p || cv));
   if (cv) {
@@ -356,6 +357,52 @@ $('#shut').addEventListener('click', goInside);
 addEventListener('keydown', e => { if (e.key === 'Escape' && told) goInside(); });
 
 addEventListener('hashchange', () => { route(); fly(); tell(); }); route(); fly(); tell();
+
+/* ---------- the paper sign next to the house: it turns over, and the words on the page turn over with it, in a wave that starts there ---------- */
+const sign = $('#lang');
+const hang = de => {
+  sign.classList.toggle('de', de); sign.lang = de ? 'en' : 'de'; sign.querySelector('text').textContent = de ? 'en' : 'de';
+  sign.setAttribute('aria-label', de ? 'en: switch to English' : 'de: auf Deutsch wechseln');
+};
+hang(false);
+addEventListener('lang', () => {
+  hang(inGerman); named();
+  document.querySelectorAll('#links a[href^="mailto:"]').forEach((a, i) => { const l = SITE.links.filter(l => l.url.startsWith('mailto:'))[i]; if (l.subject) a.href = l.url + '?subject=' + encodeURIComponent(inGerman ? GERMAN.site.subject : l.subject); });
+});
+const wordy = '#room text,#welcome,#what,nav a,main h2,.card p,#jobs h3,#jobs article>div>p,.more,.shelf h3,#bio p,#hello,#links a,#out,#foot,.says i';
+let turning = false;
+async function turn() {
+  if (turning) return; turning = true;
+  const to = !inGerman;
+  try { localStorage.setItem('lang', to ? 'de' : 'en'); } catch { /* private window: just don't remember it */ }
+  try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u); } } catch { /* some previews don't allow it */ }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { speak(to); turning = false; return; }
+  const from = sign.getBoundingClientRect(), far = Math.hypot(innerWidth, innerHeight), paper = sign.querySelector('.sign');
+  sign.querySelector('.sway').animate({ transform: ['rotate(0)', 'rotate(-13deg)', 'rotate(9deg)', 'rotate(-5deg)', 'rotate(2deg)', 'rotate(0)'] }, { duration: 1500, easing: 'ease-in-out' });
+  paper.animate({ transform: ['scaleX(1)', 'scaleX(0)'] }, { duration: 170, easing: 'ease-in' }).finished.then(() => { hang(to); paper.animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1.2)' }); });
+  // german lines can be longer: keep the section you are reading where it is
+  const steady = change => {
+    const here = [...document.querySelectorAll('main>section')].find(s => s.getBoundingClientRect().bottom > innerHeight / 2), y = here?.getBoundingClientRect().top;
+    change();
+    if (here) scrollBy({ top: here.getBoundingClientRect().top - y, behavior: 'instant' });
+  };
+  // only what is on screen moves. Short lines turn over like a paper tag, long texts fade, because a squashed paragraph looks odd
+  const seen = [...document.querySelectorAll(wordy)].map(el => [el, el.getBoundingClientRect()]).filter(([, r]) => r.width && r.bottom > 0 && r.top < innerHeight);
+  steady(() => choose(to));
+  await Promise.all(seen.map(async ([el, r]) => {
+    const own = getComputedStyle(el).transform, base = own === 'none' ? '' : own + ' ', long = r.height > 70;
+    const flat = { opacity: 1, transform: base || 'none' }, edge = y => ({ opacity: 0, transform: base + (long ? `translateY(${y}px)` : 'scaleY(.05)') });
+    const delay = Math.hypot(r.x + r.width / 2 - from.x, r.y + r.height / 2 - from.y) / far * 520;
+    const off = el.animate([flat, edge(-6)], { duration: 190, delay, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'both' });
+    await off.finished;
+    el.id === 'out' ? greetAgain() : translate(el);
+    const on = el.animate([edge(6), flat], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+    off.cancel(); await on.finished;
+  }));
+  steady(() => speak(to)); // and the rest of the page
+  dispatchEvent(new Event('landed')); turning = false;
+}
+sign.addEventListener('click', turn);
 
 /* ---------- header: see-through, but the page fades out softly just before it reaches the links ---------- */
 const head = $('header'), veil = $('#veil'), links = [...document.querySelectorAll('nav a')];
