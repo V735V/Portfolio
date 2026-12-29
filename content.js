@@ -93,8 +93,8 @@ const SITE = {
     nicknames: { "C++": ["cpp"], "JavaScript": ["js"], "Scikit-learn": ["sklearn", "scikit"], "Discord.py": ["discord"], "Oracle Cloud": ["oracle", "cloud"] },
     notOnShelf: ["Java", "React", "TypeScript", "PHP", "Rust", "Kotlin", "Swift", "Ruby", "C#", "Angular", "Vue", "Node.js", "PostgreSQL", "MongoDB", "AWS", "Azure", "Kubernetes", "TensorFlow", "PyTorch", "Django", "Flask"],
     answers: [
-      { words: ["project", "built", "build", "made", "make", "portfolio", "work on"], say: ["Three things so far: a ModMail ticket bot, a moderation bot called Vanity and a hotel management system. I supervised all of them, asleep."],
-        links: [["ModMail", "#modmail"], ["Vanity", "#vanity"], ["hotel", "#hotel"]] },
+      { words: ["project", "built", "build", "made", "make", "portfolio", "work on"], say: ["Two things so far: a moderation bot called Vanity and a hotel management system. I supervised both of them, asleep."],
+        links: [["Vanity", "#vanity"], ["hotel", "#hotel"]] },
       { words: ["skill", "tech", "stack", "programming", "programming language", "coding", "code", "tool", "technologies"], say: ["Python, C++, JavaScript and SQL, plus Pandas, Scikit-learn, Docker, Linux and more. They're all on the shelf. Ask me about one by name."], links: [["see the shelf", "#skills"]] },
       { words: ["study", "studying", "studies", "education", "degree", "university", "course", "student", "graduate"], say: ["A master's in Computer Science at TU Dresden, until October 2028. Before that, a bachelor's in Computer Science at Government College University Faisalabad."],
         links: [["the master's", "#msc"], ["the bachelor's", "#bsc"]] },
@@ -130,12 +130,6 @@ const SITE = {
   // code: "https://github.com/..." adds a "view code" link, demo: "https://discord.gg/..." adds "try the demo server".
   // gallery: ["images/a.jpg", "images/b.jpg"] adds pictures to the project page.
   projects: [
-    { id: "modmail", ask: ["modmail", "mod mail", "ticket", "ticket bot"], title: "ModMail Ticket Bot", kind: "Discord bot", art: "ticket", color: "#2f6fd0",
-      intro: "A ticket desk that lives in Discord direct messages and serves many servers at once.",
-      did: ["Python", "Discord.py", "SQLAlchemy", "SQLite", "Docker"],
-      steps: ["Direct message", "Form", "Staff reply", "Transcript"],
-      story: ["Members ask for help by messaging the bot. It collects the details with a form, lets staff reply and manage the ticket, and keeps a transcript of the conversation.",
-        "I designed it in modules, with a persistent database behind it, so tickets are stored and not just held in memory. It is deployed with Docker and tested with Pytest."] },
     { id: "vanity", ask: ["vanity", "moderation", "moderation bot", "moderate", "anti-raid"], title: "Moderation Bot", name: "Vanity", kind: "Discord bot", art: "shield", color: "#d93a2b",
       code: "https://github.com/V735V/Vanity", demo: "https://discord.gg/TnpdxPCjPW",
       intro: "A Discord bot that handles the routine moderation and keeps every server's data separate.",

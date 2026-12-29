@@ -51,6 +51,8 @@ section{padding:8rem max(5vw,1rem);display:grid;justify-items:center;align-conte
 
 #projects{background:var(--board);gap:2.75rem;transition:background .4s}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.25rem clamp(1.25rem,6vw,5.5rem);width:min(100%,1080px)}
+/* only two projects: keep them the same size and in the middle */
+#cards:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,690px)}
 .card{text-decoration:none;transform-origin:50% 0;transition:transform .35s;transform:rotate(var(--r))}
 .card:nth-child(3n+2){margin-top:2rem;margin-bottom:-2rem}
 .card:hover{transform:rotate(calc(var(--r)*-1.6))}

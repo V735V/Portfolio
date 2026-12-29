@@ -171,7 +171,7 @@ const say = (t, cls) => { const d = document.createElement('div'); if (cls) d.cl
 const mail = SITE.links.map(l => `${l.label}: ${l.url.replace('mailto:', '')}`).join('\n');
 const dated = list => list.map(local).map(s => `${s.when}\n  ${s.title}, ${s.where}`).join('\n');
 const CMDS = {
-  help: () => tr('try: ') + 'whoami, ls projects, open modmail, skills, experience, education, resume, contact, where, lights, cat, clear',
+  help: () => tr('try: ') + 'whoami, ls projects, open vanity, skills, experience, education, resume, contact, where, lights, cat, clear',
   whoami: () => `${SITE.name}, ${tr(SITE.what)}`,
   ls: () => SITE.projects.map(p => `${p.id.padEnd(12)}${local(p).title}`).join('\n') + '\n\n' + tr('open one with: ') + 'open ' + SITE.projects[0].id,
   open: a => { const p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === a || p.title.toLowerCase() === a); if (!p) return tr('which one? ') + [...SITE.projects, ...SITE.work, ...SITE.studies].map(p => p.id).join(', '); location.hash = p.id; return tr('opening ') + local(p).title; },
