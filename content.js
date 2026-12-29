@@ -67,7 +67,6 @@ const SITE = {
   privacy: {
     updated: "December 2026",
     parts: [
-      ["Who is responsible", 'Muhammad Hassan Nawaz, Dresden, Germany. You can reach me at <a href="mailto:hassannaawz@gmail.com">hassannaawz@gmail.com</a>.'],
       ["Hosting", 'This site is hosted by GitHub Pages, a service of GitHub, Inc. in the USA. When you visit, GitHub processes technical data such as your IP address, the time and the page you opened, so the site works and stays safe. The legal basis is Art. 6(1)(f) GDPR, my legitimate interest in a safe and working website. More in <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener">GitHub’s privacy statement</a>.'],
       ["What this site remembers", "Only the language you chose and whether the lights are on or off. This stays in your browser, and you can delete it there. There are no cookies, no tracking and no ads, and the fonts come from this site itself."],
       ["The cat and the terminal", "They answer inside your browser. What you type is not sent anywhere and not saved."],
