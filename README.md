@@ -18,6 +18,21 @@ I didn't want another page with a list of links, so I made it a room you can cli
 
 Plain HTML, CSS and JavaScript. There is no framework and nothing to install.
 
+## Tests
+
+A real browser opens the site and uses it like a visitor: it opens every page, switches the lamp and the language, asks Yoruichi, pours the tea and checks that everything fits, from small phones to big screens. GitHub runs the tests in Chrome, Firefox and Safari's engine after every push.
+
+To run them on your own computer you need Node.js:
+
+```bash
+cd tests
+npm install
+npx playwright install
+npm test
+```
+
+The website itself doesn't need any of this.
+
 ## Where things are
 
 | File | What's inside |
@@ -31,6 +46,7 @@ Plain HTML, CSS and JavaScript. There is no framework and nothing to install.
 | `files/` | My CV |
 | `files/fonts/` | The two fonts, Pixelify Sans and Instrument Sans, with their licences |
 | `images/` | Photos |
+| `tests/` | The tests |
 
 ## Branches
 

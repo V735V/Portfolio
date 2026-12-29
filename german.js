@@ -22,10 +22,10 @@ const GERMAN = {
     // read aloud by screen readers
     "Home": "Startseite", "Main": "Hauptmenü", "Go to projects": "Zu den Projekten", "Terminal output": "Ausgabe des Terminals",
     "A paper room with a pinboard, bookshelf, portrait, window, clock, diploma, computer, telephone, briefcase and lamp": "Ein Zimmer aus Papier mit Pinnwand, Bücherregal, Porträt, Fenster, Uhr, Urkunde, Computer, Telefon, Aktentasche und Lampe",
-    "Window: see where Hassan is based": "Fenster: sieh, wo Hassan wohnt", "Projects, on the pinboard": "Projekte, an der Pinnwand", "Skills, on the bookshelf": "Skills, im Bücherregal",
+    "Where I am: look out of the window": "Wo ich bin: aus dem Fenster schauen", "Projects, on the pinboard": "Projekte, an der Pinnwand", "Skills, on the bookshelf": "Skills, im Bücherregal",
     "About, in the portrait": "Über mich, im Porträt", "Terminal, on the computer": "Terminal, am Computer", "Contact, on the telephone": "Kontakt, am Telefon",
-    "Clock: see what time it is for Hassan": "Uhr: sieh, wie spät es bei Hassan ist", "Studies, on the diploma": "Studium, auf der Urkunde",
-    "Work experience, in the briefcase": "Berufserfahrung, in der Aktentasche", "Lamp: dark mode": "Lampe: Dunkelmodus",
+    "My time: look at the clock": "Uhrzeit: auf die Uhr schauen", "Studies, on the diploma": "Studium, auf der Urkunde",
+    "Work experience, in the briefcase": "Arbeit und Berufserfahrung, in der Aktentasche", "Lights: dark mode": "Licht: Dunkelmodus",
     "Drink the tea": "Tee austrinken", "Kettle: pour the tea": "Kessel: Tee einschenken",
     "privacy": "datenschutz", "Ask the cat": "Frag die Katze", "Close the chat": "Chat schließen", "Cut-paper portrait": "Porträt aus Papier"
   },
@@ -114,6 +114,7 @@ const everyWord = new Map(Object.entries(GERMAN.words));
   for (const p of [...SITE.projects, ...SITE.work, ...SITE.studies]) for (const k of ["title", "kind", "when", "where", "intro"]) pair(p[k], GERMAN.items[p.id]?.[k]);
   pair(SITE.cat.placeholder, GERMAN.cat.placeholder); GERMAN.cat.hints.forEach((t, i) => pair(SITE.cat.hints[i], t));
   pair(`Chat with ${SITE.cat.name} the cat`, GERMAN.chat);
+  pair(`${SITE.asks} Chat with ${SITE.cat.name} the cat`, `${GERMAN.site.asks} ${GERMAN.chat}`);
 }
 const tr = text => inGerman && everyWord.get(text) || text;                     // one word or line
 const local = p => inGerman ? { ...p, ...GERMAN.items[p.id] } : p;              // one card

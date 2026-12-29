@@ -124,7 +124,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.t
 function adopt(p) {
   const host = $(p.on), k = document.createElement('button');
   k.type = 'button'; k.className = 'kitty'; k.dataset.pose = p.pose; k.innerHTML = POSES;
-  k.setAttribute('aria-label', tr(`Chat with ${C.name} the cat`)); k.setAttribute('aria-controls', 'chat');
+  k.setAttribute('aria-label', tr(`${p.says ? p.says + ' ' : ''}Chat with ${C.name} the cat`)); k.setAttribute('aria-controls', 'chat');
   host.append(k);
   const cat = { ...p, host, k, target: host.querySelector(p.at) };
   k.addEventListener('click', e => { e.stopPropagation(); open(true, k); });

@@ -308,7 +308,7 @@ async function fly() {
 }
 let opener = null;
 press($('#window'), () => location.hash = VIEW);
-const goInside = () => location.hash = 'home';
+const goInside = () => goHome();
 $('#inside').addEventListener('click', goInside);
 addEventListener('keydown', e => { if (e.key === 'Escape' && away && !document.body.classList.contains('chatting')) goInside(); });
 addEventListener('resize', () => {
@@ -361,7 +361,20 @@ press($('#watch'), () => location.hash = TIME);
 $('#shut').addEventListener('click', goInside);
 addEventListener('keydown', e => { if (e.key === 'Escape' && told) goInside(); });
 
-addEventListener('hashchange', () => { route(); fly(); tell(); }); route(); fly(); tell();
+/* ---------- the first page has the plain address, without #home. Old links with #home still work ---------- */
+const plain = () => location.pathname + location.search;
+function goHome() {
+  const reading = $('#main').hidden;
+  if (location.hash) { history.pushState(null, '', plain()); dispatchEvent(new Event('hashchange')); }
+  if (!reading) home.scrollIntoView(); // from a sub page, route() has already done it
+}
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !e.target.closest?.('a[href="#home"]')) return;
+  e.preventDefault(); goHome();
+});
+const tidy = () => { if (location.hash === '#home') history.replaceState(null, '', plain()); };
+
+addEventListener('hashchange', () => { tidy(); route(); fly(); tell(); }); tidy(); route(); fly(); tell();
 
 /* ---------- the signpost next to the house shows the language you can switch to. Its board swings around the post, and the words on the page turn over in a wave that starts there ---------- */
 const sign = $('#lang');
