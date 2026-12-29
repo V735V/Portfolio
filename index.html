@@ -6,15 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="files/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="files/icon.png">
 <!-- what people see when the link is shared. Once the site has an address, write it in front of files/preview.png -->
-<meta property="og:type" content="website"><meta property="og:title" content="Hassan Nawaz">
+<link rel="canonical" href="https://www.hassannawaz.de/"><meta property="og:url" content="https://www.hassannawaz.de/"><meta property="og:type" content="website"><meta property="og:title" content="Hassan Nawaz">
 <meta property="og:description" content="Computer science master's student at TU Dresden, looking for a working student job or internship.">
-<meta property="og:image" content="files/preview.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://www.hassannawaz.de/files/preview.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
-<script>try { if (localStorage.getItem("lights") === "off") document.documentElement.classList.add("night"); } catch {}</script></head><body>
+<script>try { if (localStorage.getItem("lights") === "off") document.documentElement.classList.add("night"); } catch {}
+// english first. The visitor's choice is remembered, and ?lang=de at the end of the address opens the german version
+{ let l = new URLSearchParams(location.search).get("lang"); try { if (l) localStorage.setItem("lang", l); else l = localStorage.getItem("lang"); } catch {} if (l === "de") document.documentElement.lang = "de"; }</script></head><body>
 
 <header>
   <i id="veil"></i>
   <a href="#home" aria-label="Home"><svg viewBox="0 0 60 60" width="50" class="doodle"><path d="M6 30 L29 7 L54 31 M12 26 L13 54 L48 53 L47 26 M25 53 L25 37 L36 37 L36 53 M39 16 L39 8 L45 8 L45 21"/></svg></a>
+  <button type="button" id="lang"><svg viewBox="0 0 64 60" class="doodle" aria-hidden="true"><path d="M32 3 V8 M32 35 L31.500 55 M23 55.500 Q32 53 41 55"/><g class="board"><path d="M7 9.500 L46 8 L58 21 L46 34.500 L8 33.500 Z"/><text x="28" y="29">de</text></g></svg></button>
   <nav aria-label="Main">
     <a href="#projects">projects<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="doodle"><path d="M2 33 Q50 27 97 30 Q50 32 22 38"/></svg></a>
     <a href="#work">work<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="doodle"><path d="M4 32 Q50 36 96 29 M10 38 Q48 40 84 35"/></svg></a>
@@ -36,7 +39,7 @@
       <path class="bar" d="M548 80 L548 228 M486 154 L610 154"/>
       <text x="548" y="54">where i am</text>
     </g>
-    <path id="glow" d="M825 160 L931 160 L950 545 L714 545 Z"/>
+    <path class="glow wide" d="M825 160 L931 160 L1042 545 L714 545 Z"/><path class="glow slim" d="M825 160 L931 160 L986 545 L770 545 Z"/>
     <a class="hot" href="#projects" aria-label="Projects, on the pinboard">
       <rect class="cut" x="48" y="82" width="194" height="126" fill="#8a5530"/><rect class="cut" x="58" y="92" width="174" height="106" fill="#e0b478"/>
       <g id="pinned">
@@ -173,5 +176,5 @@
   <svg id="big" viewBox="0 0 300 300" aria-hidden="true"><circle class="cut" cx="150" cy="150" r="140" fill="#2459ad"/><g class="face"><circle class="cut" cx="150" cy="150" r="114"/></g><g transform="translate(150 150)"><path class="mark" d="M0 -98 v16 M0 82 v16 M-98 0 h16 M82 0 h16"/><path class="hour" d="M0 0 V-50"/><path class="min" d="M0 0 V-80"/><circle r="9" fill="#d93a2b"/></g></svg>
   <p id="mine"></p><p id="clock"></p><button type="button" id="shut" class="back">back inside</button>
 </div>
-<script src="content.js"></script><script src="script.js"></script><script src="cat.js"></script>
+<script src="content.js"></script><script src="german.js"></script><script src="script.js"></script><script src="cat.js"></script>
 </body></html>

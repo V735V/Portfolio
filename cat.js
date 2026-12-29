@@ -1,10 +1,11 @@
 /* The chat cat. It answers from content.js, by matching words: nothing typed here leaves the page. */
 {
-const $ = s => document.querySelector(s), C = SITE.cat;
+const $ = s => document.querySelector(s), voice = () => inGerman ? { ...SITE.cat, ...GERMAN.cat } : SITE.cat;
+let C = voice();
 const items = [...SITE.projects, ...SITE.work, ...SITE.studies], skills = SITE.skills.flatMap(s => s.books);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const has = (q, w) => new RegExp(`(?<![a-z0-9])${w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(s|es|ing)?(?![a-z0-9+#])`).test(q);
-const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (inGerman ? GERMAN.and : ' and ') + a.at(-1);
 
 function answer(text) {
   const q = text.toLowerCase().replace(/[’']/g, "'").replace(/[^\p{L}\p{N}+#.' ]/gu, ' ').replace(/\.(?= |$)/g, ' ');
@@ -12,22 +13,27 @@ function answer(text) {
   const known = skills.filter(s => [s, ...(C.nicknames[s] || [])].some(w => has(q, w)));
   // 2. whichever topic matches the most letters
   let best = null, top = 0;
-  for (const t of [...items.map(p => ({ words: p.ask || [p.title], item: p })), ...C.answers]) {
+  for (const t of [...items.map(p => ({ words: [...(p.ask || [p.title]), ...(inGerman ? GERMAN.items[p.id]?.ask || [] : [])], item: p })), ...C.answers]) {
     const hits = t.words.reduce((n, w) => n + (has(q, w) ? w.length : 0), 0);
     // a named project beats a general topic; a "fallback" topic only wins when nothing else matches
     const score = t.fallback ? hits && .5 : hits && t.item ? hits + 8 : hits;
     if (score > top) { top = score; best = t; }
   }
-  if (best?.item) { const p = best.item; return { say: `${p.title}! In Hassan's words: “${p.intro} ${p.story[0]}”`, links: [[`open ${p.title}`, '#' + p.id]] }; }
+  // "is he looking for an internship" is about the next one, not the one that is done
+  if (best?.item && SITE.work.includes(best.item)) best = C.answers.find(t => t.wanted && t.words.some(w => has(q, w))) || best;
+  if (best?.item) { const p = local(best.item); if (inGerman) return { say: GERMAN.item(p.title, p.intro), links: [[GERMAN.open(p.title), '#' + p.id]] };
+    return { say: `${p.title}! In Hassan's words: “${p.intro} ${p.story[0]}”`, links: [[`open ${p.title}`, '#' + p.id]] }; }
   if (known.length) {
     const used = items.filter(p => p.did.some(d => known.includes(d)));
+    if (inGerman) return { say: GERMAN.shelf(list(known), known.length > 1, list(used.map(p => local(p).title))), links: used.length ? used.slice(0, 3).map(p => [local(p).title, '#' + p.id]) : [[GERMAN.seeShelf, '#skills']] };
     return { say: `Yes, ${list(known)} ${known.length > 1 ? 'are' : 'is'} on Hassan's shelf. I nap on it.` + (used.length ? ` Used in: ${list(used.map(p => p.title))}.` : ''),
       links: used.length ? used.slice(0, 3).map(p => [p.title, '#' + p.id]) : [['see the shelf', '#skills']] };
   }
   const other = C.notOnShelf.find(w => has(q, w));
+  if (other && inGerman) return { say: GERMAN.missing(other), links: [[GERMAN.seeShelf, '#skills'], [GERMAN.toContact, '#contact']] };
   if (other) return { say: `I sniffed the whole shelf and ${other} isn't there. You could ask Hassan about it directly.`, links: [['see the shelf', '#skills'], ['contact', '#contact']] };
   if (best) return { say: pick(best.say), links: best.links || [], purr: best.purr };
-  return { say: pick(C.lost), links: [['contact Hassan', '#contact']] };
+  return { say: pick(C.lost), links: [[inGerman ? GERMAN.write : 'contact Hassan', '#contact']] };
 }
 
 const face = `<svg viewBox="0 0 120 100" aria-hidden="true"><g stroke="#fffaf0" stroke-width="3" stroke-linejoin="round"><path class="body" d="M24 62 L97 60 L104 210 L18 210 Z" fill="#1b2329"/>
@@ -118,7 +124,7 @@ const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.t
 function adopt(p) {
   const host = $(p.on), k = document.createElement('button');
   k.type = 'button'; k.className = 'kitty'; k.dataset.pose = p.pose; k.innerHTML = POSES;
-  k.setAttribute('aria-label', `Chat with ${C.name} the cat`); k.setAttribute('aria-controls', 'chat');
+  k.setAttribute('aria-label', tr(`Chat with ${C.name} the cat`)); k.setAttribute('aria-controls', 'chat');
   host.append(k);
   const cat = { ...p, host, k, target: host.querySelector(p.at) };
   k.addEventListener('click', e => { e.stopPropagation(); open(true, k); });
@@ -150,6 +156,8 @@ function visit() {
   if (guest) { seen.unobserve(guest.k); guest.k.remove(); cats.splice(cats.indexOf(guest), 1); guest = null; }
   cats.forEach(seat);
   if ($('#project').hidden) return;
+  // on the privacy page she lies on the edge of the footer, away from the text
+  if ($('#project .bed')) { guest = adopt({ on: '#project', at: '.bed', x: .8, pose: 'lie' }); return; }
   const cv = $('#project .sheet'), small = innerWidth < 700, i = items.findIndex(p => '#' + p.id === location.hash);
   guest = adopt({ on: '#project', at: cv ? '.sheet' : '.big', x: cv ? (small ? .86 : .5) : small ? .8 : .2, pose: !cv && !small && i % 2 ? 'sit' : 'lie' });
 }
@@ -180,4 +188,11 @@ addEventListener('pointermove', e => {
     el.querySelectorAll('.look').forEach(l => l.setAttribute('transform', `translate(${(x / d * 6 * m).toFixed(1)} ${(y / d * 4 * m).toFixed(1)})`));
   }
 }, { passive: true });
+addEventListener('lang', () => {
+  C = voice(); say.placeholder = C.placeholder;
+  if (talk.children.length === 1) { talk.textContent = ''; bubble(C.hello, 'cat'); }
+  cats.forEach(seat);
+});
+// the last script: everything is on the page now, so the german visitor gets the german words
+if (document.documentElement.lang === 'de') speak(true);
 }

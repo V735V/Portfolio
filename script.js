@@ -80,7 +80,7 @@ $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
 $('#note').textContent = SITE.sampleNote;
 $('#hello').textContent = SITE.contact;
-$('#foot').textContent = SITE.bye;
+$('#foot').innerHTML = `<p>${esc(SITE.bye)}</p><a href="#privacy">privacy</a>`;
 $('#bio').innerHTML = SITE.about.map(t => `<p>${esc(t)}</p>`).join('');
 const ICON = {
   resume: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.500 L15 2.500 L19.500 7 L19.500 21.500 L5 21.500 Z M8.500 11 L16 11 M8.500 14.500 L16 14.500 M8.500 18 L13 18"/></svg>',
@@ -169,21 +169,21 @@ const out = $('#out'), cmd = $('#cmd'), typed = [];
 let back = 0;
 const say = (t, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = t; out.append(d); };
 const mail = SITE.links.map(l => `${l.label}: ${l.url.replace('mailto:', '')}`).join('\n');
-const dated = list => list.map(s => `${s.when}\n  ${s.title}, ${s.where}`).join('\n');
+const dated = list => list.map(local).map(s => `${s.when}\n  ${s.title}, ${s.where}`).join('\n');
 const CMDS = {
-  help: () => 'try: whoami, ls projects, open modmail, skills, experience, education, resume, contact, where, lights, cat, clear',
-  whoami: () => `${SITE.name}, ${SITE.what}`,
-  ls: () => SITE.projects.map(p => `${p.id.padEnd(12)}${p.title}`).join('\n') + '\n\nopen one with: open ' + SITE.projects[0].id,
-  open: a => { const p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === a || p.title.toLowerCase() === a); if (!p) return 'which one? ' + [...SITE.projects, ...SITE.work, ...SITE.studies].map(p => p.id).join(', '); location.hash = p.id; return 'opening ' + p.title; },
-  skills: () => SITE.skills.map(s => `${s.shelf}: ${s.books.join(', ')}`).join('\n'),
+  help: () => tr('try: ') + 'whoami, ls projects, open modmail, skills, experience, education, resume, contact, where, lights, cat, clear',
+  whoami: () => `${SITE.name}, ${tr(SITE.what)}`,
+  ls: () => SITE.projects.map(p => `${p.id.padEnd(12)}${local(p).title}`).join('\n') + '\n\n' + tr('open one with: ') + 'open ' + SITE.projects[0].id,
+  open: a => { const p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === a || p.title.toLowerCase() === a); if (!p) return tr('which one? ') + [...SITE.projects, ...SITE.work, ...SITE.studies].map(p => p.id).join(', '); location.hash = p.id; return tr('opening ') + local(p).title; },
+  skills: () => SITE.skills.map(s => `${tr(s.shelf)}: ${s.books.join(', ')}`).join('\n'),
   experience: () => dated(SITE.work),
   education: () => dated(SITE.studies),
   contact: () => mail,
-  resume: () => { if (!SITE.resume) return 'no resume here yet'; location.hash = 'resume'; return 'opening the resume'; },
-  lights: () => { lights(); return night ? 'lights off' : 'lights on'; },
-  where: () => { location.hash = VIEW; return SITE.place.now + ': ' + SITE.place.city; },
+  resume: () => { if (!SITE.resume) return tr('no resume here yet'); location.hash = 'resume'; return tr('opening the resume'); },
+  lights: () => { lights(); return tr(night ? 'lights off' : 'lights on'); },
+  where: () => { location.hash = VIEW; return tr(SITE.place.now) + ': ' + tr(SITE.place.city); },
   cat: () => ' /\\_/\\\n( -.- )  zzz\n > ^ <',
-  sudo: () => 'nice try. tea is a better way in:\n' + mail
+  sudo: () => tr('nice try. tea is a better way in:') + '\n' + mail
 };
 CMDS.projects = CMDS.ls; CMDS.cv = CMDS.resume;
 function run(line) {
@@ -192,7 +192,7 @@ function run(line) {
   const [c, ...rest] = line.toLowerCase().split(/\s+/);
   if (c === 'clear') { out.textContent = ''; return; }
   say('$ ' + line, 'you');
-  say(Object.hasOwn(CMDS, c) ? CMDS[c](rest.join(' ')) : `${c}: command not found. try help`);
+  say(Object.hasOwn(CMDS, c) ? CMDS[c](rest.join(' ')) : `${c}: ${tr('command not found. try help')}`);
   $('#screen').scrollTop = 1e6;
 }
 $('#ask').addEventListener('submit', e => { e.preventDefault(); run(cmd.value); cmd.value = ''; });
@@ -202,7 +202,10 @@ cmd.addEventListener('keydown', e => {
 });
 $('#keys').innerHTML = ['whoami', 'ls projects', 'skills', 'experience', 'education', 'cat', 'lights'].map(k => `<button type="button">${k}</button>`).join('');
 $('#keys').addEventListener('click', e => { if (e.target.matches('button')) run(e.target.textContent); });
-run('whoami'); say(CMDS.help()); $('#screen').scrollTop = 1e6;
+const greet = () => { out.textContent = ''; run('whoami'); say(CMDS.help()); $('#screen').scrollTop = 1e6; typed.length = back = 0; };
+greet();
+const greetAgain = () => { if (out.children.length < 4 && !typed.length) greet(); };
+addEventListener('lang', greetAgain);
 
 /* ---------- tea: drag the kettle to the cup, or just press it ---------- */
 const tea = $('#tea'), kettle = $('#kettle'), rest = [440, 274];
@@ -211,7 +214,7 @@ const place = (x, y, r = 0) => kettle.style.transform = `translate(${x}px,${y}px
 const show = () => {
   $('#level').style.transform = `translateY(${80 - cups * 25}px)`;
   tea.classList.toggle('full', cups === 3);
-  $('#teaLine').textContent = ['pour us some tea', 'a little more', 'nearly there', 'perfect. let’s talk'][cups];
+  $('#teaLine').textContent = tr(['pour us some tea', 'a little more', 'nearly there', 'perfect. let’s talk'][cups]);
 };
 function pour() {
   if (busy) return;
@@ -237,12 +240,23 @@ press($('#cup'), () => { if (!busy) { cups = 0; show(); } });
 
 /* ---------- project pages, one per #id ---------- */
 const dark = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * 299 + (n >> 8 & 255) * 587 + (n & 255) * 114) / 1000 < 140; };
+$('#project').lang = 'en'; // these pages are not translated yet
+const named = () => {
+  const id = decodeURIComponent(location.hash.slice(1)), p = [...SITE.projects, ...SITE.work, ...SITE.studies].find(p => p.id === id);
+  const on = p ? p.title : id === 'resume' && SITE.resume ? 'Resume' : id === 'privacy' ? 'Privacy' : { [VIEW]: tr('Where I am'), [TIME]: tr('My time') }['#' + id];
+  document.title = (on ? on + ' | ' : '') + SITE.name;
+};
 function route() {
   const id = decodeURIComponent(location.hash.slice(1)), life = [...SITE.work, ...SITE.studies], list = life.some(p => p.id === id) ? life : SITE.projects, i = list.findIndex(p => p.id === id), p = list[i];
-  const cv = id === 'resume' && SITE.resume, on = p ? p.title : cv ? 'Resume' : { [VIEW]: 'Where I am', [TIME]: 'My time' }['#' + id];
-  document.title = (on ? on + ' | ' : '') + SITE.name;
+  const cv = id === 'resume' && SITE.resume, legal = id === 'privacy', page = !!(p || cv || legal);
+  named();
   const was = $('#main').hidden;
-  $('#main').hidden = !!(p || cv); $('#project').hidden = !(p || cv); document.body.classList.toggle('reading', !!(p || cv));
+  $('#main').hidden = page; $('#project').hidden = !page; document.body.classList.toggle('reading', page);
+  if (legal) {
+    $('#project').innerHTML = `<div class="legal"><h1>privacy</h1>${SITE.privacy.parts.map(([h, t]) => `<h2>${esc(h)}</h2><p>${t}</p>`).join('')}<p class="at">Last changed: ${esc(SITE.privacy.updated)}</p><a class="backto" href="#home">back to the room</a><i class="bed"></i></div>`;
+    const mail = $('#links a[href^="mailto:"]'); document.querySelectorAll('.legal a[href="mail"]').forEach(a => { a.href = mail.href; });
+    scrollTo({ top: 0, behavior: 'instant' }); return;
+  }
   if (cv) {
         $('#project').innerHTML = `<div class="cv"><div class="cvbar"><h1>resume</h1><a class="get" href="${esc(cv.file)}" download><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M12 3 L12 15 M6.500 10 L12 15.500 L17.500 10 M4 20 L20 20"/></svg>download</a></div><p class="tap">Tap the page to zoom in or out.</p>
       ${cv.pages.map((src, n) => `<div class="sheet" tabindex="0" role="group" aria-label="Resume, page ${n + 1}"><img src="${esc(src)}" alt="${esc(SITE.name)}'s resume, page ${n + 1}. The same details are on this site under projects, studies and skills."></div>`).join('')}
@@ -349,13 +363,62 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && told) goInside(); }
 
 addEventListener('hashchange', () => { route(); fly(); tell(); }); route(); fly(); tell();
 
+/* ---------- the signpost next to the house shows the language you can switch to. Its board swings around the post, and the words on the page turn over in a wave that starts there ---------- */
+const sign = $('#lang');
+const hang = de => {
+  sign.classList.toggle('de', de); sign.lang = de ? 'en' : 'de'; sign.querySelector('text').textContent = sign.lang;
+  sign.setAttribute('aria-label', de ? 'en: switch to English' : 'de: auf Deutsch wechseln');
+};
+hang(false);
+addEventListener('lang', () => {
+  hang(inGerman); named();
+  document.querySelectorAll('#links a[href^="mailto:"],.legal a[href^="mailto:"]').forEach(a => { const l = SITE.links.find(l => a.href.startsWith(l.url)); if (l?.subject) a.href = l.url + '?subject=' + encodeURIComponent(inGerman ? GERMAN.site.subject : l.subject); });
+});
+const wordy = '#room text,#welcome,#what,nav a,main h2,.card p,#jobs h3,#jobs article>div>p,.more,.shelf h3,#bio p,#hello,#links a,#out,#foot p,#foot a,.says i';
+let turning = false;
+async function turn() {
+  if (turning) return; turning = true;
+  const to = !inGerman;
+  try { localStorage.setItem('lang', to ? 'de' : 'en'); } catch { /* private window: just don't remember it */ }
+  try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u); } } catch { /* some previews don't allow it */ }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { speak(to); turning = false; return; }
+  const from = sign.getBoundingClientRect(), far = Math.hypot(innerWidth, innerHeight);
+  // half a turn until only the edge is visible, then the other side comes round and swings until it is still
+  const board = sign.querySelector('.board'), at = x => ({ transform: `scaleX(${x})` });
+  board.animate([at(1), at(0)], { duration: 200, easing: 'cubic-bezier(.5,0,.9,.6)' }).finished.then(() => {
+    hang(to); board.animate([{ ...at(0), easing: 'ease-out' }, { ...at(1), offset: .22 }, { ...at(.62), offset: .42 }, { ...at(1), offset: .6 }, { ...at(.86), offset: .78 }, at(1)], { duration: 1300, easing: 'ease-in-out' });
+  });
+  // german lines can be longer: keep the section you are reading where it is
+  const steady = change => {
+    const here = [...document.querySelectorAll('main>section')].find(s => s.getBoundingClientRect().bottom > innerHeight / 2), y = here?.getBoundingClientRect().top;
+    change();
+    if (here) scrollBy({ top: here.getBoundingClientRect().top - y, behavior: 'instant' });
+  };
+  // only what is on screen moves. Short lines turn over like a paper tag, long texts fade, because a squashed paragraph looks odd
+  const seen = [...document.querySelectorAll(wordy)].map(el => [el, el.getBoundingClientRect()]).filter(([, r]) => r.width && r.bottom > 0 && r.top < innerHeight);
+  steady(() => choose(to));
+  await Promise.all(seen.map(async ([el, r]) => {
+    const own = getComputedStyle(el).transform, base = own === 'none' ? '' : own + ' ', long = r.height > 70;
+    const flat = { opacity: 1, transform: base || 'none' }, edge = y => ({ opacity: 0, transform: base + (long ? `translateY(${y}px)` : 'scaleY(.05)') });
+    const delay = Math.hypot(r.x + r.width / 2 - from.x, r.y + r.height / 2 - from.y) / far * 520;
+    const off = el.animate([flat, edge(-6)], { duration: 190, delay, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'both' });
+    await off.finished;
+    el.id === 'out' ? greetAgain() : translate(el);
+    const on = el.animate([edge(6), flat], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+    off.cancel(); await on.finished;
+  }));
+  steady(() => speak(to)); // and the rest of the page
+  dispatchEvent(new Event('landed')); turning = false;
+}
+sign.addEventListener('click', turn);
+
 /* ---------- header: see-through, but the page fades out softly just before it reaches the links ---------- */
 const head = $('header'), veil = $('#veil'), links = [...document.querySelectorAll('nav a')];
 const under = { projects: '#projects', work: '#work', studies: '#work', contact: '#contact' };
 // the veil copies the plain backgrounds behind it, so there is no edge to see, even where two sections meet
 function tint() {
   const paper = getComputedStyle(document.body).backgroundColor, bands = [];
-  document.querySelectorAll('main>section,.top,.cv,.go,#foot').forEach(e => {
+  document.querySelectorAll('main>section,.top,.cv,.legal,.go,#foot').forEach(e => {
     const r = e.getBoundingClientRect(), c = getComputedStyle(e).backgroundColor;
     if (r.height && r.bottom > 0 && r.top < veil.offsetHeight && /^rgb\(/.test(c)) bands.push([r.top, r.bottom, c]);
   });
