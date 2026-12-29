@@ -378,7 +378,7 @@ async function turn() {
   try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u); } } catch { /* some previews don't allow it */ }
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) { speak(to); turning = false; return; }
   const from = sign.getBoundingClientRect(), far = Math.hypot(innerWidth, innerHeight), paper = sign.querySelector('.sign');
-  sign.querySelector('.sway').animate({ transform: ['rotate(0)', 'rotate(-13deg)', 'rotate(9deg)', 'rotate(-5deg)', 'rotate(2deg)', 'rotate(0)'] }, { duration: 1500, easing: 'ease-in-out' });
+  sign.querySelector('.sway').animate({ transform: ['rotate(0)', 'rotate(-9deg)', 'rotate(6deg)', 'rotate(-3deg)', 'rotate(1deg)', 'rotate(0)'] }, { duration: 1500, easing: 'ease-in-out' });
   paper.animate({ transform: ['scaleX(1)', 'scaleX(0)'] }, { duration: 170, easing: 'ease-in' }).finished.then(() => { hang(to); paper.animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1.2)' }); });
   // german lines can be longer: keep the section you are reading where it is
   const steady = change => {
