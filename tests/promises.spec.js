@@ -28,16 +28,16 @@ test('the room works with only a keyboard', async ({ page }) => {
   await expect(page.locator('#dial')).toBeHidden();
 });
 
-for (const lights of ['on', 'off']) {
-  test(`no accessibility problems with the lights ${lights}`, async ({ page }) => {
+for (const [lights, language] of [['on', 'en'], ['off', 'en'], ['on', 'de']]) {
+  test(`no accessibility problems with the lights ${lights}, ${language}`, async ({ page }) => {
     await page.addInitScript(l => { if (l === 'off') localStorage.setItem('lights', 'off'); }, lights);
     const found = [];
     for (const hash of ['', pages[1], '#resume', '#privacy']) {
-      await page.goto(`/?page=${pages.indexOf(hash)}${hash}`);
-      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-        // the names of the room objects for screen readers differ from the words next to them, for example "Lamp: dark mode" and "lights"
-        .disableRules(['label-content-name-mismatch']).analyze();
-      for (const v of violations) for (const n of v.nodes) found.push(`${hash || 'first page'}: ${v.id} at ${n.target}`);
+      await page.goto(`/?lang=${language}&page=${pages.indexOf(hash)}${hash}`);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      // the z z above the sleeping cat is a drawing, not a word somebody would say to click her
+      const asleep = (v, n) => v.id === 'label-content-name-mismatch' && n.html.includes('data-pose="nap"');
+      for (const v of violations) for (const n of v.nodes) if (!asleep(v, n)) found.push(`${hash || 'first page'}: ${v.id} at ${n.target}`);
     }
     expect(found).toEqual([]);
   });
