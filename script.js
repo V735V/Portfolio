@@ -254,6 +254,7 @@ function route() {
   $('#main').hidden = page; $('#project').hidden = !page; document.body.classList.toggle('reading', page);
   if (legal) {
     $('#project').innerHTML = `<div class="legal"><h1>privacy</h1>${SITE.privacy.parts.map(([h, t]) => `<h2>${esc(h)}</h2><p>${t}</p>`).join('')}<p class="at">Last changed: ${esc(SITE.privacy.updated)}</p><a class="backto" href="#home">back to the room</a><i class="bed"></i></div>`;
+    const mail = $('#links a[href^="mailto:"]'); document.querySelectorAll('.legal a[href="mail"]').forEach(a => { a.href = mail.href; });
     scrollTo({ top: 0, behavior: 'instant' }); return;
   }
   if (cv) {
@@ -371,7 +372,7 @@ const hang = de => {
 hang(false);
 addEventListener('lang', () => {
   hang(inGerman); named();
-  document.querySelectorAll('#links a[href^="mailto:"]').forEach((a, i) => { const l = SITE.links.filter(l => l.url.startsWith('mailto:'))[i]; if (l.subject) a.href = l.url + '?subject=' + encodeURIComponent(inGerman ? GERMAN.site.subject : l.subject); });
+  document.querySelectorAll('#links a[href^="mailto:"],.legal a[href^="mailto:"]').forEach(a => { const l = SITE.links.find(l => a.href.startsWith(l.url)); if (l?.subject) a.href = l.url + '?subject=' + encodeURIComponent(inGerman ? GERMAN.site.subject : l.subject); });
 });
 const wordy = '#room text,#welcome,#what,nav a,main h2,.card p,#jobs h3,#jobs article>div>p,.more,.shelf h3,#bio p,#hello,#links a,#out,#foot p,#foot a,.says i';
 let turning = false;
