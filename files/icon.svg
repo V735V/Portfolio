@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -9 124 124"><rect x="-2" y="-9" width="124" height="124" rx="26" fill="#2459ad"/><g stroke="#fffaf0" stroke-width="3" stroke-linejoin="round"><g><path d="M20 62 L16 8 L41 25 L79 23 L104 6 L102 61 Q97 89 60 91 Q24 89 20 62 Z" fill="#1b2329"/><g stroke="none"><path d="M23 19 L35 28 L24 36 Z M97 17 L86 27 L97 34 Z" fill="#46525c"/>
-<g><ellipse cx="43" cy="54" rx="12" ry="13" fill="#f9c62f"/><ellipse cx="78" cy="53" rx="12" ry="13" fill="#f9c62f"/><g><ellipse cx="43" cy="54" rx="3.600" ry="9" fill="#1b2329"/><ellipse cx="78" cy="53" rx="3.600" ry="9" fill="#1b2329"/></g></g>
-<path d="M56 69 L65 69 L60.500 74 Z" fill="#8b979f"/></g><path d="M60.500 74 Q55 81 49 77 M60.500 74 Q66 81 72 77 M26 66 L6 62 M27 73 L8 77 M95 65 L114 60 M94 72 L113 75" fill="none" stroke-width="2" stroke-linecap="round"/></g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="304 100 120 120"><!-- the portrait from the first page, made square -->
+<rect x="304" y="100" width="120" height="120" rx="24" fill="#f2b61f"/><rect x="314" y="110" width="100" height="100" rx="14" fill="#dff1fb"/>
+<path d="M324 210 Q326 176 364 174 Q402 176 404 210 Z" fill="#2f8f4e"/><ellipse cx="364" cy="149" rx="22" ry="27" fill="#b8724a"/>
+<path d="M340 147 Q337 113 366 115 Q395 115 388 147 Q379 127 362 131 Z" fill="#1b2329"/></svg>
