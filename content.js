@@ -126,6 +126,7 @@ const SITE = {
 
   // art: "campus", "files", "cap", "ticket", "shield", "key", "boat", "lantern", "radio", "leaf", "planet" or "lemon"
   // or image: "images/project.jpg" to use your own picture.
+  // name: "Vanity" is the heading on the project's own page, when it should differ from the title on the card.
   // code: "https://github.com/..." adds a "view code" link, demo: "https://discord.gg/..." adds "try the demo server".
   // gallery: ["images/a.jpg", "images/b.jpg"] adds pictures to the project page.
   projects: [
@@ -135,7 +136,7 @@ const SITE = {
       steps: ["Direct message", "Form", "Staff reply", "Transcript"],
       story: ["Members ask for help by messaging the bot. It collects the details with a form, lets staff reply and manage the ticket, and keeps a transcript of the conversation.",
         "I designed it in modules, with a persistent database behind it, so tickets are stored and not just held in memory. It is deployed with Docker and tested with Pytest."] },
-    { id: "vanity", ask: ["vanity", "moderation", "moderation bot", "moderate", "anti-raid"], title: "Vanity moderation bot", kind: "Discord bot", art: "shield", color: "#d93a2b",
+    { id: "vanity", ask: ["vanity", "moderation", "moderation bot", "moderate", "anti-raid"], title: "Moderation bot", name: "Vanity", kind: "Discord bot", art: "shield", color: "#d93a2b",
       code: "https://github.com/V735V/Vanity", demo: "https://discord.gg/TnpdxPCjPW",
       intro: "A Discord bot that handles the routine moderation and keeps every server's data separate.",
       did: ["Python", "Discord.py", "Discord API", "SQLite", "Docker", "Pytest", "GitHub Actions", "Linux", "Oracle Cloud"],
