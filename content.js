@@ -72,8 +72,8 @@ const SITE = {
       ["The cat and the terminal", "They answer inside your browser. What you type is not sent anywhere and not saved."],
       ["The German translation", "The German texts are part of this site. Switching the language uses no translation service, so nothing is sent anywhere. For now only the main page is in German."],
       ["If you email me", "I use your address and your message only to answer you, and I delete them when they are no longer needed. The legal basis is Art. 6(1)(b) or (f) GDPR."],
-      ["Links", "LinkedIn, GitHub and the university websites have their own privacy rules. They only get data from you when you open them."],
-      ["Your rights", 'Write to Hassan Nawaz by <a href="mail">mail</a>. You can ask me what data I have about you, and have it corrected, deleted, limited or handed over to you. You can object to processing that is based on legitimate interest. You can also complain to a data protection authority, for example <a href="https://www.datenschutz.sachsen.de/kontakt.html" target="_blank" rel="noopener">the one in Saxony</a>.'],
+      ["Links", "LinkedIn, GitHub and the websites of my universities and workplaces have their own privacy rules. They only get data from you when you open them."],
+      ["Your rights", 'Write to Muhammad Hassan Nawaz by <a href="mail">mail</a>. You can ask me what data I have about you, and have it corrected, deleted, limited or handed over to you. You can object to processing that is based on legitimate interest. You can also complain to a data protection authority, for example <a href="https://www.datenschutz.sachsen.de/kontakt.html" target="_blank" rel="noopener">the one in Saxony, Germany</a>.'],
     ],
   },
   links: [
