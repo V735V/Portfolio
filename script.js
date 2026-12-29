@@ -358,11 +358,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && told) goInside(); }
 
 addEventListener('hashchange', () => { route(); fly(); tell(); }); route(); fly(); tell();
 
-/* ---------- en and de at the end of the menu: the pen circle moves to the other one, and the words on the page turn over in a wave that starts there ---------- */
+/* ---------- the signpost next to the house shows the language you can switch to. Its board swings around the post, and the words on the page turn over in a wave that starts there ---------- */
 const sign = $('#lang');
 const hang = de => {
-  sign.classList.toggle('de', de); sign.lang = de ? 'en' : 'de';
-  sign.setAttribute('aria-label', de ? 'en, de: switch to English' : 'en, de: auf Deutsch wechseln');
+  sign.classList.toggle('de', de); sign.lang = de ? 'en' : 'de'; sign.querySelector('text').textContent = sign.lang;
+  sign.setAttribute('aria-label', de ? 'en: switch to English' : 'de: auf Deutsch wechseln');
 };
 hang(false);
 addEventListener('lang', () => {
@@ -378,7 +378,11 @@ async function turn() {
   try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u); } } catch { /* some previews don't allow it */ }
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) { speak(to); turning = false; return; }
   const from = sign.getBoundingClientRect(), far = Math.hypot(innerWidth, innerHeight);
-  hang(to); sign.classList.add('done');
+  // half a turn until only the edge is visible, then the other side comes round and swings until it is still
+  const board = sign.querySelector('.board'), at = x => ({ transform: `scaleX(${x})` });
+  board.animate([at(1), at(0)], { duration: 200, easing: 'cubic-bezier(.5,0,.9,.6)' }).finished.then(() => {
+    hang(to); board.animate([{ ...at(0), easing: 'ease-out' }, { ...at(1), offset: .22 }, { ...at(.62), offset: .42 }, { ...at(1), offset: .6 }, { ...at(.86), offset: .78 }, at(1)], { duration: 1300, easing: 'ease-in-out' });
+  });
   // german lines can be longer: keep the section you are reading where it is
   const steady = change => {
     const here = [...document.querySelectorAll('main>section')].find(s => s.getBoundingClientRect().bottom > innerHeight / 2), y = here?.getBoundingClientRect().top;
@@ -402,7 +406,6 @@ async function turn() {
   dispatchEvent(new Event('landed')); turning = false;
 }
 sign.addEventListener('click', turn);
-sign.addEventListener('pointerleave', () => sign.classList.remove('done'));
 
 /* ---------- header: see-through, but the page fades out softly just before it reaches the links ---------- */
 const head = $('header'), veil = $('#veil'), links = [...document.querySelectorAll('nav a')];
