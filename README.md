@@ -12,6 +12,7 @@ I didn't want another page with a list of links, so I made it a room you can cli
 - Click the computer to use a small terminal.
 - Click Yoruichi and ask her about me.
 - Pour some tea on the last page.
+- Click "de" next to the house to read the main page in German. The project pages are still English.
 
 ## Built with
 
@@ -22,6 +23,7 @@ Plain HTML, CSS and JavaScript. There is no framework and nothing to install.
 | File | What's inside |
 |---|---|
 | `content.js` | All my texts, links, projects and Yoruichi's answers |
+| `german.js` | The German texts. English is the default, and `?lang=de` at the end of the address opens German |
 | `index.html` | The page and the drawn room |
 | `style.css` | Colours, sizes and layout |
 | `script.js` | The lamp, the window, the clock, the terminal, the tea and the project pages |
