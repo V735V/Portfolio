@@ -83,7 +83,7 @@ const PERCHES = [
   { on: '#work', at: '.card div', x: .2, pose: 'laptop' },
   { on: '#studies', at: '.card:first-child div', x: .25, pose: 'study' },
   { on: '#skills', at: '#books', x: .9, pose: 'sit' },
-  { on: '#terminal', at: '#crt', x: .84, pose: 'lie' },
+  { on: '#terminal', at: '#crt', x: .86, pose: 'lie' },
   { on: '#contact', at: '#ledge', x: .065, u: .12, pose: 'sad', says: SITE.asks },
   { on: '#view', at: '#deck', x: .82, u: .3, pose: 'sit' }
 ];

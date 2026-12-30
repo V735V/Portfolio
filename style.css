@@ -72,7 +72,7 @@ figure{position:relative;margin:0;width:100%;padding:1rem;background:#fbf7ec;box
 
 #contact{gap:1rem;text-align:center;background:var(--board);transition:background .4s}
 .night #kettle path[stroke="#1b2329"]{stroke:#b3a797}
-#tea{width:min(100%,600px);height:auto;overflow:visible}
+#tea{width:min(100%,600px);height:auto;overflow:visible;margin-top:max(-11.5vw,-66px)}
 #kettle{cursor:grab;touch-action:none;transform:translate(440px,274px);transition:transform .55s}
 #kettle.held{cursor:grabbing;transition:none}
 #cup{cursor:pointer}
@@ -143,10 +143,18 @@ h3,.top h1{font:600 1.375rem/1.2 "Instrument Sans",Helvetica,Arial,sans-serif;ma
 .telling,.telling body{overflow:hidden}.telling:not(.told) #dial{overflow:visible;box-shadow:0 0 0 200vmax #9fd3f2}.telling.late:not(.told) #dial{box-shadow:0 0 0 200vmax #141b2e}.telling #home{background:var(--bg);z-index:5}#dial :is(p,.back){visibility:hidden}.told #dial :is(p,.back){visibility:visible;animation:rise .5s cubic-bezier(.2,.8,.3,1)}
 
 #terminal{gap:1.75rem}
+/* on phones the title is above the cat, so it needs room for her ears */
+@media(max-width:600px){#terminal h2{margin-bottom:0.75rem}}
 #crt{width:min(100%,720px);background:#2f6fd0;padding:clamp(0.75rem,2.4vw,1.5rem);border-radius:14px 18px 12px 20px;box-shadow:0 18px 26px -12px #1b232980}
 #screen{height:min(290px,60svh);overflow:auto;background:#171513;color:#e7e1db;padding:1rem;border-radius:8px;font:1rem/1.5 ui-monospace,Menlo,Consolas,monospace}
-/* on laptops and monitors the screen grows with the window, but the section still fits on one page */
-@media(min-width:901px) and (min-height:600px){#crt{width:min(100%,clamp(820px,66vw,1000px))}#screen{height:clamp(290px,100svh - 448px,460px);font-size:1.125rem}}
+/* on laptops and monitors: a real monitor shape (16:10) on a stand, as big as fits on one page */
+@media(min-width:901px) and (min-height:600px){
+  #terminal{padding-block:4rem}#terminal #keys button{padding:0 0.625rem}
+  #crt{--h:clamp(400px,min(100svh - 306px,56vw),570px);position:relative;box-sizing:border-box;height:var(--h);width:calc(var(--h)*1.6);margin-bottom:34px}
+  #screen{box-sizing:border-box;height:100%;font-size:1.125rem}
+  #crt::after{content:"";position:absolute;top:100%;left:50%;width:210px;height:36px;margin-left:-105px;background:#2459ad;clip-path:polygon(28% 0,72% 0,76% 62%,100% 66%,99% 100%,0 98%,1% 66%,24% 62%)}
+}
+@media(min-width:901px) and (min-height:600px) and (max-height:760px){#terminal h2{font-size:2rem}#terminal #keys{gap:0.35rem}#terminal #keys button{padding:0 0.5rem;font-size:1rem}}
 #out div{white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:0.75rem}#out .you{color:#f2c81f;margin-bottom:0.25rem}
 #ask{display:flex;flex-wrap:wrap;gap:0 0.5rem;align-items:center}#ask label{color:#8fe0a8}
 #cmd{flex:1 1 140px;height:44px;font:inherit;color:inherit;background:none;border:0;outline:0;caret-color:#f2c81f}#ask:focus-within{box-shadow:0 2px #f2c81f}

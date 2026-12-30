@@ -219,7 +219,7 @@ const show = () => {
 function pour() {
   if (busy) return;
   if (cups === 3) { place(...rest); return; }
-  busy = true; place(290, 150, -32);
+  busy = true; place(290, 184, -32);
   setTimeout(() => { tea.classList.add('pouring'); cups++; show(); }, 550);
   setTimeout(() => { tea.classList.remove('pouring'); place(...rest); busy = false; }, 1500);
 }
