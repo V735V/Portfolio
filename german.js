@@ -27,11 +27,6 @@ const GERMAN = {
     "My time: look at the clock": "Uhrzeit: auf die Uhr schauen", "Studies, on the diploma": "Studium, auf der Urkunde",
     "Work experience, in the briefcase": "Arbeit und Berufserfahrung, in der Aktentasche", "Lights: dark mode": "Licht: Dunkelmodus",
     "Drink the tea": "Tee austrinken", "Kettle: pour the tea": "Kessel: Tee einschenken",
-    // the paper note
-    "Paper and pencil: leave a note": "Papier und Stift: eine Nachricht dalassen", "a note for hassan": "eine nachricht für hassan", "Your note": "Deine Nachricht",
-    "put it in a mail": "in eine mail legen", "not now": "jetzt nicht",
-    "Your mail app opens with these words. Nothing is sent until you press send there.": "Dein Mailprogramm öffnet sich mit diesem Text. Gesendet wird erst, wenn du dort auf Senden drückst.",
-    "No mail app? Write to": "Kein Mailprogramm? Schreib an",
     "privacy": "datenschutz", "Ask the cat": "Frag die Katze", "Close the chat": "Chat schließen", "Cut-paper portrait": "Porträt aus Papier"
   },
 
@@ -46,7 +41,7 @@ const GERMAN = {
       "Ich spreche Urdu, Punjabi und Englisch und lerne gerade Deutsch (A2). Arabisch kann ich lesen, aber nicht sprechen, und ein bisschen Japanisch kenne ich auch, wahrscheinlich dank der Animes."
     ],
     place: { now: "gerade bin ich hier", city: "dresden, deutschland", time: "so spät ist es bei mir in dresden" },
-    contact: "Das war das ganze Zimmer. Wenn du [eine Nachricht dalässt], sorgt die Katze dafür, dass ich sie lese.",
+    contact: "Das war das ganze Zimmer. Wenn du eine Nachricht dalässt, sorgt die Katze dafür, dass ich sie lese.",
     subject: "Hallo von deiner Portfolio-Website",
     asks: "gehst\u00a0du schon?"
   },
@@ -116,7 +111,6 @@ const everyWord = new Map(Object.entries(GERMAN.words));
   for (const k in site) pair(SITE[k], site[k]);
   for (const k in place) pair(SITE.place[k], place[k]);
   about.forEach((t, i) => pair(SITE.about[i], t));
-  GERMAN.site.contact.split(/[[\]]/).forEach((t, i) => pair(SITE.contact.split(/[[\]]/)[i]?.trim(), t.trim()));
   for (const p of [...SITE.projects, ...SITE.work, ...SITE.studies]) for (const k of ["title", "kind", "when", "where", "intro"]) pair(p[k], GERMAN.items[p.id]?.[k]);
   pair(SITE.cat.placeholder, GERMAN.cat.placeholder); GERMAN.cat.hints.forEach((t, i) => pair(SITE.cat.hints[i], t));
   pair(`Chat with ${SITE.cat.name} the cat`, GERMAN.chat);

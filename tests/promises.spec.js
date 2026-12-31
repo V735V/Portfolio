@@ -42,14 +42,3 @@ for (const [lights, language] of [['on', 'en'], ['off', 'en'], ['on', 'de']]) {
     expect(found).toEqual([]);
   });
 }
-
-test('the paper note is accessible, with the lights on and off', async ({ page }) => {
-  for (const lights of ['on', 'off']) {
-    await page.goto('/');
-    await page.evaluate(l => localStorage.setItem('lights', l), lights);
-    await page.reload();
-    await page.locator('#hello span').click();
-    const { violations } = await new AxeBuilder({ page }).include('#paper').analyze();
-    expect(violations.map(v => `${v.id}: ${v.nodes[0].target}`), 'lights ' + lights).toEqual([]);
-  }
-});
