@@ -151,6 +151,12 @@
       <g clip-path="url(#cl)"><rect id="level" x="120" y="252" width="140" height="80" fill="#c46a1b"/></g>
       <path class="pen" d="M146 262 L158 322"/>
     </g>
+    <g id="leaf" role="button" tabindex="0" aria-label="Paper and pencil: leave a note">
+      <rect x="502" y="252" width="88" height="92" fill="#0000"/>
+      <path class="cut" d="M516 276 L560 270 L566 333 L520 336 Z" fill="#fffaf0"/>
+      <path d="M525 287 L553 283 M526 299 L555 295 M528 311 L545 309" fill="none" stroke="#2459ad" stroke-width="3" stroke-linecap="round"/>
+      <path class="cut" d="M572 262 L580 266 L560 316 L552 312 Z" fill="#f2b61f"/><path d="M552 312 L560 316 L551 324 Z" fill="#1b2329"/>
+    </g>
     <g id="kettle" role="button" tabindex="0" aria-label="Kettle: pour the tea">
       <path d="M-48 -22 C-54 -84 -36 -110 2 -110 C40 -110 58 -84 52 -22" fill="none" stroke="#1b2329" stroke-width="11"/>
       <path class="cut" d="M-52 28 Q-84 8 -102 -34 L-84 -40 Q-68 -12 -44 -16 Z" fill="#b92b1f"/>
@@ -176,5 +182,12 @@
   <svg id="big" viewBox="0 0 300 300" aria-hidden="true"><circle class="cut" cx="150" cy="150" r="140" fill="#2459ad"/><g class="face"><circle class="cut" cx="150" cy="150" r="114"/></g><g transform="translate(150 150)"><path class="mark" d="M0 -98 v16 M0 82 v16 M-98 0 h16 M82 0 h16"/><path class="hour" d="M0 0 V-50"/><path class="min" d="M0 0 V-80"/><circle r="9" fill="#d93a2b"/></g></svg>
   <p id="mine"></p><p id="clock"></p><button type="button" id="shut" class="back">back inside</button>
 </div>
+<dialog id="paper" aria-labelledby="forme">
+  <h2 id="forme">a note for hassan</h2>
+  <label for="words" class="sr">Your note</label><textarea id="words" maxlength="600" rows="5"></textarea>
+  <p>Your mail app opens with these words. Nothing is sent until you press send there.</p>
+  <p id="noapp"><span>No mail app? Write to</span> <b></b></p>
+  <div><a id="post" class="back" href="mailto:">put it in a mail</a><button type="button" id="later">not now</button></div>
+</dialog>
 <script src="content.js"></script><script src="german.js"></script><script src="script.js"></script><script src="cat.js"></script>
 </body></html>

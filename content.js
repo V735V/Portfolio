@@ -62,7 +62,8 @@ const SITE = {
   // When your CV changes, replace both. Set resume to null to hide it.
   resume: { file: "files/Hassan_Nawaz_CV.pdf", pages: ["files/Hassan_Nawaz_CV.png"] },
 
-  contact: "I'm looking for a working student job or internship in software, ideally near Dresden. Say hi!",
+  // the words in [ ] open the paper note
+  contact: "That's the whole room. If you [leave a note], the cat will make sure I read it.",
   // the page behind "privacy" at the very bottom. A link to "mail" opens the same mail as on the contact page. Change it when the host changes, or when the site starts to send or save something new
   privacy: {
     updated: "December 2026",

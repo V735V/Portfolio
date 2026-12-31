@@ -79,7 +79,7 @@ $('#portrait').innerHTML = SITE.photo
 $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
 $('#note').textContent = SITE.sampleNote;
-$('#hello').textContent = SITE.contact;
+$('#hello').innerHTML = esc(SITE.contact).replace(/\[(.+?)\]/, '<button type="button">$1</button>');
 $('#foot').innerHTML = `<p>${esc(SITE.bye)}</p><a href="#privacy">privacy</a>`;
 $('#bio').innerHTML = SITE.about.map(t => `<p>${esc(t)}</p>`).join('');
 const ICON = {
@@ -360,6 +360,20 @@ async function tell() {
 press($('#watch'), () => location.hash = TIME);
 $('#shut').addEventListener('click', goInside);
 addEventListener('keydown', e => { if (e.key === 'Escape' && told) goInside(); });
+
+/* ---------- the paper note: write a few words, and your own mail app opens with them. Nothing is sent or saved here ---------- */
+const paper = $('#paper'), words = $('#words');
+const fold = () => {
+  const mail = $('#links a[href^="mailto:"]').getAttribute('href'), text = words.value.trim();
+  $('#post').href = text ? mail + (mail.includes('?') ? '&' : '?') + 'body=' + encodeURIComponent(text.replace(/\r?\n/g, '\r\n')) : mail;
+};
+const write = () => { fold(); paper.showModal(); words.focus(); };
+$('#noapp b').textContent = SITE.links.find(l => l.url.startsWith('mailto:')).url.replace('mailto:', '');
+words.addEventListener('input', fold);
+press($('#leaf'), write); $('#hello button').addEventListener('click', write);
+$('#later').addEventListener('click', () => paper.close());
+paper.addEventListener('click', e => { if (e.target === paper) paper.close(); }); // beside the paper
+addEventListener('hashchange', () => paper.close());
 
 /* ---------- the first page has the plain address, without #home. Old links with #home still work ---------- */
 const plain = () => location.pathname + location.search;
