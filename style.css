@@ -79,7 +79,7 @@ figure{position:relative;margin:0;width:100%;padding:1rem;background:#fbf7ec;box
 #level{transform:translateY(80px);transition:transform .9s}
 #stream,#steam{opacity:0;transition:opacity .3s}.pouring #stream{opacity:1}.full #steam{opacity:1}
 #hello{max-width:540px;margin:0;text-wrap:balance}
-#hello button{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+#hello span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
 #leaf{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}#leaf:hover{transform:rotate(3deg)}
 /* the paper to write on: paper stays paper, also when the lights are off */
 #paper{box-sizing:border-box;width:min(460px,calc(100vw - 2rem));max-height:calc(100svh - 2rem);overflow:auto;margin:auto;padding:1.75rem 1.75rem 1.5rem;border:0;background:#fffaf0;color:#2b2620;box-shadow:0 24px 40px -12px #0009;color-scheme:light}

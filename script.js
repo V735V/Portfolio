@@ -79,7 +79,7 @@ $('#portrait').innerHTML = SITE.photo
 $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
 $('#note').textContent = SITE.sampleNote;
-$('#hello').innerHTML = esc(SITE.contact).replace(/\[(.+?)\]/, '<button type="button">$1</button>');
+$('#hello').innerHTML = esc(SITE.contact).replace(/\[(.+?)\]/, '<span role="button" tabindex="0">$1</span>');
 $('#foot').innerHTML = `<p>${esc(SITE.bye)}</p><a href="#privacy">privacy</a>`;
 $('#bio').innerHTML = SITE.about.map(t => `<p>${esc(t)}</p>`).join('');
 const ICON = {
@@ -370,7 +370,7 @@ const fold = () => {
 const write = () => { fold(); paper.showModal(); words.focus(); };
 $('#noapp b').textContent = SITE.links.find(l => l.url.startsWith('mailto:')).url.replace('mailto:', '');
 words.addEventListener('input', fold);
-press($('#leaf'), write); $('#hello button').addEventListener('click', write);
+press($('#leaf'), write); press($('#hello span'), write);
 $('#later').addEventListener('click', () => paper.close());
 paper.addEventListener('click', e => { if (e.target === paper) paper.close(); }); // beside the paper
 addEventListener('hashchange', () => paper.close());

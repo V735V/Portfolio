@@ -19,7 +19,7 @@ test('the mail link on the privacy page is the same as the one in contact', asyn
   for (const link of await links.all()) await expect(link).toHaveAttribute('href', mail);
 });
 
-for (const [name, opener] of [['the paper on the table', '#leaf'], ['the words in the text', '#hello button']]) {
+for (const [name, opener] of [['the paper on the table', '#leaf'], ['the words in the text', '#hello span']]) {
   test(`a note can be written with ${name}, and goes into a mail`, async ({ page }) => {
     await page.goto('/');
     await page.locator(opener).click();
@@ -43,14 +43,27 @@ for (const [name, opener] of [['the paper on the table', '#leaf'], ['the words i
 test('the note is German too, with the German subject', async ({ page }) => {
   await page.goto('/?lang=de');
   await expect(page.locator('#hello')).toHaveText('Das war das ganze Zimmer. Wenn du eine Nachricht dalässt, sorgt die Katze dafür, dass ich sie lese.');
-  await page.locator('#hello button').click();
+  await page.locator('#hello span').click();
   await expect(page.locator('#forme')).toHaveText('eine nachricht für hassan');
   await expect(page.locator('#post')).toHaveText('in eine mail legen');
   await expect(page.locator('#post')).toHaveAttribute('href', /subject=Hallo/);
   await page.locator('#later').click();
   await page.locator('#lang').click();
   await expect(page.locator('#hello')).toHaveText(SITE.contact.replace(/[[\]]/g, ''));
-  await page.locator('#hello button').click();
+  await page.locator('#hello span').click();
   await expect(page.locator('#post')).toHaveText('put it in a mail');
   await expect(page.locator('#post')).toHaveAttribute('href', /subject=Hello/);
+});
+
+test('the comma after "leave a note" stays on the same line', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [320, 375, 430, 768, 1366]) {
+    await page.setViewportSize({ width, height: 780 });
+    const [link, comma] = await page.evaluate(() => {
+      const link = document.querySelector('#hello span'), after = document.createRange();
+      after.setStart(link.nextSibling, 0); after.setEnd(link.nextSibling, 1);
+      return [[...link.getClientRects()].at(-1).bottom, after.getBoundingClientRect().bottom];
+    });
+    expect(Math.abs(link - comma), `${width} pixels wide`).toBeLessThan(6);
+  }
 });
