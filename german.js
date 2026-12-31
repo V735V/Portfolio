@@ -41,7 +41,7 @@ const GERMAN = {
       "Ich spreche Urdu, Punjabi und Englisch und lerne gerade Deutsch (A2). Arabisch kann ich lesen, aber nicht sprechen, und ein bisschen Japanisch kenne ich auch, wahrscheinlich dank der Animes."
     ],
     place: { now: "gerade bin ich hier", city: "dresden, deutschland", time: "so spät ist es bei mir in dresden" },
-    contact: "Ich suche einen Werkstudentenjob oder ein Praktikum in der Softwareentwicklung, am liebsten in der Nähe von Dresden. Schreib mir!",
+    contact: "Ich nehme Dinge auseinander, verlaufe mich ein bisschen und schreibe immer zurück.",
     subject: "Hallo von deiner Portfolio-Website",
     asks: "gehst\u00a0du schon?"
   },
