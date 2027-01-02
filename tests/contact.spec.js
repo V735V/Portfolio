@@ -4,8 +4,14 @@ import { test, expect } from './site.js';
 
 test('mail, LinkedIn and GitHub have the right address', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#links a', { hasText: 'mail' })).toHaveAttribute('href', /^mailto:hassannaawz@gmail\.com\?subject=./);
-  await expect(page.locator('#links a', { hasText: 'linkedin' })).toHaveAttribute('href', 'https://www.linkedin.com/in/hassannaawz');
+  await expect(page.locator('#links a', { hasText: 'mail' })).toHaveAttribute(
+    'href',
+    /^mailto:hassannaawz@gmail\.com\?subject=./
+  );
+  await expect(page.locator('#links a', { hasText: 'linkedin' })).toHaveAttribute(
+    'href',
+    'https://www.linkedin.com/in/hassannaawz'
+  );
   await expect(page.locator('#links a', { hasText: 'github' })).toHaveAttribute('href', 'https://github.com/V735V');
   await expect(page.locator('#links a', { hasText: 'resume' })).toHaveAttribute('href', '#resume');
 });

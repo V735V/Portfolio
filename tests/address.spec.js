@@ -42,7 +42,10 @@ test('back to the room, from the privacy page, Dresden and the clock', async ({ 
   await page.locator('.backto').click();
   await expect(page).toHaveURL(/\/$/);
   await inRoom(page);
-  for (const [thing, close, place] of [['#window', '#inside', /#dresden$/], ['#watch', '#shut', /#time$/]]) {
+  for (const [thing, close, place] of [
+    ['#window', '#inside', /#dresden$/],
+    ['#watch', '#shut', /#time$/]
+  ]) {
     await page.locator(thing).click();
     await expect(page).toHaveURL(place);
     await page.locator(close).click();
