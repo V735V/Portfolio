@@ -57,7 +57,12 @@ The website itself doesn't need any of this.
 | `files/fonts/` | The two fonts, Pixelify Sans and Instrument Sans, with their licences |
 | `images/` | Empty for now, kept for a photo of me |
 | `tests/` | The tests |
+| `LICENSE` | What you may reuse |
 
 ## Branches
 
 `main` is the finished version. I work on `dev` and move things over when I'm happy with them.
+
+## Licence
+
+You're welcome to use the code ([MIT](LICENSE)). The drawings, texts and CV are mine, so please don't reuse those. The fonts have their own licences in `files/fonts/`.
