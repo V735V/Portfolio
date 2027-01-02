@@ -14,8 +14,12 @@ export const test = base.extend({
   page: async ({ page, baseURL }, use) => {
     const problems = [];
     page.on('pageerror', e => problems.push('script error: ' + e.message));
-    page.on('request', r => { if (/^https?:/.test(r.url()) && !r.url().startsWith(baseURL)) problems.push('asked another website: ' + r.url()); });
-    page.on('response', r => { if (r.status() >= 400) problems.push(`missing file (${r.status()}): ${r.url()}`); });
+    page.on('request', r => {
+      if (/^https?:/.test(r.url()) && !r.url().startsWith(baseURL)) problems.push('asked another website: ' + r.url());
+    });
+    page.on('response', r => {
+      if (r.status() >= 400) problems.push(`missing file (${r.status()}): ${r.url()}`);
+    });
     await use(page);
     expect(problems, 'problems on the page').toEqual([]);
   }

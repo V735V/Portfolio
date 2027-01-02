@@ -3,7 +3,8 @@ import { test, expect, SITE } from './site.js';
 
 test('the lamp switches to dark mode and the site remembers it', async ({ page }) => {
   await page.goto('/');
-  const lamp = page.locator('.lamp'), paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const lamp = page.locator('.lamp'),
+    paper = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const light = await paper();
   await lamp.click();
   await expect(lamp).toHaveAttribute('aria-pressed', 'true');
@@ -16,7 +17,9 @@ test('the lamp switches to dark mode and the site remembers it', async ({ page }
 
 test('the signpost switches to German and back, and the site remembers it', async ({ page }) => {
   await page.goto('/');
-  const html = page.locator('html'), sign = page.locator('#lang'), welcome = page.locator('#welcome');
+  const html = page.locator('html'),
+    sign = page.locator('#lang'),
+    welcome = page.locator('#welcome');
   await expect(sign.locator('text')).toHaveText('de');
   await sign.click();
   await expect(html).toHaveAttribute('lang', 'de');
@@ -75,7 +78,11 @@ test('Yoruichi wakes up and answers', async ({ page }) => {
 
 test('the terminal answers', async ({ page }) => {
   await page.goto('/');
-  const out = page.locator('#out'), type = async t => { await page.locator('#cmd').fill(t); await page.locator('#cmd').press('Enter'); };
+  const out = page.locator('#out'),
+    type = async t => {
+      await page.locator('#cmd').fill(t);
+      await page.locator('#cmd').press('Enter');
+    };
   await type('ls projects');
   for (const p of SITE.projects) await expect(out).toContainText(p.title);
   await type('make me a sandwich');
@@ -88,7 +95,8 @@ test('the terminal answers', async ({ page }) => {
 
 test('the kettle fills the cup, and the cup can be emptied', async ({ page }) => {
   await page.goto('/');
-  const tea = page.locator('#tea'), kettle = page.locator('#kettle');
+  const tea = page.locator('#tea'),
+    kettle = page.locator('#kettle');
   for (let cup = 1; cup <= 3; cup++) {
     const before = await page.locator('#teaLine').textContent();
     await kettle.press('Enter');
@@ -99,4 +107,11 @@ test('the kettle fills the cup, and the cup can be emptied', async ({ page }) =>
   await expect(tea).toHaveClass(/full/);
   await page.locator('#cup').press('Enter');
   await expect(tea).not.toHaveClass(/full/);
+});
+
+test('the cat has her big sad eyes next to the tea', async ({ page }) => {
+  await page.goto('/#contact');
+  const cat = page.locator('#contact .held.sad');
+  await expect(cat.locator('.glint')).toHaveCount(2);
+  await expect(cat.locator('.eyes')).toHaveCount(0);
 });

@@ -1,27 +1,50 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <title>Hassan Nawaz</title>
-<meta name="claude:search" content="Hassan Nawaz's personal portfolio website, drawn as a cut-paper room for a computer science student. Visitors click the bookshelf, portrait, computer, phone and lamp, open pinned cards for projects, studies and work, chat with a studio cat that answers questions, type commands in a working terminal, read skills off book spines and pour tea by the contact links. Bright red, blue, yellow and green paper colours, pixel lettering. Also: developer portfolio, online CV.">
 <meta name="description" content="Hassan Nawaz, master's student in Computer Science at TU Dresden. Projects, skills and contact.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="files/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="files/icon.png">
-<!-- what people see when the link is shared. Once the site has an address, write it in front of files/preview.png -->
-<link rel="canonical" href="https://www.hassannawaz.de/"><meta property="og:url" content="https://www.hassannawaz.de/"><meta property="og:type" content="website"><meta property="og:title" content="Hassan Nawaz">
+<!-- what people see when the link is shared -->
+<link rel="canonical" href="https://www.hassannawaz.de/">
+<meta property="og:url" content="https://www.hassannawaz.de/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hassan Nawaz">
 <meta property="og:description" content="Computer science master's student at TU Dresden. I take things apart, get a little lost, and always write back.">
 <meta property="og:image" content="https://www.hassannawaz.de/files/preview.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
-<script>try { if (localStorage.getItem("lights") === "off") document.documentElement.classList.add("night"); } catch {}
+<script>
+try {
+  if (localStorage.getItem("lights") === "off") document.documentElement.classList.add("night");
+} catch {}
 // english first. The visitor's choice is remembered, and ?lang=de at the end of the address opens the german version
-{ let l = new URLSearchParams(location.search).get("lang"); try { if (l) localStorage.setItem("lang", l); else l = localStorage.getItem("lang"); } catch {} if (l === "de") document.documentElement.lang = "de"; }</script></head><body>
+{
+  let l = new URLSearchParams(location.search).get("lang");
+  try {
+    if (l) localStorage.setItem("lang", l);
+    else l = localStorage.getItem("lang");
+  } catch {}
+  if (l === "de") document.documentElement.lang = "de";
+}
+</script>
+</head>
+<body>
 
 <header>
   <i id="veil"></i>
   <a href="#home" aria-label="Home"><svg viewBox="0 0 60 60" width="50" class="doodle"><path d="M6 30 L29 7 L54 31 M12 26 L13 54 L48 53 L47 26 M25 53 L25 37 L36 37 L36 53 M39 16 L39 8 L45 8 L45 21"/></svg></a>
   <button type="button" id="lang"><svg viewBox="0 0 64 60" class="doodle" aria-hidden="true"><path d="M32 3 V8 M32 35 L31.500 55 M23 55.500 Q32 53 41 55"/><g class="board"><path d="M7 9.500 L46 8 L58 21 L46 34.500 L8 33.500 Z"/><text x="28" y="29">de</text></g></svg></button>
   <nav aria-label="Main">
-    <a href="#projects">projects<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="doodle"><path d="M2 33 Q50 27 97 30 Q50 32 22 38"/></svg></a>
-    <a href="#work">work<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="doodle"><path d="M4 32 Q50 36 96 29 M10 38 Q48 40 84 35"/></svg></a>
-    <a href="#contact">contact<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="doodle"><path d="M2 32 Q14 26 24 33 T48 33 T72 33 T97 31"/></svg></a>
+    <a href="#projects">projects<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="doodle">
+      <path d="M2 33 Q50 27 97 30 Q50 32 22 38"/></svg>
+    </a>
+    <a href="#work">work<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="doodle">
+      <path d="M4 32 Q50 36 96 29 M10 38 Q48 40 84 35"/></svg>
+    </a>
+    <a href="#contact">contact<svg viewBox="0 0 100 40" preserveAspectRatio="none" class="doodle">
+      <path d="M2 32 Q14 26 24 33 T48 33 T72 33 T97 31"/></svg>
+    </a>
   </nav>
 </header>
 
@@ -35,18 +58,47 @@
       <rect id="sky" class="cut" x="490" y="84" width="116" height="140"/>
       <circle id="sun" class="cut" cx="575" cy="116" r="17"/>
       <path class="cut" d="M490 224 L490 184 Q520 158 548 182 Q575 160 606 188 L606 224 Z" fill="#2f8f4e"/>
-      <path d="M508 182 L508 166 L511 166 L511 156 Q512 146 519 141 L519 134 L523 134 L523 141 Q530 146 531 156 L531 166 L534 166 L534 182 Z" fill="#c99a5b"/><path d="M521 134 L521 126" stroke="#c99a5b" stroke-width="2"/>
+      <path d="M508 182 L508 166 L511 166 L511 156 Q512 146 519 141 L519 134 L523 134 L523 141 Q530 146 531 156 L531 166 L534 166 L534 182 Z" fill="#c99a5b"/>
+      <path d="M521 134 L521 126" stroke="#c99a5b" stroke-width="2"/>
       <path class="bar" d="M548 80 L548 228 M486 154 L610 154"/>
       <text x="548" y="54">where i am</text>
     </g>
     <path class="glow wide" d="M825 160 L931 160 L1042 545 L714 545 Z"/><path class="glow slim" d="M825 160 L931 160 L986 545 L770 545 Z"/>
     <a class="hot" href="#projects" aria-label="Projects, on the pinboard">
-      <rect class="cut" x="48" y="82" width="194" height="126" fill="#8a5530"/><rect class="cut" x="58" y="92" width="174" height="106" fill="#e0b478"/>
+      <rect class="cut" x="48" y="82" width="194" height="126" fill="#8a5530"/>
+      <rect class="cut" x="58" y="92" width="174" height="106" fill="#e0b478"/>
       <g id="pinned">
         <!-- the notes are neutral on purpose, so they fit whatever projects are below -->
-        <g transform="translate(90 146) rotate(-5)"><rect x="-24" y="-26" width="50" height="54" fill="#1a1424" opacity=".3"/><rect x="-25" y="-28" width="50" height="54" fill="#fffaf0"/><rect x="-21" y="-24" width="42" height="42" fill="#ffd36b"/><g transform="translate(0 -3)"><path d="M-8 -8 L-15 0 L-8 8 M8 -8 L15 0 L8 8 M3 -11 L-3 11" fill="none" stroke="#1b2329" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></g><circle cy="-27" r="4" fill="#d93a2b"/></g>
-        <g transform="translate(145 153) rotate(3)"><rect x="-24" y="-26" width="50" height="54" fill="#1a1424" opacity=".3"/><rect x="-25" y="-28" width="50" height="54" fill="#fffaf0"/><rect x="-21" y="-24" width="42" height="42" fill="#2f6fd0"/><g transform="translate(0 -3)"><path d="M-5 8 Q-5 4 -8.500 0 Q-12 -7 -6.500 -12 Q0 -17 6.500 -12 Q12 -7 8.500 0 Q5 4 5 8 Z" fill="#f9c62f"/><path d="M-4.500 10 L4.500 10 L3.500 15.500 L-3.500 15.500 Z" fill="#fffaf0"/><path d="M-3.500 -3 L0 1 L3.500 -3 M0 1 L0 8" fill="none" stroke="#8a5530" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></g><circle cy="-27" r="4" fill="#2f8f4e"/></g>
-        <g transform="translate(200 146) rotate(-2)"><rect x="-24" y="-26" width="50" height="54" fill="#1a1424" opacity=".3"/><rect x="-25" y="-28" width="50" height="54" fill="#fffaf0"/><rect x="-21" y="-24" width="42" height="42" fill="#2f8f4e"/><g transform="translate(0 -3)"><path d="M10.1 -2.8 L14.8 -2.5 L14.8 2.5 L10.1 2.8 L9.1 5.2 L12.2 8.7 L8.7 12.2 L5.2 9.1 L2.8 10.1 L2.5 14.8 L-2.5 14.8 L-2.8 10.1 L-5.2 9.1 L-8.7 12.2 L-12.2 8.7 L-9.1 5.2 L-10.1 2.8 L-14.8 2.5 L-14.8 -2.5 L-10.1 -2.8 L-9.1 -5.2 L-12.2 -8.7 L-8.7 -12.2 L-5.2 -9.1 L-2.8 -10.1 L-2.5 -14.8 L2.5 -14.8 L2.8 -10.1 L5.2 -9.1 L8.7 -12.2 L12.2 -8.7 L9.1 -5.2 Z" fill="#fffaf0"/><circle r="4.800" fill="#2f8f4e"/></g><circle cy="-27" r="4" fill="#d93a2b"/></g>
+        <g transform="translate(90 146) rotate(-5)">
+          <rect x="-24" y="-26" width="50" height="54" fill="#1a1424" opacity=".3"/>
+          <rect x="-25" y="-28" width="50" height="54" fill="#fffaf0"/>
+          <rect x="-21" y="-24" width="42" height="42" fill="#ffd36b"/>
+          <g transform="translate(0 -3)">
+            <path d="M-8 -8 L-15 0 L-8 8 M8 -8 L15 0 L8 8 M3 -11 L-3 11" fill="none" stroke="#1b2329" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <circle cy="-27" r="4" fill="#d93a2b"/>
+        </g>
+        <g transform="translate(145 153) rotate(3)">
+          <rect x="-24" y="-26" width="50" height="54" fill="#1a1424" opacity=".3"/>
+          <rect x="-25" y="-28" width="50" height="54" fill="#fffaf0"/>
+          <rect x="-21" y="-24" width="42" height="42" fill="#2f6fd0"/>
+          <g transform="translate(0 -3)">
+            <path d="M-5 8 Q-5 4 -8.500 0 Q-12 -7 -6.500 -12 Q0 -17 6.500 -12 Q12 -7 8.500 0 Q5 4 5 8 Z" fill="#f9c62f"/>
+            <path d="M-4.500 10 L4.500 10 L3.500 15.500 L-3.500 15.500 Z" fill="#fffaf0"/>
+            <path d="M-3.500 -3 L0 1 L3.500 -3 M0 1 L0 8" fill="none" stroke="#8a5530" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <circle cy="-27" r="4" fill="#2f8f4e"/>
+        </g>
+        <g transform="translate(200 146) rotate(-2)">
+          <rect x="-24" y="-26" width="50" height="54" fill="#1a1424" opacity=".3"/>
+          <rect x="-25" y="-28" width="50" height="54" fill="#fffaf0"/>
+          <rect x="-21" y="-24" width="42" height="42" fill="#2f8f4e"/>
+          <g transform="translate(0 -3)">
+            <path d="M10.1 -2.8 L14.8 -2.5 L14.8 2.5 L10.1 2.8 L9.1 5.2 L12.2 8.7 L8.7 12.2 L5.2 9.1 L2.8 10.1 L2.5 14.8 L-2.5 14.8 L-2.8 10.1 L-5.2 9.1 L-8.7 12.2 L-12.2 8.7 L-9.1 5.2 L-10.1 2.8 L-14.8 2.5 L-14.8 -2.5 L-10.1 -2.8 L-9.1 -5.2 L-12.2 -8.7 L-8.7 -12.2 L-5.2 -9.1 L-2.8 -10.1 L-2.5 -14.8 L2.5 -14.8 L2.8 -10.1 L5.2 -9.1 L8.7 -12.2 L12.2 -8.7 L9.1 -5.2 Z" fill="#fffaf0"/>
+            <circle r="4.800" fill="#2f8f4e"/>
+          </g>
+          <circle cy="-27" r="4" fill="#d93a2b"/>
+        </g>
       </g>
       <text x="145" y="60">projects</text>
     </a>
@@ -65,18 +117,27 @@
       <text x="364" y="60">about</text>
     </a>
     <a class="hot" href="#terminal" aria-label="Terminal, on the computer">
-      <path class="cut" d="M292 452 L306 452 L300 554 L288 554 Z" fill="#6b3f22"/><path class="cut" d="M524 452 L538 452 L542 554 L530 554 Z" fill="#6b3f22"/>
+      <path class="cut" d="M292 452 L306 452 L300 554 L288 554 Z" fill="#6b3f22"/>
+      <path class="cut" d="M524 452 L538 452 L542 554 L530 554 Z" fill="#6b3f22"/>
       <path class="cut" d="M394 412 L438 412 L446 442 L386 442 Z" fill="#2459ad"/>
       <g id="monitor"><rect class="cut" x="334" y="300" width="164" height="120" fill="#2f6fd0"/></g>
       <rect class="cut" x="347" y="313" width="138" height="92" fill="#14203a"/>
-      <g class="code"><path d="M358 330 h26" stroke="#ee8a1d"/><path d="M392 330 h38" stroke="#fffaf0"/><path d="M370 346 h46" stroke="#9fd3f2"/><path d="M370 362 h22 M400 362 h34" stroke="#f2b61f"/><path d="M358 378 h34" stroke="#7fd39a"/><path id="caret" d="M402 378 h11" stroke="#fffaf0"/></g>
+      <g class="code">
+        <path d="M358 330 h26" stroke="#ee8a1d"/>
+        <path d="M392 330 h38" stroke="#fffaf0"/>
+        <path d="M370 346 h46" stroke="#9fd3f2"/>
+        <path d="M370 362 h22 M400 362 h34" stroke="#f2b61f"/>
+        <path d="M358 378 h34" stroke="#7fd39a"/>
+        <path id="caret" d="M402 378 h11" stroke="#fffaf0"/>
+      </g>
       <path class="cut" d="M276 440 L552 437 L552 458 L276 460 Z" fill="#8a5530"/>
       <path class="cut" d="M452 430 L522 430 L526 439 L448 440 Z" fill="#fff0d0"/>
       <path class="cut" d="M300 414 L326 414 L323 440 L303 440 Z" fill="#d93a2b"/>
       <text x="415" y="284">terminal</text>
     </a>
     <a class="hot" href="#contact" aria-label="Contact, on the telephone">
-      <path class="cut" d="M584 430 L592 430 L586 546 L576 546 Z" fill="#6b3f22"/><path class="cut" d="M650 430 L658 430 L666 546 L656 546 Z" fill="#6b3f22"/>
+      <path class="cut" d="M584 430 L592 430 L586 546 L576 546 Z" fill="#6b3f22"/>
+      <path class="cut" d="M650 430 L658 430 L666 546 L656 546 Z" fill="#6b3f22"/>
       <path class="cut" d="M562 416 L680 414 L680 434 L562 434 Z" fill="#8a5530"/>
       <path class="cut" d="M582 415 L596 374 L646 374 L660 415 Z" fill="#ee8a1d"/>
       <path class="cut" d="M574 378 Q572 350 600 352 L642 352 Q670 350 668 378 L648 378 L644 368 L598 368 L594 378 Z" fill="#b92b1f"/>
@@ -85,20 +146,29 @@
     </a>
     <g id="watch" class="hot" role="button" tabindex="0" aria-label="My time: look at the clock">
       <circle class="cut" cx="716" cy="146" r="62" fill="#2459ad"/><g class="face"><circle class="cut" cx="716" cy="146" r="49"/></g>
-      <g transform="translate(716 146)"><path class="mark" d="M0 -41 v7 M0 34 v7 M-41 0 h7 M34 0 h7"/><path class="hour" d="M0 0 V-20"/><path class="min" d="M0 0 V-33"/><circle r="5" fill="#d93a2b"/></g>
+      <g transform="translate(716 146)">
+        <path class="mark" d="M0 -41 v7 M0 34 v7 M-41 0 h7 M34 0 h7"/>
+        <path class="hour" d="M0 0 V-20"/>
+        <path class="min" d="M0 0 V-33"/>
+        <circle r="5" fill="#d93a2b"/>
+      </g>
       <text x="716" y="60">my time</text>
     </g>
     <a class="hot" href="#studies" aria-label="Studies, on the diploma">
-      <rect class="cut" x="704" y="266" width="100" height="126" fill="#2459ad"/><rect class="cut" x="716" y="278" width="76" height="102" fill="#fffaf0"/>
+      <rect class="cut" x="704" y="266" width="100" height="126" fill="#2459ad"/>
+      <rect class="cut" x="716" y="278" width="76" height="102" fill="#fffaf0"/>
       <path d="M730 297 h48 M737 311 h34 M730 325 h48" stroke="#4a4a4a" stroke-width="4" stroke-linecap="round"/>
-      <path class="cut" d="M745 354 L739 375 L747 371 L754 377 L761 371 L769 375 L763 354 Z" fill="#b92b1f"/><circle class="cut" cx="754" cy="350" r="13" fill="#d93a2b"/>
+      <path class="cut" d="M745 354 L739 375 L747 371 L754 377 L761 371 L769 375 L763 354 Z" fill="#b92b1f"/>
+      <circle class="cut" cx="754" cy="350" r="13" fill="#d93a2b"/>
       <text x="754" y="246">studies</text>
     </a>
     <a class="hot" href="#work" aria-label="Work experience, in the briefcase">
       <g transform="translate(-57 0)">
         <path class="cut" d="M790 486 L790 470 Q790 462 798 462 L824 462 Q832 462 832 470 L832 486 L824 486 L824 471 L798 471 L798 486 Z" fill="#6b3f22"/>
-        <path class="cut" d="M764 484 L858 482 L860 548 L762 550 Z" fill="#a8622f"/><path class="cut" d="M764 484 L858 482 L859 512 L763 514 Z" fill="#8a4b22"/>
-        <path class="cut" d="M779 506 L791 506 L791 522 L779 522 Z" fill="#f2b61f"/><path class="cut" d="M831 505 L843 505 L843 521 L831 521 Z" fill="#f2b61f"/>
+        <path class="cut" d="M764 484 L858 482 L860 548 L762 550 Z" fill="#a8622f"/>
+        <path class="cut" d="M764 484 L858 482 L859 512 L763 514 Z" fill="#8a4b22"/>
+        <path class="cut" d="M779 506 L791 506 L791 522 L779 522 Z" fill="#f2b61f"/>
+        <path class="cut" d="M831 505 L843 505 L843 521 L831 521 Z" fill="#f2b61f"/>
         <path class="pen" d="M772 541 L850 540"/>
       </g>
       <text x="754" y="444">work</text>
@@ -117,7 +187,7 @@
   <a class="next" href="#projects" aria-label="Go to projects"><svg viewBox="0 0 30 42" width="30" height="42" class="doodle" aria-hidden="true"><path d="M15 3 Q13 18 15 37 M4 26 Q11 31 15 38 Q19 30 27 25"/></svg></a>
 </section>
 
-<section id="projects"><h2>things i made</h2><div id="cards" class="cards"></div><p id="note"></p></section>
+<section id="projects"><h2>things i made</h2><div id="cards" class="cards"></div></section>
 
 <section id="work"><h2>where i worked</h2><div id="jobs"></div></section>
 
@@ -142,7 +212,9 @@
   <h2 id="teaLine" aria-live="polite">pour us some tea</h2>
   <svg id="tea" viewBox="0 0 600 370">
     <g id="ledge"><path class="cut" d="M40 338 L560 334 L562 354 L40 356 Z" fill="#8a5530"/></g>
-    <g id="steam"><path class="doodle" d="M165 232 Q150 212 165 194 T165 156 M192 228 Q177 208 192 190 T192 148 M219 232 Q204 212 219 194 T219 156"/></g>
+    <g id="steam">
+      <path class="doodle" d="M165 232 Q150 212 165 194 T165 156 M192 228 Q177 208 192 190 T192 148 M219 232 Q204 212 219 194 T219 156"/>
+    </g>
     <rect id="stream" x="188" y="206" width="9" height="116" fill="#c46a1b"/>
     <g id="cup" role="button" tabindex="0" aria-label="Drink the tea">
       <path d="M248 262 Q292 258 288 290 Q284 318 240 314" fill="none" stroke="#f2b61f" stroke-width="12"/>
@@ -170,10 +242,27 @@
 </div>
 <div id="dial" role="dialog" aria-modal="true" aria-labelledby="mine">
   <svg id="air" viewBox="0 0 1160 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <g class="day" fill="#fffaf0"><circle class="cut" cx="860" cy="130" r="52" fill="#f2b61f"/><path d="M250 190 Q256 160 290 166 Q306 138 340 154 Q374 146 380 178 Q402 182 396 200 L254 202 Q240 200 250 190 Z"/><path d="M800 470 Q806 448 832 452 Q850 430 876 446 Q904 442 906 466 Q924 472 918 484 L804 486 Q792 480 800 470 Z"/></g>
-    <g class="dusk"><circle class="cut" cx="860" cy="130" r="46" fill="#fbf3e2"/><path d="M300 120 h.1 M400 210 h.1 M340 330 h.1 M250 460 h.1 M420 60 h.1 M700 70 h.1 M770 250 h.1 M900 300 h.1 M820 430 h.1 M130 220 h.1 M1040 200 h.1 M80 520 h.1 M1000 540 h.1"/></g>
+    <g class="day" fill="#fffaf0">
+      <circle class="cut" cx="860" cy="130" r="52" fill="#f2b61f"/>
+      <path d="M250 190 Q256 160 290 166 Q306 138 340 154 Q374 146 380 178 Q402 182 396 200 L254 202 Q240 200 250 190 Z"/>
+      <path d="M800 470 Q806 448 832 452 Q850 430 876 446 Q904 442 906 466 Q924 472 918 484 L804 486 Q792 480 800 470 Z"/>
+    </g>
+    <g class="dusk">
+      <circle class="cut" cx="860" cy="130" r="46" fill="#fbf3e2"/>
+      <path d="M300 120 h.1 M400 210 h.1 M340 330 h.1 M250 460 h.1 M420 60 h.1 M700 70 h.1 M770 250 h.1 M900 300 h.1 M820 430 h.1 M130 220 h.1 M1040 200 h.1 M80 520 h.1 M1000 540 h.1"/>
+    </g>
   </svg>
-  <svg id="big" viewBox="0 0 300 300" aria-hidden="true"><circle class="cut" cx="150" cy="150" r="140" fill="#2459ad"/><g class="face"><circle class="cut" cx="150" cy="150" r="114"/></g><g transform="translate(150 150)"><path class="mark" d="M0 -98 v16 M0 82 v16 M-98 0 h16 M82 0 h16"/><path class="hour" d="M0 0 V-50"/><path class="min" d="M0 0 V-80"/><circle r="9" fill="#d93a2b"/></g></svg>
+  <svg id="big" viewBox="0 0 300 300" aria-hidden="true">
+    <circle class="cut" cx="150" cy="150" r="140" fill="#2459ad"/>
+    <g class="face">
+      <circle class="cut" cx="150" cy="150" r="114"/>
+    </g>
+    <g transform="translate(150 150)">
+      <path class="mark" d="M0 -98 v16 M0 82 v16 M-98 0 h16 M82 0 h16"/>
+      <path class="hour" d="M0 0 V-50"/>
+      <path class="min" d="M0 0 V-80"/>
+      <circle r="9" fill="#d93a2b"/>
+    </g></svg>
   <p id="mine"></p><p id="clock"></p><button type="button" id="shut" class="back">back inside</button>
 </div>
 <script src="content.js"></script><script src="german.js"></script><script src="script.js"></script><script src="cat.js"></script>
