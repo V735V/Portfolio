@@ -78,7 +78,6 @@ $('#portrait').innerHTML = SITE.photo
 /* ---------- words ---------- */
 $('#welcome').textContent = SITE.welcome;
 $('#what').textContent = SITE.what;
-$('#note').textContent = SITE.sampleNote;
 $('#hello').textContent = SITE.contact;
 $('#foot').innerHTML = `<p>${esc(SITE.bye)}</p><a href="#privacy">privacy</a>`;
 $('#bio').innerHTML = SITE.about.map(t => `<p>${esc(t)}</p>`).join('');
@@ -102,17 +101,7 @@ $('#books').innerHTML = SITE.skills.map(s => `<div class="shelf"><h3>${esc(s.she
   const [bg, fg] = spines[bk % 7], i = bk++;
   return `<li style="background:${bg};color:${fg};--h:${130 + i * 37 % 36}px;--w:${42 + i * 5 % 13}px">${esc(b)}</li>`;
 }).join('')}</ul></div>`).join('');
-// a normal website downloads the file by itself; inside a claude.ai preview the page has to ask
-document.addEventListener('click', async e => {
-  const a = e.target.closest?.('a[download]');
-  if (!a || !window.claude?.use) return;
-  e.preventDefault();
-  try {
-    const d = await window.claude.use('downloads'); if (!d) return;
-    const r = await fetch(a.href); if (!r.ok) throw Error(r.status);
-    await d.save({ filename: a.getAttribute('href').split('/').pop(), data: await r.blob() });
-  } catch (err) { console.warn('resume not saved', err); }
-});
+
 /* ---------- the view: Dresden, on the far side of the window ---------- */
 const lit = d => `<path class="lit" d="${d}"/>`;
 const arch = (x, y, w, h) => `M${x} ${y} L${x} ${y - h + w / 2} Q${x} ${y - h} ${x + w / 2} ${y - h} Q${x + w} ${y - h} ${x + w} ${y - h + w / 2} L${x + w} ${y} Z`;

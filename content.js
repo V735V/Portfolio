@@ -3,7 +3,6 @@ const SITE = {
   name: "Hassan Nawaz",
   welcome: "hi, i'm hassan. come on in.",
   what: "computer science master's student at TU Dresden",
-  sampleNote: "",
 
   // the last words, at the very bottom
   bye: "Have a lovely day!",

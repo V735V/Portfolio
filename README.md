@@ -1,10 +1,8 @@
 # My portfolio
 
-**[www.hassannawaz.de](https://www.hassannawaz.de)**
-
 [![Tests](https://github.com/V735V/Portfolio/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/V735V/Portfolio/actions/workflows/tests.yml)
 
-[![A room made of cut paper, with a pinboard, a bookshelf, a computer, a lamp and a black cat asleep on the rug](files/preview.png)](https://www.hassannawaz.de)
+![A room made of cut paper. The lamp turns the page dark and light again, the window flies to Dresden, and a kettle pours tea next to a black cat](files/room.gif)
 
 Hi, I'm Hassan, a computer science master's student at TU Dresden. This is my portfolio website.
 
@@ -55,7 +53,7 @@ The website itself doesn't need any of this.
 | `style.css` | Colours, sizes and layout |
 | `script.js` | The lamp, the window, the clock, the terminal, the tea and the project pages |
 | `cat.js` | Yoruichi, her poses and the chat |
-| `files/` | My CV, the tab icon and the picture people see when the link is shared |
+| `files/` | My CV, the tab icon, the picture people see when the link is shared and the moving one at the top of this page |
 | `files/fonts/` | The two fonts, Pixelify Sans and Instrument Sans, with their licences |
 | `images/` | Empty for now, kept for a photo of me |
 | `tests/` | The tests |
